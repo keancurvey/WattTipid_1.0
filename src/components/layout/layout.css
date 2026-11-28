@@ -1,0 +1,200 @@
+/* App shell, navigation, splash and page layout. Tokens only. */
+
+/* ---------- Shell ---------- */
+.shell { min-height: 100dvh; }
+.shell__main { min-height: 100dvh; display: flex; flex-direction: column; }
+.shell__content {
+  flex: 1;
+  padding: var(--space-5) max(var(--space-4), var(--safe-right)) calc(var(--tabbar-height) + var(--safe-bottom) + var(--gear-size) + var(--gear-gap) + var(--gear-offset)) max(var(--space-4), var(--safe-left));
+}
+.shell__inner { width: 100%; max-width: var(--content-max); margin-inline: auto; }
+
+/* ---------- Top bar (flat, white) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  padding: var(--safe-top) max(var(--space-4), var(--safe-right)) 0 max(var(--space-4), var(--safe-left));
+  background: var(--surface);
+  border-bottom: var(--line);
+}
+.topbar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--topbar-height);
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.topbar__brand { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.topbar__text { display: grid; min-width: 0; line-height: var(--leading-tight); }
+.topbar__name { font-weight: 700; color: var(--primary-600); }
+.topbar__establishment {
+  overflow: hidden;
+  color: var(--ink-600);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar__actions { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-900);
+}
+.icon-btn svg { width: 1.5rem; height: 1.5rem; }
+.icon-btn:hover { background: var(--primary-100); }
+.icon-btn__count {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--alert-600);
+  color: var(--surface);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* ---------- Bottom tabs (flat, white; under 1024 px) ---------- */
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-tabbar);
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--surface);
+  border-top: var(--line);
+}
+.tabbar__list { display: flex; }
+.tabbar__item { flex: 1 1 0; min-width: 0; }
+.tabbar__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  min-height: var(--tabbar-height);
+  padding: var(--space-2) 2px var(--space-1);
+  color: var(--ink-600);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  hyphens: manual;
+}
+.tabbar__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+}
+.tabbar__icon svg { width: 1.5rem; height: 1.5rem; }
+.tabbar__link.active { color: var(--primary-600); }
+.tabbar__link.active .tabbar__icon { background: var(--primary-100); }
+
+/* ---------- Side navigation (flat, deep blue; from 1024 px) ---------- */
+.sidenav {
+  --focus-color: var(--surface);
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-tabbar);
+  width: var(--sidenav-width);
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: calc(var(--space-6) + var(--safe-top)) var(--space-4) calc(var(--gear-size) + var(--gear-gap) * 2 + var(--safe-bottom)) calc(var(--space-4) + var(--safe-left));
+  background: var(--primary-700);
+  color: var(--surface);
+  overflow-y: auto;
+}
+.sidenav__brand { display: grid; justify-items: start; gap: var(--space-3); padding-inline: var(--space-2); }
+.sidenav__name { font-size: var(--text-xl); font-weight: 700; }
+.sidenav__list { display: grid; gap: var(--space-1); }
+.sidenav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  color: color-mix(in srgb, var(--surface) 88%, var(--primary-700));
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-decoration: none;
+}
+.sidenav__link svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.sidenav__link:hover { background: color-mix(in srgb, var(--surface) 10%, transparent); }
+.sidenav__link.active { background: color-mix(in srgb, var(--surface) 18%, transparent); color: var(--surface); }
+
+@media (min-width: 1024px) {
+  .sidenav { display: flex; }
+  .tabbar { display: none; }
+  .shell__main { margin-left: var(--sidenav-width); }
+  .shell__content {
+    padding: var(--space-8) max(var(--space-8), var(--safe-right)) calc(var(--gear-size) + var(--gear-gap)) var(--space-8);
+  }
+}
+
+/* ---------- Page ---------- */
+.page { display: grid; gap: var(--space-5); }
+.page__title { font-size: var(--text-3xl); }
+
+/* ---------- Splash ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-splash);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+.splash__center { display: grid; justify-items: center; gap: var(--space-5); }
+.splash__name { color: var(--primary-600); font-size: var(--text-4xl); font-weight: 700; line-height: var(--leading-tight); }
+.splash__bar {
+  width: min(14rem, 60vw);
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-100);
+  overflow: hidden;
+}
+.splash__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-gradient);
+  transform-origin: left;
+  animation: splash-fill 3s linear forwards;
+}
+@keyframes splash-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.splash__art { position: absolute; width: 5rem; height: 5rem; }
+.splash__art--a { top: 16%; left: 12%; animation-delay: -1s; }
+.splash__art--b { top: 22%; right: 12%; animation-delay: -2.2s; }
+.splash__art--c { bottom: 16%; left: 22%; animation-delay: -3s; }
+@media (min-width: 640px) {
+  .splash__art { width: 7rem; height: 7rem; }
+  .splash__art--a { left: 24%; }
+  .splash__art--b { right: 24%; }
+  .splash__art--c { left: 30%; }
+}

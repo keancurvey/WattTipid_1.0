@@ -1,0 +1,13 @@
+/* TEMP sign-in layout (Prompt 3 replaces it). */
+.signin {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 100dvh;
+  padding: calc(var(--space-4) + var(--safe-top)) max(var(--space-4), var(--safe-right)) calc(var(--gear-size) + var(--gear-gap) * 2 + var(--safe-bottom)) max(var(--space-4), var(--safe-left));
+}
+.signin__lang { width: min(100%, 26rem); display: flex; justify-content: flex-end; }
+.signin__card { display: grid; justify-items: center; gap: var(--space-4); width: min(100%, 26rem); text-align: center; }
+.signin__intro { color: var(--ink-600); }
+.signin__form { display: grid; gap: var(--space-4); width: 100%; text-align: left; }

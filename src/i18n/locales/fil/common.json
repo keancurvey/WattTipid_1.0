@@ -1,0 +1,64 @@
+{
+  "app": { "name": "WattTipid" },
+  "nav": {
+    "owner": {
+      "home": "Home",
+      "usage": "Gamit",
+      "alerts": "Alerto",
+      "savings": "Natipid",
+      "settings": "Settings"
+    },
+    "admin": {
+      "overview": "Buod",
+      "establishments": "Mga negosyo",
+      "eventLabels": "Mga label ng event",
+      "models": "Mga modelo",
+      "settings": "Settings"
+    },
+    "tabs": "Pangunahing tab",
+    "menu": "Pangunahing menu"
+  },
+  "topbar": {
+    "notifications": "Mga abiso",
+    "unread": "{{count}} ang hindi pa nababasa"
+  },
+  "lang": {
+    "label": "Wika",
+    "en": "English",
+    "fil": "Filipino",
+    "enShort": "EN",
+    "filShort": "FIL"
+  },
+  "actions": {
+    "close": "Isara",
+    "dismiss": "Alisin"
+  },
+  "status": {
+    "normal": "Normal",
+    "attention": "Kailangan ng pansin",
+    "alert": "Alerto",
+    "learning": "Nag-aaral pa",
+    "low": "Mababa",
+    "medium": "Katamtaman",
+    "high": "Mataas",
+    "new": "Bago",
+    "acknowledged": "Natanggap na",
+    "resolved": "Naayos na",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "page": {
+    "empty": {
+      "title": "Wala pang maipapakita",
+      "text": "Mapupuno ang screen na ito habang dumarating ang mga reading mo."
+    }
+  },
+  "splash": { "status": "Binubuksan ang WattTipid" },
+  "signin": {
+    "title": "Mag-sign in",
+    "intro": "Subaybayan ang gamit ng kuryente ng negosyo mo at bawasan ang nasasayang na kuryente.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Mag-sign in"
+  }
+}

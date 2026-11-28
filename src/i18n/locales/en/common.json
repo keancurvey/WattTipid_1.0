@@ -1,0 +1,64 @@
+{
+  "app": { "name": "WattTipid" },
+  "nav": {
+    "owner": {
+      "home": "Home",
+      "usage": "Usage",
+      "alerts": "Alerts",
+      "savings": "Savings",
+      "settings": "Settings"
+    },
+    "admin": {
+      "overview": "Overview",
+      "establishments": "Establish\u00ADments",
+      "eventLabels": "Event labels",
+      "models": "Models",
+      "settings": "Settings"
+    },
+    "tabs": "Main tabs",
+    "menu": "Main menu"
+  },
+  "topbar": {
+    "notifications": "Notifications",
+    "unread": "{{count}} unread"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "fil": "Filipino",
+    "enShort": "EN",
+    "filShort": "FIL"
+  },
+  "actions": {
+    "close": "Close",
+    "dismiss": "Dismiss"
+  },
+  "status": {
+    "normal": "Normal",
+    "attention": "Needs attention",
+    "alert": "Alert",
+    "learning": "Learning",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "new": "New",
+    "acknowledged": "Acknowledged",
+    "resolved": "Resolved",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "page": {
+    "empty": {
+      "title": "Nothing to show yet",
+      "text": "This screen fills up as your readings arrive."
+    }
+  },
+  "splash": { "status": "Starting WattTipid" },
+  "signin": {
+    "title": "Sign in",
+    "intro": "Follow your shop's electricity use and cut avoidable power loss.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in"
+  }
+}
