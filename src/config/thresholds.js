@@ -1,0 +1,86 @@
+// Every rule value, limit, schedule and default (PLAN.md Section 5.11). Components never hard-code these.
+const MIN = 60 * 1000;
+
+export const THRESHOLDS = {
+  // Voltage limits: 230 V nominal, +/-10 percent (to be confirmed against the Philippine Distribution Code).
+  voltage: { nominal: 230, tolerancePct: 10, low: 207, high: 253, faultPct: 15 },
+  // Power factor limit 0.85, sustained 15 minutes.
+  powerFactor: { limit: 0.85, sustainedMin: 15 },
+  // Over-current: above 90 percent of the owner's rated current.
+  current: { ratedAmpsDefault: 30, overFraction: 0.9 },
+  // Load limit: owner's limit, sustained 10 minutes.
+  load: { limitWDefault: 3000, sustainedMin: 10 },
+  // 1-minute aggregates, 5-minute windows, AI cycle every 15 minutes.
+  windows: { aggregateMin: 1, windowMin: 5, cycleMin: 15, ruleScanMin: 1, lookbackMin: 24 * 60 },
+  // Warm-up: under 7 days only the rule checks run; 14 days recommended.
+  warmup: { minDays: 7, recommendedDays: 14 },
+  // Baseline: median and MAD by hour of week and day type; flag above 3 deviations; update weekly.
+  baseline: { deviationLimit: 3, updateDays: 7, minExcessW: 100, spreadFloorW: 15, madScale: 1.4826 },
+  // A flag must last this many consecutive windows (rules have their own entries below).
+  persistence: {
+    windows: 3,
+    voltageWindows: 1,
+    overCurrentWindows: 1,
+    loadLimitWindows: 2,
+    powerFactorWindows: 3,
+    anomalyWindows: 1,
+  },
+  // A deterministic stand-in for the anomaly score; the threshold is configuration.
+  anomaly: { threshold: 0.85, scaleRatio: 0.6, burstRatio: 1.8 },
+  // Gaps: up to 5 minutes are filled, longer ones are flagged and skipped.
+  gaps: { fillMaxMin: 5 },
+  // Drift checks (base load drift and equipment inefficiency drift) work on daily values.
+  drift: { baseLoadRiseW: 30, inefficiencyPct: 10, floorShare: 0.6, referenceFromDays: 14, referenceToDays: 28, recentDays: 3 },
+  // Loss quantification: loss kWh = (actual - expected) x duration; loss pesos = loss kWh x tariff.
+  // Severity (A7): the two drift types use the pesos rule only, because "lasts 30 minutes" has no meaning for a drift over days.
+  severity: {
+    mediumMin: 30,
+    mediumPhp: 20,
+    highMin: 120,
+    highPhp: 100,
+    voltageDeviationPct: 15,
+    mergeGapMin: 15,
+  },
+  // Email: one per alert event, high severity and the monthly summary, at most 4 an hour.
+  email: { maxPerHour: 4 },
+  quietHours: { from: '22:00', to: '06:00' },
+  snoozeOptions: ['1h', '4h', 'until6am'],
+  retention: { rawDays: 30 },
+  // Live update: a record every 5 s, an upload every 10 s, at most 100 records per batch.
+  live: { recordSec: 5, uploadSec: 10, maxBatch: 100, ringSize: 120, offlineAfterMin: 3 },
+  // Ingest range checks (field ranges of the unit's batch JSON, spec Section 6).
+  ranges: { v: [0, 300], i: [0, 100], p: [0, 25000], pf: [0, 1], f: [45, 65], kwh: [0, 1e7] },
+  tariffDefault: 12.8,
+  password: { minLength: 8, lockoutAfter: 5, lockoutSec: 30, codeDigits: 6, codeValidMin: 10 },
+  // Savings (assumption 10) and projection (assumption 11).
+  savings: { baselineDays: 14, currentDays: 30 },
+  projection: { ratioMin: 0.8, ratioMax: 1.25 },
+  // Data quality bands (admin).
+  dataQuality: { goodPct: 95, fairPct: 85 },
+  latencyMs: { min: 250, max: 700 },
+};
+
+// Timing of scenario runs (PLAN.md Section 6). Quick places an event in the past and plays it as a time-lapse.
+export const SCENARIO_TIMING = {
+  quick: {
+    alertDelayMs: 40 * 1000,
+    ruleAlertDelayMs: 10 * 1000,
+    escalateDelayMs: 70 * 1000,
+    escalateCycleDelayMs: 80 * 1000,
+    wifiDropOfflineMs: 10 * 1000,
+    lateUploadReturnMs: 15 * 1000,
+  },
+  realistic: {
+    escalateMs: 20 * MIN,
+  },
+  retrainMs: 10 * 1000,
+  afterHours: { extraW: 480, leadMin: 45, escalateLeadMin: 130, realisticSpanMin: 150 },
+  baseDrift: { riseW: 100, rampDays: 5, firstLeadDays: 3 },
+  spike: { factor: 3, durationMin: 2, leadMin: 3 },
+  inefficiency: { pct: 25, rampDays: 14 },
+  lowPf: { pf: 0.72, leadMin: 35, tailMin: 10, realisticSpanMin: 40 },
+  voltage: { v: 196, durationMin: 6 },
+  wifiDrop: { rewindMin: 4 },
+  lateUpload: { gapMin: 90, lossStartMin: 75, lossEndMin: 15 },
+  heavyDay: { extraKwh: 30, overshootPct: 3 },
+};
