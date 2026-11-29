@@ -1,1 +1,31 @@
-{}
+{
+  "type": {
+    "afterHours": "After-hours load",
+    "baseLoadDrift": "Base load drift",
+    "abnormalSpike": "Abnormal spike or overload",
+    "inefficiencyDrift": "Equipment inefficiency drift",
+    "lowPowerFactor": "Low power factor",
+    "voltageFault": "Voltage fault"
+  },
+  "explain": {
+    "afterHours": "About {{x}} W above normal after closing, from {{start}} to {{end}}.",
+    "baseLoadDrift": "Your idle power has crept up by about {{x}} W over {{n}} days.",
+    "abnormalSpike": "Power reached {{peak}} W on {{time}}, about {{x}} W above your usual peak for that hour.",
+    "inefficiencyDrift": "The same running pattern now uses about {{x}}% more energy than {{n}} weeks ago.",
+    "lowPowerFactor": "Power factor stayed at {{pf}} for {{duration}}, below your {{limit}} limit.",
+    "voltageDropped": "Voltage dropped to {{v}} V on {{time}}, outside the {{low}} to {{high}} V range.",
+    "voltageRose": "Voltage rose to {{v}} V on {{time}}, outside the {{low}} to {{high}} V range."
+  },
+  "action": {
+    "afterHours": "Check for lights, fans, air conditioners and chargers left on after closing, and switch off what you do not need.",
+    "baseLoadDrift": "Look for new equipment or chargers that stay plugged in, and unplug what is not in use.",
+    "abnormalSpike": "Make sure no extension cord or outlet is overloaded and that equipment starts normally. If a breaker trips or you smell burning, switch everything off and call an electrician.",
+    "inefficiencyDrift": "Have cooling and motor equipment checked: clean the coils and filters and look at the door seals.",
+    "lowPowerFactor": "Ask an electrician to check motors and old lighting; power factor correction can help.",
+    "voltageFault": "Avoid running sensitive equipment for now. If it keeps happening, tell your electric utility."
+  },
+  "duration": {
+    "minutes": "{{minutes}} min",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  }
+}

@@ -1,1 +1,74 @@
-{}
+{
+  "gear": {
+    "name": "Options",
+    "title": "Options"
+  },
+  "actsOn": "Acts on",
+  "running": "Running: {{name}}",
+  "step": "Step {{done}} of {{total}}",
+  "section": {
+    "scenarios": "Scenarios",
+    "unit": "Unit",
+    "retrain": "Model",
+    "timing": "Timing",
+    "connection": "Connection",
+    "switch": "Switch account",
+    "reset": "Reset data",
+    "splash": "Splash"
+  },
+  "scenarios": {
+    "lossAfterHours": "Loss: after-hours load",
+    "lossBaseDrift": "Loss: base load drift",
+    "lossSpike": "Loss: abnormal spike",
+    "lossInefficiency": "Loss: equipment inefficiency",
+    "lossLowPf": "Loss: low power factor",
+    "lossVoltage": "Loss: voltage fault",
+    "budgetProjection": "Bill: projection passes budget",
+    "summaryReady": "Monthly summary ready",
+    "unitWifiDrops": "Unit: Wi-Fi drops",
+    "unitWifiReturns": "Unit: Wi-Fi returns",
+    "unitLateUpload": "Unit: late upload reveals a loss",
+    "unitWeakWifi": "Unit: weak Wi-Fi",
+    "unitCardMissing": "Unit: memory card missing",
+    "adminRetrain": "Model: retrain"
+  },
+  "state": {
+    "on": "On",
+    "off": "Off"
+  },
+  "timing": {
+    "label": "Timing of runs",
+    "quick": "Quick",
+    "realistic": "Realistic"
+  },
+  "connection": {
+    "label": "Phone connection",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "unavailable": {
+    "noUnit": "No unit paired",
+    "noBudget": "No budget set",
+    "wifiNotLost": "Wi-Fi is not lost",
+    "wifiAlreadyLost": "Wi-Fi is already lost",
+    "noEstablishment": "No establishment"
+  },
+  "confirm": {
+    "startTitle": "Start {{name}}?",
+    "startNote": "A run that is going now finishes first.",
+    "resetTitle": "Reset data?",
+    "resetNote": "This restores the original records and signs you out.",
+    "start": "Start",
+    "reset": "Reset",
+    "cancel": "Cancel"
+  },
+  "skipSplash": "Skip splash",
+  "toast": {
+    "started": "Started: {{name}}",
+    "done": "Done: {{name}}",
+    "reset": "Data reset",
+    "alert": "Alert: {{type}} ({{severity}})",
+    "instant": "Done: {{name}}",
+    "unavailable": "{{name}}: {{reason}}"
+  }
+}

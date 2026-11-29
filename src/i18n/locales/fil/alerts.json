@@ -1,1 +1,31 @@
-{}
+{
+  "type": {
+    "afterHours": "Karga pagkatapos magsara",
+    "baseLoadDrift": "Unti-unting pagtaas ng base load",
+    "abnormalSpike": "Abnormal na pagtaas o overload",
+    "inefficiencyDrift": "Bumababang husay ng kagamitan",
+    "lowPowerFactor": "Mababang power factor",
+    "voltageFault": "Problema sa boltahe"
+  },
+  "explain": {
+    "afterHours": "Humigit-kumulang {{x}} W na mas mataas kaysa karaniwan pagkatapos magsara, mula {{start}} hanggang {{end}}.",
+    "baseLoadDrift": "Tumaas nang mga {{x}} W ang idle power ninyo sa loob ng {{n}} araw.",
+    "abnormalSpike": "Umabot sa {{peak}} W ang power noong {{time}}, mga {{x}} W na higit sa karaniwang peak ninyo sa oras na iyon.",
+    "inefficiencyDrift": "Ang parehong takbo ng gamit ay gumagamit na ngayon ng mga {{x}}% na mas maraming enerhiya kaysa {{n}} linggo ang nakalipas.",
+    "lowPowerFactor": "Nanatili sa {{pf}} ang power factor sa loob ng {{duration}}, mas mababa sa limitasyon ninyong {{limit}}.",
+    "voltageDropped": "Bumaba sa {{v}} V ang boltahe noong {{time}}, labas sa saklaw na {{low}} hanggang {{high}} V.",
+    "voltageRose": "Tumaas sa {{v}} V ang boltahe noong {{time}}, labas sa saklaw na {{low}} hanggang {{high}} V."
+  },
+  "action": {
+    "afterHours": "Tingnan kung may ilaw, bentilador, aircon o charger na naiwang bukas pagkatapos magsara, at patayin ang hindi kailangan.",
+    "baseLoadDrift": "Hanapin ang mga bagong gamit o charger na nakasaksak pa rin, at bunutin ang hindi ginagamit.",
+    "abnormalSpike": "Tiyaking walang extension cord o saksakan na na-overload at normal ang pagsisimula ng mga gamit. Kung bumaba ang breaker o may amoy ng sunog, patayin ang lahat at tumawag ng electrician.",
+    "inefficiencyDrift": "Ipasuri ang mga gamit na panlamig o may motor: linisin ang coil at filter, at tingnan ang goma ng pinto.",
+    "lowPowerFactor": "Magpatingin sa electrician para sa mga motor at lumang ilaw; makakatulong ang power factor correction.",
+    "voltageFault": "Iwasan muna ang paggamit ng mga sensitibong gamit. Kung madalas mangyari, ipaalam sa inyong electric utility."
+  },
+  "duration": {
+    "minutes": "{{minutes}} min",
+    "hoursMinutes": "{{hours}} oras {{minutes}} min"
+  }
+}

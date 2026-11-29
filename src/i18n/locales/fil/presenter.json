@@ -1,1 +1,74 @@
-{}
+{
+  "gear": {
+    "name": "Mga opsyon",
+    "title": "Mga opsyon"
+  },
+  "actsOn": "Para sa",
+  "running": "Tumatakbo: {{name}}",
+  "step": "Hakbang {{done}} sa {{total}}",
+  "section": {
+    "scenarios": "Mga senaryo",
+    "unit": "Unit",
+    "retrain": "Modelo",
+    "timing": "Bilis",
+    "connection": "Koneksyon",
+    "switch": "Lumipat ng account",
+    "reset": "I-reset ang datos",
+    "splash": "Splash"
+  },
+  "scenarios": {
+    "lossAfterHours": "Pagkawala: karga pagkatapos magsara",
+    "lossBaseDrift": "Pagkawala: pagtaas ng base load",
+    "lossSpike": "Pagkawala: biglang pagtaas",
+    "lossInefficiency": "Pagkawala: bumababang husay ng kagamitan",
+    "lossLowPf": "Pagkawala: mababang power factor",
+    "lossVoltage": "Pagkawala: problema sa boltahe",
+    "budgetProjection": "Singil: lalampas sa budget ang projection",
+    "summaryReady": "Buwanang buod: handa na",
+    "unitWifiDrops": "Unit: nawawala ang Wi-Fi",
+    "unitWifiReturns": "Unit: bumabalik ang Wi-Fi",
+    "unitLateUpload": "Unit: huling upload na may natuklasang pagkawala",
+    "unitWeakWifi": "Unit: mahinang Wi-Fi",
+    "unitCardMissing": "Unit: walang memory card",
+    "adminRetrain": "Modelo: muling pag-train"
+  },
+  "state": {
+    "on": "Naka-on",
+    "off": "Naka-off"
+  },
+  "timing": {
+    "label": "Bilis ng mga takbo",
+    "quick": "Mabilis",
+    "realistic": "Totoong oras"
+  },
+  "connection": {
+    "label": "Koneksyon ng telepono",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "unavailable": {
+    "noUnit": "Walang naka-pair na unit",
+    "noBudget": "Walang budget",
+    "wifiNotLost": "Hindi nawala ang Wi-Fi",
+    "wifiAlreadyLost": "Wala nang Wi-Fi",
+    "noEstablishment": "Walang establisimyento"
+  },
+  "confirm": {
+    "startTitle": "Simulan ang {{name}}?",
+    "startNote": "Tatapusin muna ang kasalukuyang takbo.",
+    "resetTitle": "I-reset ang datos?",
+    "resetNote": "Ibabalik nito ang orihinal na mga tala at ilalabas kayo sa account.",
+    "start": "Simulan",
+    "reset": "I-reset",
+    "cancel": "Kanselahin"
+  },
+  "skipSplash": "Laktawan ang splash",
+  "toast": {
+    "started": "Nagsimula: {{name}}",
+    "done": "Tapos na: {{name}}",
+    "reset": "Na-reset ang datos",
+    "alert": "Alerto: {{type}} ({{severity}})",
+    "instant": "Tapos na: {{name}}",
+    "unavailable": "{{name}}: {{reason}}"
+  }
+}
