@@ -12,9 +12,9 @@ import { UNIT_KEYS, UNIT_FIRMWARE } from './unitRegistry.js';
 import { buildEstablishmentBaseline, makeCtx, metricsForInterval } from './ai.js';
 import { mulberry32 } from './prng.js';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const PASSWORD = 'WattTipid2026!';
-export const CONSENT_VERSION = '1.0';
+export const CONSENT_VERSION = T.consent.version;
 
 const span = (o, c) => ({ open: o * 60, close: c * 60 });
 const hoursFor = (days, o, c) => Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, days.includes(d) ? span(o, c) : null]));
@@ -294,6 +294,7 @@ export function buildSeed(now = Date.now()) {
     specialDays: [], consents, deletionRequests: [], queue: [],
     ai: { processedUntil: Object.fromEntries(establishments.map((e) => [e.id, floorTo(now, 5 * MIN)])), lastCycleAt: now, lastRuleScanAt: now, currentModelVersion: 'v1.2' },
     run: null,
+    auth: { attempts: {}, resets: {} },
     prefs: { timing: 'quick', connection: 'online', focusEstablishmentId: 'est-1' },
     session: null,
   };

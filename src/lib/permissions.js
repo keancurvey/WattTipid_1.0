@@ -1,4 +1,4 @@
-// The one place where roles map to capabilities, landing and gear actions (PLAN.md Prompt 3 grows this file).
+// The one place where roles map to capabilities, landing, route guards and gear actions.
 // Spec D1 and Section 3: an owner reads only their own establishment; the admin reads every pilot establishment.
 export const ROLES = ['owner', 'admin'];
 
@@ -45,3 +45,51 @@ export function gearSections({ screen, role }) {
   if (screen === 'owner' || screen === 'admin') return role === 'admin' ? ADMIN_SECTIONS : OWNER_SECTIONS;
   return SCREEN_SECTIONS[screen] ?? ['reset'];
 }
+
+// ---------- landing and route guards (spec D1; PLAN.md Prompt 3) ----------
+// Every visitor is in exactly one area at any time, and may only open routes of that area:
+//   signed out                       -> public   (sign in, sign up, forgot password)
+//   admin                            -> admin
+//   owner, consent not accepted      -> consent
+//   owner, no finished establishment -> setup
+//   owner, finished establishment    -> owner
+export function areaFor({ session, hasConsent, hasEstablishment }) {
+  if (!session) return 'public';
+  if (session.role === 'admin') return 'admin';
+  if (!hasConsent) return 'consent';
+  if (!hasEstablishment) return 'setup';
+  return 'owner';
+}
+const LANDING = { public: '/signin', admin: '/admin/overview', consent: '/consent', setup: '/setup', owner: '/owner/home' };
+export const landingPath = (visitor) => LANDING[areaFor(visitor)];
+
+// Which area a URL belongs to. Anything unknown counts as public, so a stray URL ends up at the landing screen.
+export function areaOfPath(pathname) {
+  if (pathname === '/owner' || pathname.startsWith('/owner/')) return 'owner';
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return 'admin';
+  if (pathname === '/consent') return 'consent';
+  if (pathname === '/setup') return 'setup';
+  return 'public';
+}
+// Where to send the visitor from this URL, or null when they may stay.
+export function guardRedirect(pathname, visitor) {
+  return areaOfPath(pathname) === areaFor(visitor) ? null : landingPath(visitor);
+}
+
+// Which gear screen a URL is (the gear's actions per screen are listed in SCREEN_SECTIONS below).
+export function gearScreenOfPath(pathname) {
+  if (pathname.startsWith('/owner')) return 'owner';
+  if (pathname.startsWith('/admin')) return 'admin';
+  const first = pathname.split('/')[1];
+  return { signup: 'signup', forgot: 'forgot', consent: 'consent', setup: 'setup', pairing: 'pairing' }[first] ?? 'signin';
+}
+
+// The accounts the gear can fill in or switch to (PLAN.md Section 7). Names and role lines come from the store; this only
+// says which ones and in which order.
+export const GEAR_ACCOUNTS = [
+  { userId: 'u-owner-1', key: 'marites' },
+  { userId: 'u-owner-7', key: 'lilibeth' },
+  { userId: 'u-owner-5', key: 'benigno' },
+  { userId: 'u-admin-1', key: 'leonora' },
+  { userId: 'u-admin-2', key: 'gerardo' },
+];

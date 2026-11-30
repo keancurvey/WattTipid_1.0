@@ -1,29 +1,50 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import AppShell from './components/layout/AppShell.jsx';
 import { NAV } from './components/layout/navConfig.js';
+import { guardRedirect, landingPath } from './lib/permissions.js';
+import Consent from './features/auth/Consent.jsx';
+import ForgotPassword from './features/auth/ForgotPassword.jsx';
+import SignIn from './features/auth/SignIn.jsx';
+import SignUp from './features/auth/SignUp.jsx';
+import { useVisitor } from './features/auth/useVisitor.js';
 import TempPage from './features/temp/TempPage.jsx';
-import TempSignIn from './features/temp/TempSignIn.jsx';
+import TempSettings from './features/temp/TempSettings.jsx';
+import TempSetup from './features/temp/TempSetup.jsx';
 
-// TEMP: no route guards until Prompt 3. Each role is reached at #/owner/home and #/admin/overview.
+// TEMP: each tab shows TempPage until the prompt that builds it (PLAN.md Section 8) replaces its route. Settings shows TempSettings.
 function roleRoutes(role) {
   return (
     <Route path={`/${role}`} element={<AppShell role={role} />}>
       <Route index element={<Navigate to={NAV[role][0].path} replace />} />
       {NAV[role].map(({ path, labelKey, art }) => (
-        <Route key={path} path={path} element={<TempPage labelKey={labelKey} art={art} />} />
+        <Route
+          key={path}
+          path={path}
+          element={path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />}
+        />
       ))}
     </Route>
   );
 }
 
+// Route guards (spec D1). Every visitor is in one area and may only open that area's routes (lib/permissions.js): signed out
+// sees sign in, sign up and forgot password; an owner sees consent until it is accepted, then setup until it is finished, then the
+// owner app; the admin sees the admin app. Anything else is sent to the visitor's own landing screen.
 export default function AppRoutes() {
+  const { pathname } = useLocation();
+  const visitor = useVisitor();
+  const redirect = guardRedirect(pathname, visitor);
+  if (redirect) return <Navigate to={redirect} replace />;
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/signin" replace />} />
-      <Route path="/signin" element={<TempSignIn />} />
+      <Route path="/signin" element={<SignIn />} />
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/forgot" element={<ForgotPassword />} />
+      <Route path="/consent" element={<Consent />} />
+      <Route path="/setup" element={<TempSetup />} />
       {roleRoutes('owner')}
       {roleRoutes('admin')}
-      <Route path="*" element={<Navigate to="/signin" replace />} />
+      <Route path="*" element={<Navigate to={landingPath(visitor)} replace />} />
     </Routes>
   );
 }
