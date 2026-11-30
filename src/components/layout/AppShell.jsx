@@ -10,9 +10,7 @@ const TEMP_UNREAD_COUNT = 0;
 
 export default function AppShell({ role }) {
   const items = NAV[role];
-  // TEMP: until the signed-in owner is known (Prompt 3), the owner top bar shows the establishment the presenter panel acts on
-  // (Kainan ni Marites unless changed). Prompt 3 reads the signed-in owner's own establishment instead.
-  const establishmentName = useSelector((s) => s.establishments.find((e) => e.id === s.prefs.focusEstablishmentId)?.name);
+  const establishmentName = useSelector((s) => s.establishments.find((e) => e.ownerId === s.session?.userId)?.name);
   return (
     <div className="shell" data-role={role}>
       <SideNav role={role} items={items} />

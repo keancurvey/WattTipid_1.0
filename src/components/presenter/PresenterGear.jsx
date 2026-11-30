@@ -6,7 +6,8 @@ import Button from '../ui/Button.jsx';
 import Segmented from '../ui/Segmented.jsx';
 import Select from '../ui/Select.jsx';
 import { useToast } from '../ui/Toast.jsx';
-import { gearSections, scenarioTarget } from '../../lib/permissions.js';
+import { GEAR_ACCOUNTS, gearScreenOfPath, gearSections, landingPath, scenarioTarget } from '../../lib/permissions.js';
+import { visitorOf } from '../../store/selectors.js';
 import { SCENARIOS, runInstant, scenarioById, startScenario, unavailableReason } from '../../sim/scenarios.js';
 import { useApp, useSelector } from '../../store/StoreProvider.jsx';
 import { usePresenter } from './PresenterContext.jsx';
@@ -34,9 +35,9 @@ export default function PresenterGear() {
   const users = useSelector((s) => s.users);
   const devices = useSelector((s) => s.devices);
 
-  const role = pathname.startsWith('/admin') ? 'admin' : 'owner';
-  const routeScreen = pathname.startsWith('/owner') ? 'owner' : pathname.startsWith('/admin') ? 'admin' : 'signin';
-  const screen = screenOverride ?? routeScreen;
+  // The role is the signed-in account's; the screen comes from the URL (lib/permissions.js).
+  const role = session?.role ?? (pathname.startsWith('/admin') ? 'admin' : 'owner');
+  const screen = screenOverride ?? gearScreenOfPath(pathname);
   const sections = gearSections({ screen, role });
 
   const estId = establishments ? scenarioTarget({ session, focusId: prefs?.focusEstablishmentId, establishments, role }) : null;
@@ -83,6 +84,12 @@ export default function PresenterGear() {
       close();
       navigate('/signin', { replace: true });
     }
+  };
+
+  const switchTo = (userId) => {
+    app.store.setSession(userId);
+    close();
+    navigate(landingPath(visitorOf(app.store.getState())), { replace: true });
   };
 
   const toggleState = (id) => {
@@ -165,15 +172,21 @@ export default function PresenterGear() {
         />
       )));
     } else if (id === 'switch') {
-      // TEMP: signing in as another account arrives with the sign-in screens in Prompt 3, so the accounts are listed but not selectable yet.
-      const accounts = (users ?? []).filter((u) => u.role === role);
+      // Signs out and signs in as the chosen account, without a password. A run that is going keeps going.
+      const accounts = GEAR_ACCOUNTS.map((a) => ({ ...a, user: users?.find((u) => u.id === a.userId) })).filter((a) => a.user);
       body.push(section(id, (
         <ul className="gear-list">
-          {accounts.map((u) => (
-            <li key={u.id}>
-              <button type="button" className="gear-item" disabled><span className="gear-item__label">{u.name}</span></button>
-            </li>
-          ))}
+          {accounts.map(({ key, userId, user }) => {
+            const current = session?.userId === userId;
+            return (
+              <li key={userId}>
+                <button type="button" className="gear-item" disabled={current} onClick={() => switchTo(userId)} aria-label={current ? `${t(`account.${key}`)}, ${t('current')}` : t('switchTo', { who: t(`account.${key}`) })}>
+                  <span className="gear-item__label">{t(`account.${key}`)}</span>
+                  {current && <span className="gear-item__state">{t('current')}</span>}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )));
     } else if (id === 'reset') {

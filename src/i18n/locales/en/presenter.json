@@ -14,7 +14,8 @@
     "connection": "Connection",
     "switch": "Switch account",
     "reset": "Reset data",
-    "splash": "Splash"
+    "splash": "Splash",
+    "fill": "Fill in"
   },
   "scenarios": {
     "lossAfterHours": "Loss: after-hours load",
@@ -70,5 +71,22 @@
     "alert": "Alert: {{type}} ({{severity}})",
     "instant": "Done: {{name}}",
     "unavailable": "{{name}}: {{reason}}"
-  }
+  },
+  "fill": {
+    "account": "Fill account: {{who}}",
+    "newOwner": "Fill new owner (Ramil)",
+    "email": "Fill email",
+    "code": "Fill the received code",
+    "newPassword": "Fill new password",
+    "accept": "Accept and continue"
+  },
+  "account": {
+    "marites": "Owner (Marites)",
+    "lilibeth": "Owner in learning period (Lilibeth)",
+    "benigno": "Owner with the unit offline (Benigno)",
+    "leonora": "Admin (Leonora)",
+    "gerardo": "Second admin (Gerardo)"
+  },
+  "switchTo": "Switch to {{who}}",
+  "current": "Signed in"
 }

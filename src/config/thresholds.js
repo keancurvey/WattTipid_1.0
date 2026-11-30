@@ -52,6 +52,8 @@ export const THRESHOLDS = {
   ranges: { v: [0, 300], i: [0, 100], p: [0, 25000], pf: [0, 1], f: [45, 65], kwh: [0, 1e7] },
   tariffDefault: 12.8,
   password: { minLength: 8, lockoutAfter: 5, lockoutSec: 30, codeDigits: 6, codeValidMin: 10 },
+  // Version of the Terms and consent text. Raising it asks every owner to accept again.
+  consent: { version: '1.0' },
   // Savings (assumption 10) and projection (assumption 11).
   savings: { baselineDays: 14, currentDays: 30 },
   projection: { ratioMin: 0.8, ratioMax: 1.25 },

@@ -31,7 +31,8 @@
   },
   "actions": {
     "close": "Close",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "signOut": "Sign out"
   },
   "status": {
     "normal": "Normal",
@@ -53,12 +54,5 @@
       "text": "This screen fills up as your readings arrive."
     }
   },
-  "splash": { "status": "Starting WattTipid" },
-  "signin": {
-    "title": "Sign in",
-    "intro": "Follow your shop's electricity use and cut avoidable power loss.",
-    "email": "Email",
-    "password": "Password",
-    "submit": "Sign in"
-  }
+  "splash": { "status": "Starting WattTipid" }
 }

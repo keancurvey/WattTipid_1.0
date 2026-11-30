@@ -14,7 +14,8 @@
     "connection": "Koneksyon",
     "switch": "Lumipat ng account",
     "reset": "I-reset ang datos",
-    "splash": "Splash"
+    "splash": "Splash",
+    "fill": "Punan"
   },
   "scenarios": {
     "lossAfterHours": "Pagkawala: karga pagkatapos magsara",
@@ -70,5 +71,22 @@
     "alert": "Alerto: {{type}} ({{severity}})",
     "instant": "Tapos na: {{name}}",
     "unavailable": "{{name}}: {{reason}}"
-  }
+  },
+  "fill": {
+    "account": "Punan ang account: {{who}}",
+    "newOwner": "Punan para sa bagong may-ari (Ramil)",
+    "email": "Punan ang email",
+    "code": "Punan ang natanggap na code",
+    "newPassword": "Punan ang bagong password",
+    "accept": "Tanggapin at magpatuloy"
+  },
+  "account": {
+    "marites": "May-ari (Marites)",
+    "lilibeth": "May-ari na nag-aaral pa ang sistema (Lilibeth)",
+    "benigno": "May-ari na offline ang unit (Benigno)",
+    "leonora": "Admin (Leonora)",
+    "gerardo": "Pangalawang admin (Gerardo)"
+  },
+  "switchTo": "Lumipat kay {{who}}",
+  "current": "Naka-sign in"
 }

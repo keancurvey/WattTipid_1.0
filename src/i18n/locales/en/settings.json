@@ -1,1 +1,9 @@
-{}
+{
+  "temp": {
+    "signedInAs": "Signed in as",
+    "role": {
+      "owner": "Owner",
+      "admin": "Admin"
+    }
+  }
+}

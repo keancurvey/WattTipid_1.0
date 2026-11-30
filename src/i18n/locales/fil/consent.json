@@ -1,1 +1,51 @@
-{}
+{
+  "title": "Mga Tuntunin ng Serbisyo at pahintulot sa data privacy",
+  "intro": "Basahin ito bago mo gamitin ang WattTipid. Ipinapaliwanag dito kung anong data ang kinokolekta namin, sino ang makakakita nito, gaano katagal namin itong itinatago at ano ang mga karapatan mo.",
+  "version": "Bersyon {{version}}",
+  "sections": {
+    "about": {
+      "title": "Ano ang ginagawa ng WattTipid",
+      "text": "Sinusubaybayan ng WattTipid ang kabuuang gamit ng kuryente ng negosyo mo sa pamamagitan ng monitoring unit sa main panel. Hinahanap nito ang nasasayang na kuryente, nagpapadala ng alerto, nagtataya ng bill mo at nagpapakita kung magkano ang natipid mo. Kabuuang load lang ang nakikita nito. Hindi nito natutukoy ang bawat kagamitan."
+    },
+    "collect": {
+      "title": "Anong data ang kinokolekta namin",
+      "intro": "Kinokolekta lang namin ang kailangan:",
+      "readings": "Mga electrical reading: boltahe, kuryente, power, power factor, frequency at enerhiya (kWh), mga tuwing 5 segundo.",
+      "contact": "Mga detalye ng contact: pangalan, email, numero ng mobile at wika mo.",
+      "business": "Mga detalye na inilagay mo sa setup: pangalan ng negosyo, purok, uri, oras ng bukas, singil mo kada kWh at badyet kung meron.",
+      "nothingElse": "Hindi kami kumukuha ng litrato, boses o lokasyon ng telepono mo."
+    },
+    "use": {
+      "title": "Paano namin ito ginagamit",
+      "text": "Ginagamit namin ang data mo para ipakita ang live na gamit mo, hanapin ang nasasayang na kuryente, tayahin ang bill mo at ipakita ang natipid mo. Sa panahon ng pilot study, ginagamit din namin ito, kasama ang feedback mo sa mga alerto, para gumanda ang pagtukoy ng mga sayang na kuryente. Wala na kaming ibang gamit dito."
+    },
+    "who": {
+      "title": "Sino ang makakakita",
+      "owner": "Ikaw ang makakakita ng data ng sarili mong negosyo sa app.",
+      "team": "Makikita ng pilot team (ang mga admin) ang data ng lahat ng negosyo sa pilot, para matiyak na gumagana ang mga unit at maayos ang data.",
+      "noSale": "Hindi namin ibinebenta ang data mo at hindi namin ito ibinabahagi sa iba."
+    },
+    "keep": {
+      "title": "Gaano katagal namin itong itinatago",
+      "raw": "Ang mga raw na reading ay itinatago nang mga 30 araw.",
+      "summaries": "Ang mga buod kada minuto ay itinatago sa buong panahon ng pag-aaral."
+    },
+    "rights": {
+      "title": "Ang mga karapatan mo",
+      "delete": "Maaari mong hilingin anumang oras na burahin ang data mo. Pumunta sa Settings, tapos Privacy at data, at piliin ang Humiling ng pagbura.",
+      "access": "Makikita mo sa app kung anong data ang hawak namin tungkol sa iyo, at maaari mong i-export ang mga reading at alerto mo bilang CSV file sa Usage, tapos Reports.",
+      "law": "Sinusunod ng WattTipid ang Data Privacy Act of 2012 (Republic Act No. 10173)."
+    },
+    "notBill": {
+      "title": "Ang mga tantya ay hindi bill",
+      "text": "Ang mga reading at tantya sa WattTipid ay para sa pagsubaybay lamang. Hindi ito mga meter reading ng utility at hindi ito opisyal na bill."
+    }
+  },
+  "agreement": "Kapag pinili mo ang Tanggapin at magpatuloy, pumapayag ka sa mga nasa itaas. Dagdag ito sa nakasulat na consent form na pinirmahan mo sa pilot team.",
+  "accept": "Nabasa ko at tinatanggap ko ang Mga Tuntunin ng Serbisyo at pahintulot sa data privacy.",
+  "submit": "Tanggapin at magpatuloy",
+  "submitting": "Sine-save…",
+  "mustAccept": "I-tick ang kahon para magpatuloy.",
+  "signOut": "Mag-sign out",
+  "error": "Hindi namin na-save ang pinili mo. Pakisubukan ulit."
+}

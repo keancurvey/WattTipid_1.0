@@ -31,7 +31,8 @@
   },
   "actions": {
     "close": "Isara",
-    "dismiss": "Alisin"
+    "dismiss": "Alisin",
+    "signOut": "Mag-sign out"
   },
   "status": {
     "normal": "Normal",
@@ -53,12 +54,5 @@
       "text": "Mapupuno ang screen na ito habang dumarating ang mga reading mo."
     }
   },
-  "splash": { "status": "Binubuksan ang WattTipid" },
-  "signin": {
-    "title": "Mag-sign in",
-    "intro": "Subaybayan ang gamit ng kuryente ng negosyo mo at bawasan ang nasasayang na kuryente.",
-    "email": "Email",
-    "password": "Password",
-    "submit": "Mag-sign in"
-  }
+  "splash": { "status": "Binubuksan ang WattTipid" }
 }

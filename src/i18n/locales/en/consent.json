@@ -1,1 +1,51 @@
-{}
+{
+  "title": "Terms of Service and data privacy consent",
+  "intro": "Please read this before you use WattTipid. It explains what we collect, who can see it, how long we keep it and what your rights are.",
+  "version": "Version {{version}}",
+  "sections": {
+    "about": {
+      "title": "What WattTipid does",
+      "text": "WattTipid follows the electricity use of your whole business through the monitoring unit at your main panel. It looks for avoidable power loss, sends alerts, estimates your bill and shows what you have saved. It sees the total load only. It does not identify individual appliances."
+    },
+    "collect": {
+      "title": "What we collect",
+      "intro": "We collect only what is needed:",
+      "readings": "Electrical readings: voltage, current, power, power factor, frequency and energy (kWh), about every 5 seconds.",
+      "contact": "Contact details: your name, email, mobile number and language.",
+      "business": "Details you enter in setup: business name, purok, type, opening hours, your rate per kWh and an optional budget.",
+      "nothingElse": "We do not collect photos, voice or the location of your phone."
+    },
+    "use": {
+      "title": "How we use it",
+      "text": "We use your data to show your live use, find avoidable power loss, estimate your bill and show your savings. During the pilot study we also use it, with the feedback you give on alerts, to improve how losses are detected. We use it for nothing else."
+    },
+    "who": {
+      "title": "Who can see it",
+      "owner": "You can see the data of your own business in the app.",
+      "team": "The pilot team (the admins) can see the data of every business in the pilot, to check that the units work and the data is good.",
+      "noSale": "We do not sell your data or share it with anyone else."
+    },
+    "keep": {
+      "title": "How long we keep it",
+      "raw": "Raw readings are kept for about 30 days.",
+      "summaries": "One-minute summaries are kept for the whole study period."
+    },
+    "rights": {
+      "title": "Your rights",
+      "delete": "You can ask us to delete your data at any time. Go to Settings, then Privacy and data, and choose Request deletion.",
+      "access": "You can see what we hold about you in the app, and export your readings and alerts as a CSV file from Usage, then Reports.",
+      "law": "WattTipid follows the Data Privacy Act of 2012 (Republic Act No. 10173)."
+    },
+    "notBill": {
+      "title": "Estimates are not bills",
+      "text": "The readings and estimates in WattTipid are for monitoring. They are not utility meter readings and they are not official bills."
+    }
+  },
+  "agreement": "By choosing Accept and continue you agree to the above. This is in addition to the written consent form you signed with the pilot team.",
+  "accept": "I have read and accept the Terms of Service and data privacy consent.",
+  "submit": "Accept and continue",
+  "submitting": "Saving…",
+  "mustAccept": "Tick the box to continue.",
+  "signOut": "Sign out",
+  "error": "We could not save your choice. Please try again."
+}
