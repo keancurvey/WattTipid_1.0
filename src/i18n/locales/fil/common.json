@@ -83,6 +83,7 @@
   "offline": {
     "title": "Offline ka",
     "text": "Ipinapakita ang huling natanggap noong {{time}}. Maghihintay munang ma-sync ang mga pagbabagong gagawin mo.",
-    "waiting": "Naghihintay ma-sync: {{count}}."
+    "waiting": "Naghihintay ma-sync: {{count}}.",
+    "queuedBadge": "Naghihintay ng sync"
   }
 }

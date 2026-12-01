@@ -68,7 +68,6 @@
     "started": "Started: {{name}}",
     "done": "Done: {{name}}",
     "reset": "Data reset",
-    "alert": "Alert: {{type}} ({{severity}})",
     "instant": "Done: {{name}}",
     "unavailable": "{{name}}: {{reason}}"
   },
@@ -82,7 +81,8 @@
     "setup": "Fill setup (Panaligan Laundry Shop)",
     "freeUnit": "Fill the free unit (WT-0009 and its key)",
     "usedUnit": "Fill a unit already in use (WT-0004)",
-    "wrongKey": "Fill a wrong key"
+    "wrongKey": "Fill a wrong key",
+    "feedbackNote": "Fill feedback note"
   },
   "account": {
     "marites": "Owner (Marites)",

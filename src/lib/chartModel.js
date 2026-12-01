@@ -1,3 +1,6 @@
+import { THRESHOLDS as T } from '../config/thresholds.js';
+import { DAY, MIN } from './time.js';
+
 // What the live chart on Home draws (spec D4, PLAN.md Section 4 charts): the actual power per minute, the expected power and its
 // band from the baseline, the periods an alert flagged, and the periods with no readings (a gap is never drawn as zero load).
 // rows come from the `readings` action with the expected band; gaps from the unit's open gaps; alerts from the `alerts` action.
@@ -17,4 +20,12 @@ export function buildLoadChart({ rows, alerts = [], gaps = [], from, to }) {
     maxW: values.length ? Math.max(...values) : null,
     latestW: latest ? latest.p : null,
   };
+}
+
+// The window an alert's chart shows (D7): an hour either side of an event, or per hour for a drift that lasted days.
+export function chartWindow(alert, dataNow) {
+  const C = T.alertChart;
+  const long = (alert.endTs - alert.startTs) / MIN > C.hourlyAboveMin;
+  const pad = long ? C.hourlyPadDays * DAY : C.padMin * MIN;
+  return { from: alert.startTs - pad, to: Math.min(dataNow, alert.endTs + pad), resolution: long ? 'hour' : '1min', axis: long ? 'day' : 'time' };
 }

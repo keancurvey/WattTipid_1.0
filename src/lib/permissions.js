@@ -39,6 +39,7 @@ const SCREEN_SECTIONS = {
   setup: ['fill', 'reset'],
   pairing: ['fill', 'reset'],
   owner: OWNER_SECTIONS,
+  ownerAlert: ['fill', ...OWNER_SECTIONS],
   admin: ADMIN_SECTIONS,
 };
 export function gearSections({ screen, role }) {
@@ -83,6 +84,7 @@ export function guardRedirect(pathname, visitor) {
 
 // Which gear screen a URL is (the gear's actions per screen are listed in SCREEN_SECTIONS below).
 export function gearScreenOfPath(pathname) {
+  if (/^\/owner\/alerts\/[^/]+/.test(pathname)) return 'ownerAlert';
   if (pathname.startsWith('/owner')) return 'owner';
   if (pathname.startsWith('/admin')) return 'admin';
   const first = pathname.split('/')[1];

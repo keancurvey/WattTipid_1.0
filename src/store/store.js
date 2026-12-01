@@ -135,6 +135,22 @@ export function createStore({
     return { ...record, syncState: 'queued' };
   };
 
+  // ---------- notifications read state (D9) ----------
+  // The bell's unread count is real: a notification is read when the owner opens it or marks all as read. Owners reach their own only.
+  store.markNotificationRead = (id) => {
+    const s = sel.requireSession(state);
+    const n = state.notifications.find((x) => x.id === id && x.userId === s.userId);
+    if (!n) throw new StoreError('not_found');
+    if (!n.readAt) store.dispatch({ type: 'upsert', table: 'notifications', record: { ...n, readAt: now() } });
+  };
+  store.markAllNotificationsRead = () => {
+    const s = sel.requireSession(state);
+    const t = now();
+    const records = state.notifications.filter((x) => x.userId === s.userId && !x.readAt).map((x) => ({ ...x, readAt: t }));
+    if (records.length) store.dispatch({ type: 'upsertMany', table: 'notifications', records });
+    return records.length;
+  };
+
   // ---------- ingestion (called by the unit, authenticated by its key) ----------
   store.ingest = (batch, deviceKey) => {
     const device = state.devices.find((d) => d.id === batch?.device_id);

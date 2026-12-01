@@ -27,5 +27,118 @@
   "duration": {
     "minutes": "{{minutes}} min",
     "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "retry": "Try again",
+  "error": "We could not load your alerts. Please try again.",
+  "count_one": "{{count}} alert",
+  "count_other": "{{count}} alerts",
+  "filters": {
+    "title": "Filter alerts",
+    "type": "Type",
+    "severity": "Severity",
+    "status": "Status",
+    "all": "All",
+    "clear": "Clear filters"
+  },
+  "empty": {
+    "title": "No alerts yet",
+    "text": "When your unit sees extra power use, it shows up here with what to check.",
+    "filteredTitle": "No alerts match",
+    "filteredText": "Try a different type, severity or status."
+  },
+  "card": {
+    "since": "Since {{start}}",
+    "period": "{{start}} to {{end}}",
+    "loss": "Estimated extra use: {{kwh}} kWh, about {{php}}",
+    "snoozedUntil": "Snoozed until {{time}}"
+  },
+  "banner": {
+    "new": "High severity: {{type}}",
+    "rose": "Now high severity: {{type}}"
+  },
+  "detail": {
+    "title": "Alert",
+    "back": "All alerts",
+    "notFoundTitle": "Alert not found",
+    "notFoundText": "This alert does not exist or is not part of your account.",
+    "error": "We could not load this alert. Please try again.",
+    "lossLabel": "Estimated extra use",
+    "kwhLabel": "Energy",
+    "phpLabel": "Cost",
+    "kwh": "kWh",
+    "lossNote": "An estimate from your readings and your rate of {{tariff}} per kWh.",
+    "actionTitle": "What to check",
+    "chartTitle": "Expected and actual power",
+    "chartNone": "No readings are available for this period.",
+    "chartSummary": "Power in this period: between {{min}} and {{max}} W.",
+    "lossOngoing": "Extra power use is shaded, starting {{start}}.",
+    "lossPeriod": "Extra power use is shaded, from {{start}} to {{end}}."
+  },
+  "actions": {
+    "title": "Actions",
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve",
+    "snooze": "Snooze",
+    "cancel": "Cancel",
+    "error": "That did not save. Please try again.",
+    "acknowledgedDone": "Alert acknowledged",
+    "resolvedDone": "Alert resolved",
+    "snoozedDone": "Alert snoozed",
+    "feedbackDone": "Thanks for your answer",
+    "queued": "Saved. It will sync when you are back online.",
+    "snoozedUntil": "Snoozed until {{time}}. Banners and emails for this alert are paused."
+  },
+  "feedback": {
+    "title": "Was this alert useful?",
+    "hint": "Optional note. Your answer helps WattTipid learn.",
+    "notePlaceholder": "Add a note (optional)",
+    "useful": "Useful",
+    "falseAlarm": "False alarm",
+    "saved": "Your answer: {{label}}",
+    "label": {
+      "useful": "Useful",
+      "false_alarm": "False alarm"
+    }
+  },
+  "resolveSheet": {
+    "title": "Resolve this alert",
+    "text": "Mark it resolved once you have checked and dealt with it.",
+    "note": "Note (optional)"
+  },
+  "snoozeSheet": {
+    "title": "Snooze this alert",
+    "text": "Pause banners and emails for this alert. It stays in your list.",
+    "options": {
+      "1h": "1 hour",
+      "4h": "4 hours",
+      "until6am": "Until 6:00 AM"
+    }
+  },
+  "timeline": {
+    "title": "Status",
+    "note": "Note: {{note}}"
+  },
+  "notices": {
+    "title": "Notifications",
+    "error": "We could not load your notifications. Please try again.",
+    "emptyTitle": "No notifications yet",
+    "emptyText": "Alerts, budget warnings and monthly summaries appear here.",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "markAll": "Mark all as read",
+    "unreadMark": "New",
+    "alertNew": "{{severity}} severity: {{type}}",
+    "alertRose": "Now {{severity}} severity: {{type}}",
+    "budgetTitle": "Your bill is projected over budget",
+    "budgetText": "Your estimated bill for this month is on track for {{pct}}% of your budget.",
+    "summaryTitle": "Monthly summary ready",
+    "summaryText": "Your summary for {{month}} is ready.",
+    "caughtUpTitle": "Data caught up",
+    "caughtUpText": "Readings from {{from}} to {{to}} have arrived.",
+    "email": {
+      "sent": "Email sent",
+      "held": "Email held until {{time}}",
+      "limited": "Email limit reached"
+    }
   }
 }

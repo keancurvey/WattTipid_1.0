@@ -267,12 +267,14 @@ export function writeAlerts(state, ctx, events, now) {
   const sentLog = state.notifications.filter((n) => n.establishmentId === ctx.est.id && n.email?.state === 'sent').map((n) => n.email.sentAt);
   const owner = ctx.est.ownerId;
   const notify = (alert, escalated) => {
-    const email = emailDecision({ now, settings: ctx.notif, kind: 'alert', type: alert.type, severity: alert.severity, sentLog });
+    // A snoozed alert (D7) keeps its bell entry but raises no banner and sends no email until the snooze ends.
+    const snoozed = alert.snoozedUntil != null && alert.snoozedUntil > now;
+    const email = snoozed ? { state: 'none' } : emailDecision({ now, settings: ctx.notif, kind: 'alert', type: alert.type, severity: alert.severity, sentLog });
     if (email.state === 'sent') sentLog.push(now);
     const n = makeNotification({
       userId: owner, establishmentId: ctx.est.id, kind: 'alert', now, email,
       params: { alertId: alert.id, type: alert.type, severity: alert.severity, escalated },
-      banner: alert.severity === 'high',
+      banner: alert.severity === 'high' && !snoozed,
     });
     notifications.push(n);
     if (email.state !== 'none') alert.emailNotificationId = n.id;

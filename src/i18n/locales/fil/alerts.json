@@ -27,5 +27,118 @@
   "duration": {
     "minutes": "{{minutes}} min",
     "hoursMinutes": "{{hours}} oras {{minutes}} min"
+  },
+  "retry": "Subukan muli",
+  "error": "Hindi namin ma-load ang iyong mga alerto. Pakisubukan muli.",
+  "count_one": "{{count}} alerto",
+  "count_other": "{{count}} alerto",
+  "filters": {
+    "title": "I-filter ang mga alerto",
+    "type": "Uri",
+    "severity": "Bigat",
+    "status": "Katayuan",
+    "all": "Lahat",
+    "clear": "I-clear ang mga filter"
+  },
+  "empty": {
+    "title": "Wala pang alerto",
+    "text": "Kapag may nakitang sobrang gamit ng kuryente ang unit, lalabas dito kasama ang dapat tingnan.",
+    "filteredTitle": "Walang tugma na alerto",
+    "filteredText": "Subukan ang ibang uri, bigat o katayuan."
+  },
+  "card": {
+    "since": "Mula {{start}}",
+    "period": "{{start}} hanggang {{end}}",
+    "loss": "Tantiyang sobrang gamit: {{kwh}} kWh, humigit-kumulang {{php}}",
+    "snoozedUntil": "Naka-snooze hanggang {{time}}"
+  },
+  "banner": {
+    "new": "Mataas na bigat: {{type}}",
+    "rose": "Mataas na ang bigat: {{type}}"
+  },
+  "detail": {
+    "title": "Alerto",
+    "back": "Lahat ng alerto",
+    "notFoundTitle": "Hindi makita ang alerto",
+    "notFoundText": "Wala ang alertong ito o hindi ito sa iyong account.",
+    "error": "Hindi namin ma-load ang alertong ito. Pakisubukan muli.",
+    "lossLabel": "Tantiyang sobrang gamit",
+    "kwhLabel": "Enerhiya",
+    "phpLabel": "Gastos",
+    "kwh": "kWh",
+    "lossNote": "Tantiya mula sa iyong mga reading at sa iyong rate na {{tariff}} kada kWh.",
+    "actionTitle": "Ano ang dapat tingnan",
+    "chartTitle": "Inaasahan at aktwal na power",
+    "chartNone": "Walang reading sa panahong ito.",
+    "chartSummary": "Power sa panahong ito: mula {{min}} hanggang {{max}} W.",
+    "lossOngoing": "Naka-shade ang sobrang gamit ng power, mula {{start}}.",
+    "lossPeriod": "Naka-shade ang sobrang gamit ng power, mula {{start}} hanggang {{end}}."
+  },
+  "actions": {
+    "title": "Mga aksyon",
+    "acknowledge": "Natanggap ko",
+    "resolve": "Naayos na",
+    "snooze": "I-snooze",
+    "cancel": "Kanselahin",
+    "error": "Hindi na-save. Pakisubukan muli.",
+    "acknowledgedDone": "Natanggap na ang alerto",
+    "resolvedDone": "Naayos na ang alerto",
+    "snoozedDone": "Na-snooze ang alerto",
+    "feedbackDone": "Salamat sa iyong sagot",
+    "queued": "Na-save. Mase-sync ito kapag online ka na ulit.",
+    "snoozedUntil": "Naka-snooze hanggang {{time}}. Naka-pause ang mga banner at email para sa alertong ito."
+  },
+  "feedback": {
+    "title": "Nakatulong ba ang alertong ito?",
+    "hint": "May tala kung gusto mo. Nakakatulong ang sagot mo para matuto ang WattTipid.",
+    "notePlaceholder": "Magdagdag ng tala (opsyonal)",
+    "useful": "Nakatulong",
+    "falseAlarm": "Maling alarma",
+    "saved": "Ang sagot mo: {{label}}",
+    "label": {
+      "useful": "Nakatulong",
+      "false_alarm": "Maling alarma"
+    }
+  },
+  "resolveSheet": {
+    "title": "Ayusin ang alertong ito",
+    "text": "Markahang naayos na kapag nasuri at naasikaso mo na.",
+    "note": "Tala (opsyonal)"
+  },
+  "snoozeSheet": {
+    "title": "I-snooze ang alertong ito",
+    "text": "I-pause ang mga banner at email para sa alertong ito. Mananatili ito sa listahan mo.",
+    "options": {
+      "1h": "1 oras",
+      "4h": "4 na oras",
+      "until6am": "Hanggang 6:00 AM"
+    }
+  },
+  "timeline": {
+    "title": "Katayuan",
+    "note": "Tala: {{note}}"
+  },
+  "notices": {
+    "title": "Mga abiso",
+    "error": "Hindi namin ma-load ang iyong mga abiso. Pakisubukan muli.",
+    "emptyTitle": "Wala pang abiso",
+    "emptyText": "Dito lalabas ang mga alerto, babala sa budget at buwanang buod.",
+    "unread_one": "{{count}} hindi pa nababasa",
+    "unread_other": "{{count}} hindi pa nababasa",
+    "markAll": "Markahang nabasa na lahat",
+    "unreadMark": "Bago",
+    "alertNew": "{{severity}} na bigat: {{type}}",
+    "alertRose": "{{severity}} na ang bigat: {{type}}",
+    "budgetTitle": "Lampas sa budget ang tantiya ng bill mo",
+    "budgetText": "Ang tantiyang bill mo ngayong buwan ay papunta sa {{pct}}% ng iyong budget.",
+    "summaryTitle": "Handa na ang buwanang buod",
+    "summaryText": "Handa na ang buod mo para sa {{month}}.",
+    "caughtUpTitle": "Naabot na ang data",
+    "caughtUpText": "Dumating na ang mga reading mula {{from}} hanggang {{to}}.",
+    "email": {
+      "sent": "Naipadala ang email",
+      "held": "Naka-hold ang email hanggang {{time}}",
+      "limited": "Naabot na ang limitasyon ng email"
+    }
   }
 }

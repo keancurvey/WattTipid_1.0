@@ -68,7 +68,6 @@
     "started": "Nagsimula: {{name}}",
     "done": "Tapos na: {{name}}",
     "reset": "Na-reset ang datos",
-    "alert": "Alerto: {{type}} ({{severity}})",
     "instant": "Tapos na: {{name}}",
     "unavailable": "{{name}}: {{reason}}"
   },
@@ -82,7 +81,8 @@
     "setup": "Punan ang setup (Panaligan Laundry Shop)",
     "freeUnit": "Punan ang libreng unit (WT-0009 at ang key nito)",
     "usedUnit": "Punan ang unit na gamit na (WT-0004)",
-    "wrongKey": "Punan ng maling key"
+    "wrongKey": "Punan ng maling key",
+    "feedbackNote": "Punan ang tala ng feedback"
   },
   "account": {
     "marites": "May-ari (Marites)",

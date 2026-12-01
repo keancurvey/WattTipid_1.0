@@ -243,7 +243,6 @@ function AlertCard({ alert }) {
   }
   const text = alertText(t, alert, lng);
   return (
-    // TEMP: the alert detail page is built in Prompt 5; until then /owner/alerts/:id shows a placeholder.
     <Card as={Link} to={`/owner/alerts/${alert.id}`} interactive className="home__alert home__alert--link">
       <h2 className="home__title">{t('alert.title')}</h2>
       <div className="home__chips">

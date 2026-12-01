@@ -83,6 +83,7 @@
   "offline": {
     "title": "You are offline",
     "text": "Showing what was last received at {{time}}. Changes you make will wait to sync.",
-    "waiting": "Waiting to sync: {{count}}."
+    "waiting": "Waiting to sync: {{count}}.",
+    "queuedBadge": "Waiting to sync"
   }
 }
