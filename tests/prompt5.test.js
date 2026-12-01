@@ -86,8 +86,8 @@ test('read state needs a signed-in account', async () => {
 
 test('what a notification opens, and its email badge', () => {
   assert.equal(noticeTarget({ kind: 'alert', params: { alertId: 'al-1' } }), '/owner/alerts/al-1');
-  assert.equal(noticeTarget({ kind: 'budget', params: {} }), '/owner/usage');
-  assert.equal(noticeTarget({ kind: 'summary', params: {} }), '/owner/usage');
+  assert.equal(noticeTarget({ kind: 'budget', params: {} }), '/owner/usage/bill');
+  assert.equal(noticeTarget({ kind: 'summary', params: {} }), '/owner/usage/reports');
   assert.equal(noticeTarget({ kind: 'dataCaughtUp', params: {} }), '/owner/home');
   assert.equal(emailBadge({ email: { state: 'none' } }), null);
   assert.deepEqual(emailBadge({ email: { state: 'sent', sentAt: 1 } }), { variant: 'emailSent', key: 'sent', ts: null });
