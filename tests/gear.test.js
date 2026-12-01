@@ -20,7 +20,7 @@ test('every translation key used by the presenter components exists in both lang
   const dir = new URL('components/presenter/', root);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.jsx'))) {
     const text = readFileSync(new URL(file, dir), 'utf8');
-    const defaultNs = file === 'ScenarioToasts.jsx' ? 'common' : 'presenter';
+    const defaultNs = 'presenter';
     for (const m of text.matchAll(/\bt\('([\w:.]+)'/g)) {
       const [ns, key] = m[1].includes(':') ? m[1].split(':') : [defaultNs, m[1]];
       for (const lng of ['en', 'fil']) assert.equal(typeof pick(read(lng, ns), key), 'string', `${file}: ${lng} ${ns}:${key}`);
