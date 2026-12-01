@@ -1,0 +1,23 @@
+/* Establishment setup and pairing. Tokens only (src/styles/tokens.css). */
+.setup { grid-template-columns: minmax(0, 1fr); }
+.setup__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.setup__hours { display: grid; gap: var(--space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.setup__legend { padding: 0; font-family: var(--font-ui); font-size: var(--text-lg); font-weight: 600; }
+.setup__intro { color: var(--ink-600); font-size: var(--text-sm); }
+.setup__days { display: grid; gap: var(--space-3); }
+.setup__day { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius-control); background: var(--surface-strong); }
+.setup__times { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.setup__times .field, .setup__times .field__control { min-width: 0; max-width: 100%; }
+.pairing__facts { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); border: var(--line); border-radius: var(--radius-control); background: var(--surface-strong); }
+.pairing__facts > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.pairing__facts dt { color: var(--ink-600); }
+.pairing__facts dd { margin: 0; font-family: var(--font-ui); font-weight: 500; }
+.pairing__done { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+.pairing__art { width: 7.5rem; height: 7.5rem; }
+.pairing__done p { color: var(--ink-600); }
+@media (min-width: 30rem) {
+  .setup__times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 40rem) {
+  .setup__row { grid-template-columns: 2fr 1fr; }
+}

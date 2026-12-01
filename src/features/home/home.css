@@ -1,0 +1,37 @@
+/* Home (owner). Tokens only (src/styles/tokens.css). */
+.home { display: grid; gap: var(--space-5); align-items: start; }
+.home__banners { display: grid; gap: var(--space-3); }
+.home__banners:empty { display: none; }
+.home__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.home__title { font-size: var(--text-xl); }
+.home__subtitle { font-size: var(--text-lg); font-weight: 600; }
+.home__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.home__live, .home__chart, .home__unit, .home__bill, .home__alert { display: grid; gap: var(--space-4); }
+.home__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-4); }
+.home__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home__updated { color: var(--ink-600); font-size: var(--text-sm); }
+.home__waiting, .home__note { color: var(--ink-600); font-size: var(--text-sm); }
+.home__facts { display: grid; gap: var(--space-2); margin: 0; }
+.home__facts > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2rem; }
+.home__facts dt { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink-600); }
+.home__facts dt svg { width: 1.125rem; height: 1.125rem; }
+.home__facts dd { margin: 0; font-family: var(--font-ui); font-weight: 500; }
+.home__gaps { display: grid; gap: var(--space-2); }
+.home__gaps ul { display: grid; gap: var(--space-1); }
+.home__budget { display: grid; gap: var(--space-2); }
+.home__bar { height: 0.75rem; border-radius: var(--radius-pill); background: var(--primary-100); overflow: hidden; }
+.home__bar-fill { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--primary-600); }
+.home__bar-fill--over { background: var(--attention-500); }
+.home__alert--link { display: grid; gap: var(--space-3); color: inherit; text-decoration: none; }
+.home__alert-type { font-weight: 600; }
+.home__savings { display: flex; align-items: flex-start; gap: var(--space-4); }
+.home__icon { width: 2rem; height: 2rem; flex: none; color: var(--primary-600); }
+.home__stack { display: grid; gap: var(--space-2); min-width: 0; }
+.home__link { font-family: var(--font-ui); font-weight: 500; }
+
+.home__cols { display: grid; gap: var(--space-5); align-items: start; }
+.home__col { display: grid; gap: var(--space-5); min-width: 0; }
+
+@media (min-width: 64rem) {
+  .home__cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
