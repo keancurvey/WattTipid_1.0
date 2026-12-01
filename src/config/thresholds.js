@@ -45,6 +45,10 @@ export const THRESHOLDS = {
   email: { maxPerHour: 4 },
   quietHours: { from: '22:00', to: '06:00' },
   snoozeOptions: ['1h', '4h', 'until6am'],
+  // Banner (D9): a banner is shown for alerts raised in the last few minutes and goes away by itself.
+  banner: { autoDismissSec: 8, recentMin: 2 },
+  // Alert detail (D7): how much of the load shows around an alert; events longer than a day are drawn per hour.
+  alertChart: { padMin: 60, hourlyAboveMin: 360, hourlyPadDays: 2 },
   retention: { rawDays: 30 },
   // Live update: a record every 5 s, an upload every 10 s, at most 100 records per batch.
   live: { recordSec: 5, uploadSec: 10, maxBatch: 100, ringSize: 120, offlineAfterMin: 3 },

@@ -1,16 +1,17 @@
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { TriangleAlert, WifiOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { timeOfDay, watts } from '../../lib/format.js';
+import { dateTime, timeOfDay, watts } from '../../lib/format.js';
 import './charts.css';
 
 // The live load chart (CLAUDE.md Section 6, Charts): actual power solid in --primary-600, expected power dashed in --ink-400 inside
 // a --primary-100 band, a loss period shaded with --alert-600 at low opacity. Every chart has a one-line summary (also its
 // aria-label); out-of-range periods carry an icon and a caption, never colour alone. Tooltips are reachable with the arrow keys
 // (the chart's accessibility layer).
-export default function LoadChart({ model, summary, height = 220 }) {
+export default function LoadChart({ model, summary, height = 220, axis = 'time' }) {
   const { t, i18n } = useTranslation('home');
   const lng = i18n.language;
+  const when = axis === 'day' ? dateTime : timeOfDay;
   const { points, lossPeriods, gapPeriods, hasBand, from, to } = model;
 
   const tip = ({ active, payload }) => {
@@ -18,7 +19,7 @@ export default function LoadChart({ model, summary, height = 220 }) {
     const d = payload[0].payload;
     return (
       <div className="chart__tip">
-        <p className="chart__tip-time">{timeOfDay(d.ts, lng)}</p>
+        <p className="chart__tip-time">{when(d.ts, lng)}</p>
         {d.missing ? <p>{t('chart.gap')}</p> : (
           <>
             <p>{t('chart.actual')}: <strong>{watts(d.p, lng)} {t('units.w')}</strong></p>
@@ -36,7 +37,7 @@ export default function LoadChart({ model, summary, height = 220 }) {
           <ComposedChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer>
             <CartesianGrid stroke="var(--ink-300)" strokeDasharray="2 4" vertical={false} />
             <XAxis
-              dataKey="ts" type="number" scale="time" domain={[from, to]} tickCount={4} tickFormatter={(v) => timeOfDay(v, lng)}
+              dataKey="ts" type="number" scale="time" domain={[from, to]} tickCount={4} tickFormatter={(v) => when(v, lng)}
               stroke="var(--ink-600)" tick={{ fill: 'var(--ink-600)', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'var(--ink-300)' }}
             />
             <YAxis

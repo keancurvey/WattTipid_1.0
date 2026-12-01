@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Logo from '../ui/Logo.jsx';
@@ -19,15 +20,10 @@ export default function TopBar({ role, establishmentName, unreadCount = 0 }) {
         <div className="topbar__actions">
           <LanguageToggle />
           {role === 'owner' && (
-            <button type="button" className="icon-btn" aria-label={t('topbar.notifications')}>
+            <Link to="/owner/notifications" className="icon-btn" aria-label={unreadCount > 0 ? `${t('topbar.notifications')}, ${t('topbar.unread', { count: unreadCount })}` : t('topbar.notifications')}>
               <Bell aria-hidden="true" />
-              {unreadCount > 0 && (
-                <>
-                  <span className="icon-btn__count" aria-hidden="true">{unreadCount}</span>
-                  <span className="visually-hidden">{t('topbar.unread', { count: unreadCount })}</span>
-                </>
-              )}
-            </button>
+              {unreadCount > 0 && <span className="icon-btn__count" aria-hidden="true">{unreadCount}</span>}
+            </Link>
           )}
         </div>
       </div>

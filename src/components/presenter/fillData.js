@@ -29,3 +29,6 @@ export const UNIT_FILLS = {
   used: { id: 'WT-0004', key: UNIT_KEYS['WT-0004'] },
   wrongKey: { id: FREE_UNIT.id, key: 'K000-0000-0000' },
 };
+
+// The note the gear types into the feedback field of an alert (PLAN.md Section 7).
+export const FEEDBACK_NOTE = 'I checked the shop and switched off what was left on.';

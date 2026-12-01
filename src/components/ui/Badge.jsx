@@ -1,4 +1,4 @@
-import { CircleCheck, Info, TriangleAlert, OctagonAlert, GraduationCap, Eye } from 'lucide-react';
+import { CircleCheck, Info, TriangleAlert, OctagonAlert, GraduationCap, Eye, Mail, MailX, Clock, CloudOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 // Every variant carries an icon (or a dot) and a text label, so status is never shown by colour alone.
@@ -15,6 +15,10 @@ const VARIANTS = {
   resolved: { tone: 'normal', Icon: CircleCheck },
   online: { tone: 'normal', dot: true },
   offline: { tone: 'neutral', dot: true },
+  emailSent: { tone: 'normal', Icon: Mail },
+  emailHeld: { tone: 'attention', Icon: Clock },
+  emailLimited: { tone: 'neutral', Icon: MailX },
+  queued: { tone: 'neutral', Icon: CloudOff },
 };
 
 export default function Badge({ variant, children, className = '' }) {

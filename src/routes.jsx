@@ -9,12 +9,16 @@ import SignUp from './features/auth/SignUp.jsx';
 import { useVisitor } from './features/auth/useVisitor.js';
 import TempPage from './features/temp/TempPage.jsx';
 import TempSettings from './features/temp/TempSettings.jsx';
+import AlertDetail from './features/alerts/AlertDetail.jsx';
+import AlertsList from './features/alerts/AlertsList.jsx';
 import Home from './features/home/Home.jsx';
+import Notifications from './features/notifications/Notifications.jsx';
 import Pairing from './features/setup/Pairing.jsx';
 import Setup from './features/setup/Setup.jsx';
 
 function screenFor(role, path, labelKey, art) {
   if (role === 'owner' && path === 'home') return <Home />;
+  if (role === 'owner' && path === 'alerts') return <AlertsList />;
   return path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />;
 }
 
@@ -30,8 +34,8 @@ function roleRoutes(role) {
           element={screenFor(role, path, labelKey, art)}
         />
       ))}
-      {/* TEMP: the alert detail page is built in Prompt 5. */}
-      {role === 'owner' && <Route path="alerts/:id" element={<TempPage labelKey="nav.owner.alerts" art="bell" />} />}
+      {role === 'owner' && <Route path="alerts/:id" element={<AlertDetail />} />}
+      {role === 'owner' && <Route path="notifications" element={<Notifications />} />}
     </Route>
   );
 }
