@@ -198,3 +198,5 @@
   .splash__art--b { right: 24%; }
   .splash__art--c { left: 30%; }
 }
+
+.offline-banner { margin-bottom: var(--space-5); }

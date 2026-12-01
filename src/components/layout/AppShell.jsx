@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { NAV } from './navConfig.js';
 import SideNav from './SideNav.jsx';
 import TopBar from './TopBar.jsx';
+import OfflineBanner from './OfflineBanner.jsx';
 import BottomTabs from './BottomTabs.jsx';
 import { useSelector } from '../../store/StoreProvider.jsx';
 
@@ -22,6 +23,7 @@ export default function AppShell({ role }) {
         />
         <main className="shell__content">
           <div className="shell__inner">
+            <OfflineBanner />
             <Outlet />
           </div>
         </main>
