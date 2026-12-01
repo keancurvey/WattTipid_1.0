@@ -22,7 +22,10 @@ test('the unit link status: online, then offline after 3 minutes without an uplo
   const app = await makeApp();
   const link = getUnitLink();
   assert.equal(link.status('WT-0001').online, true);
-  app.store.dispatch({ type: 'upsert', table: 'devices', record: { ...app.store.getState().devices[0], wifi: 'lost' } });
+  // A lost Wi-Fi flag alone does not make the unit offline: it takes 3 minutes without an upload (PLAN.md 5.5).
+  app.store.dispatch({ type: 'upsert', table: 'devices', record: { ...app.store.getState().devices[0], wifi: 'lost', lastSeen: app.now() - 2 * 60000 } });
+  assert.equal(link.status('WT-0001').online, true);
+  app.advance(61 * 1000);
   assert.equal(link.status('WT-0001').online, false);
   assert.equal(link.pair('WT-0009', 'nope').ok, false);
 });

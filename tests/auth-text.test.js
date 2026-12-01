@@ -19,7 +19,7 @@ function flatten(obj, prefix = '') {
 test('every translation key used by the sign-in, sign-up, forgot password and consent screens exists in both languages', () => {
   const files = [
     ...readdirSync(new URL('features/auth/', root)).filter((f) => f.endsWith('.jsx')).map((f) => `features/auth/${f}`),
-    'features/temp/TempSetup.jsx', 'features/temp/TempSettings.jsx',
+    'features/temp/TempSettings.jsx',
   ];
   let checked = 0;
   for (const file of files) {

@@ -134,7 +134,7 @@ test('sign up: Ramil gets an owner account with the chosen language, is signed i
   assert.equal(user.id, 'u-owner-9');
   assert.equal(persist.readSession().userId, 'u-owner-9');
   assert.equal(sel.ownEstablishment(s), null);
-  assert.deepEqual(sel.visitorOf(s), { session: s.session, hasConsent: false, hasEstablishment: false });
+  assert.deepEqual(sel.visitorOf(s), { session: s.session, hasConsent: false, hasEstablishment: false, hasUnit: false });
   // the account works for a later sign-in with the same password
   store.clearSession();
   assert.equal((await store.actions.sign_in({ email: RAMIL.email, password: RAMIL.password })).userId, 'u-owner-9');
@@ -268,7 +268,7 @@ test('Reset data restores the seed accounts and removes the new owner and any pe
 });
 
 // ---------- landing and guards (lib/permissions.js) ----------
-const v = (role, hasConsent, hasEstablishment) => ({ session: role ? { userId: 'u', role } : null, hasConsent, hasEstablishment });
+const v = (role, hasConsent, hasEstablishment, hasUnit = hasEstablishment) => ({ session: role ? { userId: 'u', role } : null, hasConsent, hasEstablishment, hasUnit });
 
 test('landing: signed out, admin, owner without consent, owner without establishment, owner with both', () => {
   assert.equal(landingPath(v(null, false, false)), '/signin');
@@ -291,6 +291,7 @@ test('guards: every visitor may open only the routes of their own area (owner ca
     consent: ['/consent'],
     setup: ['/setup'],
   };
+  paths.owner.push('/pairing');
   const areaOfVisitor = { out: 'public', admin: 'admin', consent: 'consent', setup: 'setup', owner: 'owner' };
   for (const [who, visitor] of Object.entries(visitors)) {
     for (const [area, list] of Object.entries(paths)) {
@@ -302,6 +303,14 @@ test('guards: every visitor may open only the routes of their own area (owner ca
       }
     }
   }
+  // Prompt 4: an owner who has just saved the setup (no unit yet) is taken to the pairing wizard; one with a unit goes Home.
+  assert.equal(guardRedirect('/setup', v('owner', true, true, false)), '/pairing');
+  assert.equal(guardRedirect('/setup', v('owner', true, true, true)), '/owner/home');
+  assert.equal(guardRedirect('/pairing', v('owner', true, true, false)), null, 'pairing can be reopened without a unit');
+  assert.equal(guardRedirect('/pairing', v('owner', true, false)), '/setup', 'setup comes before pairing');
+  assert.equal(guardRedirect('/pairing', v('owner', false, false)), '/consent');
+  assert.equal(guardRedirect('/pairing', v('admin', false, false)), '/admin/overview');
+  assert.equal(guardRedirect('/pairing', v(null, false, false)), '/signin');
   assert.equal(guardRedirect('/admin/overview', visitors.owner), '/owner/home');
   assert.equal(guardRedirect('/owner/home', visitors.admin), '/admin/overview');
   assert.equal(guardRedirect('/owner/home', visitors.out), '/signin');

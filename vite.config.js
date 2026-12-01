@@ -8,6 +8,8 @@ export default defineConfig({
   base,
   oxc: { jsx: { runtime: 'automatic' } },
   build: {
+    // The app is one precached bundle that must open offline; recharts (the live chart) is part of it.
+    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       // react-router and lucide-react carry "use client" markers that mean nothing in a browser-only build.
       onLog(level, log, defaultHandler) {
