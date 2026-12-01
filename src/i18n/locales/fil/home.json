@@ -1,1 +1,93 @@
-{}
+{
+  "retry": "Subukan ulit",
+  "error": "Hindi namin na-load ang iyong mga reading. Pakisubukan ulit.",
+  "updated": "Na-update {{ago}}",
+  "units": {
+    "w": "W",
+    "v": "V",
+    "a": "A",
+    "hz": "Hz",
+    "kwh": "kWh"
+  },
+  "noUnit": {
+    "title": "I-pair ang iyong unit",
+    "text": "I-pair ang iyong Smart Power Monitoring Unit para makita ang live load, ang bill mo at anumang sobrang gamit ng kuryente.",
+    "action": "I-pair ang unit"
+  },
+  "learning": {
+    "titleDay1": "Nag-aaral, araw 1",
+    "title": "Nag-aaral, {{days}} sa {{min}} araw",
+    "text": "Inaaral ng WattTipid kung ano ang normal sa iyong negosyo. Magsisimula ang mga alerto sa kakaibang gamit pagkatapos ng {{min}} araw ng mga reading ({{rec}} ang pinakamainam). Hanggang doon, sinusuri nito ang boltahe, current, power factor at ang load limit mo."
+  },
+  "caughtUp": {
+    "title": "Nahabol na ang data",
+    "text": "Dumating na ang mga reading mula {{from}} hanggang {{to}}. Na-update na ang iyong mga chart at pagsusuri."
+  },
+  "live": {
+    "title": "Live na load",
+    "power": "Power",
+    "voltage": "Boltahe",
+    "current": "Current",
+    "pf": "Power factor",
+    "frequency": "Frequency",
+    "today": "Ngayong araw",
+    "waiting": "Hinihintay ang unang reading mula sa iyong unit.",
+    "offlineNote": "Offline ang iyong unit. Ito ang huling mga halagang ipinadala nito."
+  },
+  "chart": {
+    "title": "Huling {{minutes}} minuto",
+    "range": "Saklaw ng oras",
+    "ranges": {
+      "15": "15 min",
+      "30": "30 min",
+      "60": "1 oras"
+    },
+    "actual": "Aktwal na power",
+    "expected": "Inaasahang power",
+    "band": "Inaasahang saklaw",
+    "loss": "Sobrang gamit ng kuryente",
+    "gap": "Walang natanggap na reading",
+    "summary": "Power sa huling {{minutes}} minuto: mula {{min}} hanggang {{max}} W, ngayon ay {{latest}} W.",
+    "summaryLoss": "May namataang sobrang gamit ng kuryente sa panahong ito.",
+    "summaryGap": "May mga reading na kulang.",
+    "summaryNone": "Wala pang reading sa panahong ito.",
+    "noBand": "Lalabas ang inaasahang saklaw pagkatapos ng {{min}} araw ng mga reading.",
+    "summaryAllGap": "Walang natanggap na reading sa panahong ito. Ipapadala ang mga ito kapag nakakonekta ulit ang unit."
+  },
+  "unit": {
+    "title": "Ang iyong unit",
+    "id": "Device ID",
+    "lastSeen": "Huling nakita",
+    "wifi": "Wi-Fi",
+    "sd": "Memory card",
+    "firmware": "Firmware",
+    "gaps": "Mga puwang sa data",
+    "noGaps": "Walang puwang sa iyong data.",
+    "gapOpen": "Walang reading mula {{from}}. Ipapadala ang mga kulang na reading kapag nakakonekta ulit ang unit.",
+    "gapClosed": "Walang reading mula {{from}} hanggang {{to}}.",
+    "gapLost": "Walang reading mula {{from}} hanggang {{to}}. Hindi na ito nabawi."
+  },
+  "bill": {
+    "title": "Ngayong buwan",
+    "mtd": "Hanggang ngayon sa buwang ito",
+    "mtdKwh": "Nagamit na enerhiya",
+    "projection": "Tinatayang aabutin sa buwang ito",
+    "budgetUsed": "{{pct}}% ng iyong {{budget}} na budget",
+    "overTitle": "Tinatayang lalampas sa budget mo",
+    "overText": "Sa takbo ngayon, aabot ang bill mo sa buwang ito sa mga {{projected}}, mas mataas sa budget mong {{budget}}.",
+    "learning": "Lalabas ang tantiya para sa katapusan ng buwan pagkatapos ng {{min}} araw ng mga reading."
+  },
+  "alert": {
+    "title": "Pinakabagong alerto",
+    "none": "Wala pang alerto. Sasabihin ito ng WattTipid dito kapag may nakita itong sobrang gamit ng kuryente.",
+    "started": "Nagsimula {{time}}",
+    "loss": "Tinatayang sobrang gamit na {{kwh}} kWh, mga {{php}}"
+  },
+  "savings": {
+    "title": "Natipid",
+    "later": "Lalabas ang natipid pagkatapos ng 14 na araw ng mga reading.",
+    "less": "Sa nakaraang {{days}} araw, mga {{kwh}} kWh na mas kaunti ang nagamit mo kaysa sa unang {{base}} araw, mga {{php}} sa rate mo.",
+    "more": "Sa nakaraang {{days}} araw, mga {{kwh}} kWh na mas marami ang nagamit mo kaysa sa unang {{base}} araw.",
+    "link": "Tingnan ang natipid"
+  }
+}

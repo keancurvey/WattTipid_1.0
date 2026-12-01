@@ -45,3 +45,20 @@ export const PROFILES = {
     shape: [0, 0, 0, 0, 0, 0, 0, 0.9, 1.2, 1.2, 1, 0.8, 0.8, 1, 1.1, 1, 0.9, 0.9, 0, 0, 0, 0, 0, 0],
   },
 };
+
+// A shop that sets itself up (spec D2) has no history to calibrate against, so its load profile comes from the closest pilot shop
+// for its business type (a laundry shop and "other" have their own), with a shape that is above zero at every hour: the owner can
+// choose any opening hours. usageScale and earlyWasteW stay neutral.
+const TYPE_SOURCE = {
+  eatery: 'est-1', bakery: 'est-2', sariSari: 'est-3', waterRefilling: 'est-4', coldStorage: 'est-5',
+  computerShop: 'est-6', barbershop: 'est-7', hardware: 'est-8',
+};
+const ANY_HOURS_SHAPE = [0.5, 0.5, 0.5, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1, 1.1, 1.2, 1.2, 1.1, 1, 1, 1, 1.1, 1.1, 1, 0.9, 0.8, 0.7, 0.6];
+const OWN = {
+  laundry: { closedBase: 80, openMean: 1800, peak: 3600, pf: 0.88, vBase: 230, weekendFactor: 1.1, cooling: { meanW: 0, cyclers: 1 }, surgeRate: 0.01 },
+  other: { closedBase: 100, openMean: 700, peak: 1600, pf: 0.92, vBase: 230, weekendFactor: 1.05, cooling: { meanW: 40, cyclers: 1 }, surgeRate: 0.01 },
+};
+export function profileForNew(businessType, estId, n) {
+  const base = OWN[businessType] ?? PROFILES[TYPE_SOURCE[businessType]] ?? OWN.other;
+  return { ...base, id: estId, seed: 2000 + n, shape: ANY_HOURS_SHAPE, usageScale: 1, earlyWasteW: 0 };
+}

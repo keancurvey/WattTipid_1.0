@@ -60,6 +60,17 @@ export const THRESHOLDS = {
   // Data quality bands (admin).
   dataQuality: { goodPct: 95, fairPct: 85 },
   latencyMs: { min: 250, max: 700 },
+  // Establishment setup (D2): the choices and defaults of the form. Purok stops the address (CLAUDE.md Section 5, rule 9).
+  setup: {
+    barangayDefault: 'Tinga Labac',
+    puroks: [1, 2, 3, 4, 5],
+    businessTypes: ['eatery', 'bakery', 'sariSari', 'waterRefilling', 'coldStorage', 'computerShop', 'barbershop', 'hardware', 'laundry', 'other'],
+    defaultHours: { days: [1, 2, 3, 4, 5, 6], open: '08:00', close: '17:00' },
+    tariffMax: 100,
+    budgetMax: 1000000,
+  },
+  // Home (D4): the live chart ranges in minutes, how long the "data caught up" notice stays, and the persistence of the status.
+  home: { chartMinutes: [15, 30, 60], chartMinutesDefault: 30, caughtUpNoticeMin: 10, aboveBandWindows: 2 },
 };
 
 // Timing of scenario runs (PLAN.md Section 6). Quick places an event in the past and plays it as a time-lapse.

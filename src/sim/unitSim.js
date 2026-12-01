@@ -18,7 +18,7 @@ export function createUnitSim(store) {
     status(deviceId) {
       const d = store.getState().devices.find((x) => x.id === deviceId);
       if (!d) return null;
-      const online = d.wifi !== 'lost' && store.now() - d.lastSeen < T.live.offlineAfterMin * MIN;
+      const online = store.now() - d.lastSeen < T.live.offlineAfterMin * MIN;
       return { online, wifi: d.wifi, sd: d.sd, firmware: d.firmware, lastSeen: d.lastSeen };
     },
     start: (deviceId) => running.add(deviceId),

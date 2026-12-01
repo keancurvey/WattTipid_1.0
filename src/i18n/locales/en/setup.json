@@ -1,6 +1,76 @@
 {
-  "temp": {
-    "title": "Set up your establishment",
-    "text": "Add your business details to start following your electricity use."
+  "title": "Set up your establishment",
+  "intro": "Add your business details to start following your electricity use.",
+  "fields": {
+    "name": "Business name",
+    "barangay": "Barangay",
+    "purok": "Purok",
+    "purokOption": "Purok {{n}}",
+    "choose": "Choose",
+    "type": "Business type",
+    "tariff": "Electricity rate (₱ per kWh)",
+    "tariffHint": "Copy the rate from your latest electricity bill: the total amount divided by the kWh used. It helps WattTipid estimate your bill.",
+    "budget": "Monthly budget (optional)",
+    "budgetHint": "WattTipid warns you if your projected bill passes this amount."
+  },
+  "types": {
+    "eatery": "Eatery",
+    "bakery": "Bakery",
+    "sariSari": "Sari-sari store",
+    "waterRefilling": "Water refilling station",
+    "coldStorage": "Cold storage",
+    "computerShop": "Computer shop",
+    "barbershop": "Barbershop",
+    "hardware": "Hardware store",
+    "laundry": "Laundry shop",
+    "other": "Other"
+  },
+  "hours": {
+    "title": "Operating hours",
+    "intro": "Choose the days you open and your opening and closing times.",
+    "open": "Open",
+    "closed": "Closed",
+    "opens": "Opens",
+    "closes": "Closes"
+  },
+  "errors": {
+    "required": "Please fill in this field.",
+    "tariffRange": "Enter a rate above 0 and up to ₱{{max}} per kWh.",
+    "budgetRange": "Enter an amount above 0, or leave it empty.",
+    "noDays": "Choose at least one day when you are open.",
+    "order": "Closing time must be later than opening time.",
+    "generic": "We could not save your details. Please try again."
+  },
+  "submit": "Save and continue",
+  "submitting": "Saving...",
+  "pairing": {
+    "title": "Pair your unit",
+    "intro": "Enter the device ID and key printed on your Smart Power Monitoring Unit.",
+    "deviceId": "Device ID",
+    "deviceIdHint": "For example WT-0001",
+    "key": "Device key",
+    "keyHint": "The key is on the label of the unit. It is stored securely and is not shown again.",
+    "check": "Check unit",
+    "checking": "Checking...",
+    "skip": "Skip for now",
+    "found": "Unit found",
+    "foundText": "Check the details, then pair this unit with {{name}}.",
+    "firmware": "Firmware",
+    "wifi": "Wi-Fi",
+    "sd": "Memory card",
+    "confirm": "Pair this unit",
+    "pairing": "Pairing...",
+    "back": "Back",
+    "doneTitle": "{{id}} is paired",
+    "doneText": "Your unit is connected and WattTipid is collecting readings. It needs {{min}} days to learn what is normal for your business. Until then it checks voltage, current, power factor and your load limit.",
+    "toHome": "Go to Home",
+    "alreadyTitle": "Your unit is paired",
+    "alreadyText": "{{id}} is connected to {{name}}.",
+    "errors": {
+      "required": "Please fill in this field.",
+      "notRecognised": "Unit or key not recognised. Check the ID and key on the label and try again.",
+      "offline": "Pairing needs a connection. Check your connection and try again.",
+      "generic": "We could not pair the unit. Please try again."
+    }
   }
 }

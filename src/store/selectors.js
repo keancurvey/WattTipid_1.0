@@ -3,9 +3,11 @@
 import { DAY, HOUR, MIN, dayStart, floorTo, monthStart, nextMonthStart } from '../lib/time.js';
 import { THRESHOLDS as T } from '../config/thresholds.js';
 import { canReadEstablishment } from '../lib/permissions.js';
-import { expectedKwhBetween, learningStatus } from '../lib/baseline.js';
+import { expectedAt, expectedKwhBetween, learningStatus } from '../lib/baseline.js';
+import { establishmentStatus, unitOnline } from '../lib/status.js';
 import { budgetState, costOf, projectMonthEnd } from '../lib/billing.js';
 import { resolvedLossSummary, savingsFrom, savingsPeriods } from '../lib/savings.js';
+import { ctxFromState, windowsFor } from '../sim/ai.js';
 import { getModel } from '../sim/modelRegistry.js';
 import { StoreError } from './errors.js';
 
@@ -17,11 +19,12 @@ export function requireSession(state) {
 export const currentUser = (state) => state.users.find((u) => u.id === state.session?.userId) ?? null;
 // What decides where a visitor may go (lib/permissions.js areaFor). Takes the pieces so a screen can read each slice separately.
 export function visitorFrom(session, consents, establishments) {
-  if (!session) return { session: null, hasConsent: false, hasEstablishment: false };
+  if (!session) return { session: null, hasConsent: false, hasEstablishment: false, hasUnit: false };
   return {
     session,
     hasConsent: consents.some((c) => c.userId === session.userId && c.version === T.consent.version),
     hasEstablishment: establishments.some((e) => e.ownerId === session.userId && e.setupDone),
+    hasUnit: establishments.some((e) => e.ownerId === session.userId && e.setupDone && e.deviceId),
   };
 }
 export const visitorOf = (state) => visitorFrom(state.session, state.consents, state.establishments);
@@ -57,12 +60,26 @@ export function ownEstablishment(state) {
 export function unitStatus(state, deviceId, now) {
   const d = state.devices.find((x) => x.id === deviceId);
   if (!d) return null;
-  const offline = d.wifi === 'lost' || now - d.lastSeen >= T.live.offlineAfterMin * MIN;
+  // PLAN.md 5.5: the unit counts as Offline after 3 minutes without an upload. A lost Wi-Fi flag shows at once; Offline follows.
+  const offline = !unitOnline(d.lastSeen, now, T.live.offlineAfterMin);
+  const open = state.gaps.filter((g) => g.deviceId === deviceId && g.filledAt == null);
   return {
     deviceId, establishmentId: d.establishmentId, online: !offline, lastSeen: d.lastSeen, wifi: d.wifi, sd: d.sd, firmware: d.firmware,
-    gaps: state.gaps.filter((g) => g.deviceId === deviceId && g.filledAt == null).length,
+    gaps: open.length, gapList: open.map((g) => ({ from: g.from, to: g.to, lost: Boolean(g.lost) })),
   };
 }
+// The unit's latest accepted reading at time `now`, rebuilt from the load model (readings are never stored). Null until the unit
+// has uploaded its first record after pairing.
+export function latestRecord(state, estId, now, system = false) {
+  resolveEst(state, estId, system);
+  const device = deviceOf(state, estId);
+  if (!device) return null;
+  const t = Math.min(now, device.lastAcceptedTs ?? 0);
+  if (!(t > device.pairedAt)) return null;
+  const rec = getModel(state, estId).records(t - 4999, t).pop();
+  return rec ? { ts: Date.parse(rec.ts), v: rec.v, i: rec.i, p: rec.p, pf: rec.pf, f: rec.f, kwh: rec.kwh } : null;
+}
+
 // Share of expected readings received in the last 30 days (unfilled gap minutes subtracted).
 export function dataQuality(state, deviceId, now) {
   const d = state.devices.find((x) => x.id === deviceId);
@@ -97,12 +114,12 @@ function memoised(state, key, fn) {
 const BUCKET = { '1min': MIN, hour: HOUR, day: DAY };
 
 // Aggregates are computed on demand from the load model and shown as missing where data was not received.
-export function readings(state, estId, { from, to, resolution = '1min' }, now, system = false) {
+export function readings(state, estId, { from, to, resolution = '1min', expected = false }, now, system = false) {
   const est = resolveEst(state, estId, system);
   if (!BUCKET[resolution]) throw new StoreError('invalid');
   const lo = Math.max(from, est.dataStart);
   const hi = Math.min(to, now);
-  return memoised(state, `r|${estId}|${resolution}|${lo}|${hi}`, () => {
+  const rows = memoised(state, `r|${estId}|${resolution}|${lo}|${hi}`, () => {
     const model = getModel(state, estId);
     const device = deviceOf(state, estId);
     const gaps = state.gaps.filter((g) => device && g.deviceId === device.id && g.filledAt == null);
@@ -123,6 +140,21 @@ export function readings(state, estId, { from, to, resolution = '1min' }, now, s
       ? { ts: b.ts, missing: true, coverage: 0 }
       : { ts: b.ts, missing: false, coverage: b.got / b.n, p_mean: b.p / b.got, p_min: b.pMin, p_max: b.pMax, v_mean: b.v / b.got, i_mean: b.i / b.got, pf_mean: b.pf / b.got, kwh: b.p / 60000 }));
   });
+  return expected ? withExpectedBand(state, est, rows, now) : rows;
+}
+
+// The expected band of the baseline for each row (A2): the expected power, and the limit above which a window counts as above normal
+// (the same rule detection uses). No band while the establishment is still learning.
+function withExpectedBand(state, est, rows, now) {
+  const baseline = state.baselines[est.id];
+  if (!baseline || learningStatus(est.dataStart, now).learning) return rows;
+  const sp = state.specialDays.filter((s) => s.establishmentId === est.id);
+  const { deviationLimit, minExcessW } = T.baseline;
+  return rows.map((r) => {
+    const x = expectedAt(baseline, r.ts, est.hours, sp);
+    if (!x) return r;
+    return { ...r, expected: Math.round(x.e), lo: Math.round(Math.max(0, x.e - deviationLimit * x.s)), hi: Math.round(x.e + Math.max(deviationLimit * x.s, minExcessW)) };
+  });
 }
 
 // ---------- summary (spec /summary): today, month to date, projection ----------
@@ -139,6 +171,7 @@ export function summary(state, estId, now, system = false) {
   const baseline = state.baselines[estId];
   const out = {
     establishmentId: estId, asOf: tEnd, tariff: est.tariff, learning,
+    status: statusOf(state, est, now, learning),
     today: { kwh: todayKwh, php: costOf(todayKwh, est.tariff) },
     month: { kwh: mtdKwh, php: costOf(mtdKwh, est.tariff), projectedKwh: null, projectedPhp: null, budget: null, budgetPhp: est.budget ?? null },
   };
@@ -154,6 +187,19 @@ export function summary(state, estId, now, system = false) {
     out.month.budget = budgetState(out.month.projectedPhp, est.budget);
   }
   return out;
+}
+
+// Normal, Needs attention or Alert (PLAN.md Section 4). Power above the expected band for N windows in a row counts as attention.
+function statusOf(state, est, now, learning) {
+  const openAlerts = state.alerts.filter((a) => a.establishmentId === est.id && a.status !== 'resolved');
+  let aboveBand = false;
+  if (!learning.learning && state.baselines[est.id] && deviceOf(state, est.id)) {
+    const n = T.home.aboveBandWindows;
+    const to = floorTo(now, T.windows.windowMin * MIN);
+    const ws = windowsFor(ctxFromState(state, est.id, now), to - n * T.windows.windowMin * MIN, to);
+    aboveBand = ws.length === n && ws.every((w) => !w.gap && w.above);
+  }
+  return establishmentStatus({ openAlerts, aboveBand });
 }
 
 // ---------- alerts (spec /alerts) ----------
@@ -179,7 +225,7 @@ export function devicesList(state, now) {
   const visible = new Set(visibleEstablishments(state).map((e) => e.id));
   return state.devices
     .filter((d) => visible.has(d.establishmentId))
-    .map(({ keyHash, ring, ...d }) => ({ ...d, status: unitStatus(state, d.id, now), quality: dataQuality(state, d.id, now) }));
+    .map(({ keyHash, ring, ...d }) => ({ ...d, status: unitStatus(state, d.id, now), quality: dataQuality(state, d.id, now), latest: latestRecord(state, d.establishmentId, now) }));
 }
 
 // ---------- settings (spec /settings) ----------

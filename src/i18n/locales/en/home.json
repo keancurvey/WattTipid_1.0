@@ -1,1 +1,93 @@
-{}
+{
+  "retry": "Try again",
+  "error": "We could not load your readings. Please try again.",
+  "updated": "Updated {{ago}}",
+  "units": {
+    "w": "W",
+    "v": "V",
+    "a": "A",
+    "hz": "Hz",
+    "kwh": "kWh"
+  },
+  "noUnit": {
+    "title": "Pair your unit",
+    "text": "Pair your Smart Power Monitoring Unit to see your live load, your bill and any extra power use.",
+    "action": "Pair unit"
+  },
+  "learning": {
+    "titleDay1": "Learning, day 1",
+    "title": "Learning, {{days}} of {{min}} days",
+    "text": "WattTipid is learning what is normal for your business. Alerts for unusual use start after {{min}} days of readings ({{rec}} is best). Until then it checks voltage, current, power factor and your load limit."
+  },
+  "caughtUp": {
+    "title": "Data caught up",
+    "text": "Readings from {{from}} to {{to}} have arrived. Your charts and checks are updated."
+  },
+  "live": {
+    "title": "Live load",
+    "power": "Power",
+    "voltage": "Voltage",
+    "current": "Current",
+    "pf": "Power factor",
+    "frequency": "Frequency",
+    "today": "Today",
+    "waiting": "Waiting for the first reading from your unit.",
+    "offlineNote": "Your unit is offline. These are the last values it sent."
+  },
+  "chart": {
+    "title": "Last {{minutes}} minutes",
+    "range": "Time range",
+    "ranges": {
+      "15": "15 min",
+      "30": "30 min",
+      "60": "1 hour"
+    },
+    "actual": "Actual power",
+    "expected": "Expected power",
+    "band": "Expected range",
+    "loss": "Extra power use",
+    "gap": "No readings received",
+    "summary": "Power over the last {{minutes}} minutes: between {{min}} and {{max}} W, now {{latest}} W.",
+    "summaryLoss": "Extra power use was flagged in this period.",
+    "summaryGap": "Some readings are missing.",
+    "summaryNone": "No readings in this period yet.",
+    "noBand": "The expected range appears after {{min}} days of readings.",
+    "summaryAllGap": "No readings were received in this period. They are sent when the unit reconnects."
+  },
+  "unit": {
+    "title": "Your unit",
+    "id": "Device ID",
+    "lastSeen": "Last seen",
+    "wifi": "Wi-Fi",
+    "sd": "Memory card",
+    "firmware": "Firmware",
+    "gaps": "Data gaps",
+    "noGaps": "No gaps in your data.",
+    "gapOpen": "No readings since {{from}}. Missing readings are sent when the unit reconnects.",
+    "gapClosed": "No readings from {{from}} to {{to}}.",
+    "gapLost": "No readings from {{from}} to {{to}}. These could not be recovered."
+  },
+  "bill": {
+    "title": "This month",
+    "mtd": "Month to date",
+    "mtdKwh": "Energy used",
+    "projection": "Projected for the month",
+    "budgetUsed": "{{pct}}% of your {{budget}} budget",
+    "overTitle": "Projected to pass your budget",
+    "overText": "At this pace your bill for the month is about {{projected}}, above your budget of {{budget}}.",
+    "learning": "The month-end projection appears after {{min}} days of readings."
+  },
+  "alert": {
+    "title": "Latest alert",
+    "none": "No alerts yet. WattTipid tells you here when it finds extra power use.",
+    "started": "Started {{time}}",
+    "loss": "Estimated extra use {{kwh}} kWh, about {{php}}"
+  },
+  "savings": {
+    "title": "Savings",
+    "later": "Savings appear after 14 days of readings.",
+    "less": "Over the last {{days}} days you used about {{kwh}} kWh less than in your first {{base}} days, around {{php}} at your rate.",
+    "more": "Over the last {{days}} days you used about {{kwh}} kWh more than in your first {{base}} days.",
+    "link": "See savings"
+  }
+}

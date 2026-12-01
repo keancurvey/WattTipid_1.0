@@ -1,6 +1,7 @@
 // Field checks for the sign-in, sign-up and password screens (PLAN.md Section 5.11, password rules). Pure: they return codes,
 // and the screens map codes to translated messages in the `auth` namespace.
 import { THRESHOLDS as T } from '../config/thresholds.js';
+import { clockText, parseClock } from './time.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -56,3 +57,56 @@ export function validateNewPassword(password) {
   if (!String(password ?? '')) return { password: 'required' };
   return isStrongPassword(password) ? {} : { password: 'weak' };
 }
+
+// ---------- establishment setup (spec D2) ----------
+// The form holds hours as { 0..6: { on, open: 'HH:MM', close: 'HH:MM' } }; the store keeps { 0..6: { open, close } | null } in
+// minutes after midnight (the shape the load model and the baseline read).
+export const parseAmount = (value) => {
+  const text = String(value ?? '').replace(/[\u20B1,\s]/g, '');
+  return text === '' ? null : Number(text);
+};
+export function hoursFromForm(form) {
+  return Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => {
+    const day = form[d];
+    return [d, day?.on ? { open: parseClock(day.open || '00:00'), close: parseClock(day.close || '00:00') } : null];
+  }));
+}
+export function hoursToForm(hours) {
+  return Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, hours[d]
+    ? { on: true, open: clockText(hours[d].open), close: clockText(hours[d].close) }
+    : { on: false, open: T.setup.defaultHours.open, close: T.setup.defaultHours.close }]));
+}
+export const defaultHoursForm = () => hoursToForm(Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, T.setup.defaultHours.days.includes(d)
+  ? { open: parseClock(T.setup.defaultHours.open), close: parseClock(T.setup.defaultHours.close) } : null])));
+
+// Turns what the form holds into the values the store takes. A tariff or budget that is not a number becomes NaN, which the check rejects.
+export function parseSetup(form) {
+  return {
+    name: String(form.name ?? '').trim(),
+    barangay: String(form.barangay ?? '').trim(),
+    purok: Number(form.purok),
+    businessType: form.businessType,
+    hours: hoursFromForm(form.hours),
+    tariff: parseAmount(form.tariff),
+    budget: parseAmount(form.budget),
+  };
+}
+
+// Codes per field: required, range (a number outside its limits), noDays, order (closing time not after opening time, key hours<day>).
+export function validateSetup({ name, barangay, purok, businessType, hours, tariff, budget }) {
+  const errors = {};
+  if (String(name ?? '').trim().length < 2) errors.name = 'required';
+  if (!String(barangay ?? '').trim()) errors.barangay = 'required';
+  if (!T.setup.puroks.includes(Number(purok))) errors.purok = 'required';
+  if (!T.setup.businessTypes.includes(businessType)) errors.businessType = 'required';
+  const days = [0, 1, 2, 3, 4, 5, 6].filter((d) => hours?.[d]);
+  if (!days.length) errors.hours = 'noDays';
+  for (const d of days) if (!(hours[d].close > hours[d].open)) errors[`hours${d}`] = 'order';
+  if (tariff == null) errors.tariff = 'required';
+  else if (!Number.isFinite(tariff) || !(tariff > 0 && tariff <= T.setup.tariffMax)) errors.tariff = 'range';
+  if (budget != null && (!Number.isFinite(budget) || !(budget > 0 && budget <= T.setup.budgetMax))) errors.budget = 'range';
+  return errors;
+}
+
+// Device ID and key as the owner types them: spaces and case do not matter.
+export const normalizeUnitText = (value) => String(value ?? '').trim().toUpperCase();

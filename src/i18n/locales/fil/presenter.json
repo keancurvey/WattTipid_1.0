@@ -78,7 +78,11 @@
     "email": "Punan ang email",
     "code": "Punan ang natanggap na code",
     "newPassword": "Punan ang bagong password",
-    "accept": "Tanggapin at magpatuloy"
+    "accept": "Tanggapin at magpatuloy",
+    "setup": "Punan ang setup (Panaligan Laundry Shop)",
+    "freeUnit": "Punan ang libreng unit (WT-0009 at ang key nito)",
+    "usedUnit": "Punan ang unit na gamit na (WT-0004)",
+    "wrongKey": "Punan ng maling key"
   },
   "account": {
     "marites": "May-ari (Marites)",

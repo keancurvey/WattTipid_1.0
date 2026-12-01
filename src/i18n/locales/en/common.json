@@ -1,5 +1,7 @@
 {
-  "app": { "name": "WattTipid" },
+  "app": {
+    "name": "WattTipid"
+  },
   "nav": {
     "owner": {
       "home": "Home",
@@ -10,7 +12,7 @@
     },
     "admin": {
       "overview": "Overview",
-      "establishments": "Establish\u00ADments",
+      "establishments": "Establish­ments",
       "eventLabels": "Event labels",
       "models": "Models",
       "settings": "Settings"
@@ -54,5 +56,33 @@
       "text": "This screen fills up as your readings arrive."
     }
   },
-  "splash": { "status": "Starting WattTipid" }
+  "splash": {
+    "status": "Starting WattTipid"
+  },
+  "ago": {
+    "seconds": "{{n}} s ago",
+    "minutes": "{{n}} min ago",
+    "hours": "{{n}} h ago",
+    "days": "{{n}} d ago"
+  },
+  "bill": {
+    "estimate": "Estimated from your readings and your rate. This is not your utility bill."
+  },
+  "flags": {
+    "wifi": {
+      "good": "Good",
+      "weak": "Weak",
+      "lost": "Lost"
+    },
+    "sd": {
+      "ok": "OK",
+      "missing": "Card missing",
+      "full": "Full"
+    }
+  },
+  "offline": {
+    "title": "You are offline",
+    "text": "Showing what was last received at {{time}}. Changes you make will wait to sync.",
+    "waiting": "Waiting to sync: {{count}}."
+  }
 }

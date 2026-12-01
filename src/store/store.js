@@ -1,13 +1,15 @@
 // The store: all state, the API-shaped actions (spec Section 6 endpoints, with a 250 to 700 ms latency so loading and
 // error states are real), the offline queue, persistence and the access rules. No screen reads anything but this.
-import { HOUR, quietEnd } from '../lib/time.js';
+import { HOUR, MIN, floorTo, quietEnd } from '../lib/time.js';
 import { THRESHOLDS as T } from '../config/thresholds.js';
 import { processBatch } from '../lib/ingest.js';
 import { hashKey, hashPassword } from '../lib/hash.js';
-import { isCode, normalizeEmail, normalizePhone, validateNewPassword, validateSignIn, validateSignUp, isEmail } from '../lib/validate.js';
+import { isCode, normalizeEmail, normalizePhone, normalizeUnitText, validateNewPassword, validateSetup, validateSignIn, validateSignUp, isEmail } from '../lib/validate.js';
+import { defaultNotificationSettings } from '../lib/notify.js';
 import { getUnitLink } from '../lib/unitLink.js';
 import { buildSeed } from '../sim/seed.js';
 import { clearModelCache } from '../sim/modelRegistry.js';
+import { profileForNew } from '../sim/profiles.js';
 import { reducer } from './reducer.js';
 import { StoreError } from './errors.js';
 import { createMemoryPersist } from './persist.js';
@@ -104,9 +106,12 @@ export function createStore({
   store.setTiming = (value) => store.dispatch({ type: 'merge', key: 'prefs', value: { timing: value } });
   store.setFocus = (estId) => store.dispatch({ type: 'merge', key: 'prefs', value: { focusEstablishmentId: estId } });
   store.setConnection = (value) => {
-    store.dispatch({ type: 'merge', key: 'prefs', value: { connection: value } });
+    store.dispatch({ type: 'merge', key: 'prefs', value: { connection: value, offlineSince: value === 'offline' ? now() : null } });
     if (value === 'online') store.flushQueue();
   };
+  // The time the app's data is as of. Online it is now. With the phone offline the app shows what it last received, so reads stay
+  // at the moment the connection dropped (the banner and "Updated n s ago" then tell the truth about how old it is).
+  store.dataNow = () => (state?.prefs.connection === 'offline' && state.prefs.offlineSince ? state.prefs.offlineSince : now());
 
   // ---------- the offline queue (assumption 17) ----------
   // Edits made offline are kept locally, marked "waiting to sync", and confirmed in order when the connection returns.
@@ -162,13 +167,30 @@ export function createStore({
     if (s.role !== 'owner' || est?.ownerId !== s.userId) throw new StoreError('forbidden');
     return est;
   };
+  // Looks at a unit for pairing: the owner's own establishment, a connection, and a unit that exists, is free and whose key matches.
+  const checkUnit = (deviceId, key) => {
+    const s = sel.requireSession(state);
+    if (s.role !== 'owner') throw new StoreError('forbidden');
+    if (!online()) throw new StoreError('offline');
+    const est = sel.ownEstablishment(state);
+    if (!est) throw new StoreError('not_found');
+    const id = normalizeUnitText(deviceId);
+    const k = normalizeUnitText(key);
+    const fields = { ...(id ? {} : { deviceId: 'required' }), ...(k ? {} : { key: 'required' }) };
+    if (Object.keys(fields).length) throw fieldsError(fields);
+    const hit = getUnitLink().pair(id, k);
+    if (state.devices.some((d) => d.id === id) || !hit.ok) throw new StoreError('unit_not_recognised');
+    // One unit per owner (PLAN.md assumption 1.4): another unit can be paired after the first is removed.
+    if (state.devices.some((d) => d.establishmentId === est.id)) throw new StoreError('invalid', 'already_paired');
+    return { est, id, k, hit };
+  };
   store.actions = {
-    async readings(args) { await lat(); return sel.readings(state, args.estId, args, now()); },
-    async summary(estId) { await lat(); return sel.summary(state, estId, now()); },
-    async savings(estId) { await lat(); return sel.savings(state, estId, now()); },
+    async readings(args) { await lat(); return sel.readings(state, args.estId, args, store.dataNow()); },
+    async summary(estId) { await lat(); return sel.summary(state, estId, store.dataNow()); },
+    async savings(estId) { await lat(); return sel.savings(state, estId, store.dataNow()); },
     async alerts(filters) { await lat(); return sel.alerts(state, filters); },
     async alert(id) { await lat(); return sel.alertById(state, id); },
-    async devices_list() { await lat(); return sel.devicesList(state, now()); },
+    async devices_list() { await lat(); return sel.devicesList(state, store.dataNow()); },
     async settings_get(estId) { await lat(); return sel.settingsGet(state, estId); },
     async admin_overview() { await lat(); return sel.adminOverview(state, now()); },
     async export(args) { await lat(); return sel.exportRows(state, args, now()); },
@@ -235,29 +257,57 @@ export function createStore({
     },
 
     // Pairing needs a connection. A wrong key, an unknown unit and a unit paired elsewhere are refused with the same error.
+    // devices_check looks at the unit (firmware, Wi-Fi, SD) and changes nothing; devices_pair then confirms.
+    async devices_check({ deviceId, key }) {
+      await lat();
+      const { id, hit } = checkUnit(deviceId, key);
+      return { deviceId: id, firmware: hit.firmware, wifi: hit.wifi, sd: hit.sd };
+    },
     async devices_pair({ deviceId, key }) {
       await lat();
-      const s = sel.requireSession(state);
-      if (s.role !== 'owner') throw new StoreError('forbidden');
-      if (!online()) throw new StoreError('offline');
-      const est = sel.ownEstablishment(state);
-      if (!est) throw new StoreError('not_found');
-      const link = getUnitLink();
-      if (state.devices.some((d) => d.id === deviceId) || !link.pair(deviceId, key).ok) throw new StoreError('unit_not_recognised');
+      const { est, id, k, hit } = checkUnit(deviceId, key);
       const t = now();
-      const device = { id: deviceId, establishmentId: est.id, keyHash: hashKey(deviceId, key), firmware: link.pair(deviceId, key).firmware, wifi: 'good', sd: 'ok', lastSeen: t, lastAcceptedTs: Math.floor(t / 5000) * 5000, pairedAt: t, ring: [] };
+      const device = { id, establishmentId: est.id, keyHash: hashKey(id, k), firmware: hit.firmware, wifi: 'good', sd: 'ok', lastSeen: t, lastAcceptedTs: Math.floor(t / 5000) * 5000, pairedAt: t, ring: [] };
       store.dispatch({
         type: 'batch',
         actions: [
           { type: 'upsert', table: 'devices', record: device },
-          { type: 'upsert', table: 'establishments', record: { ...est, deviceId, dataStart: t } },
-          { type: 'setIn', key: 'units', sub: deviceId, value: { lastAckedTs: device.lastAcceptedTs } },
+          { type: 'upsert', table: 'establishments', record: { ...est, deviceId: id, dataStart: t } },
+          { type: 'setIn', key: 'units', sub: id, value: { lastAckedTs: device.lastAcceptedTs } },
           { type: 'merge', key: 'ai', value: { processedUntil: { ...state.ai.processedUntil, [est.id]: Math.floor(t / 300000) * 300000 } } },
         ],
       });
-      link.start(deviceId);
+      getUnitLink().start(id);
       const { keyHash, ring, ...safe } = device;
       return safe;
+    },
+
+    // Establishment setup (spec D2): the owner's first run. Creates the owner's one establishment; the unit is paired next.
+    async establishment_create(values) {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'owner') throw new StoreError('forbidden');
+      if (sel.ownEstablishment(state)) throw new StoreError('invalid', 'already_set_up');
+      const fields = validateSetup(values);
+      if (Object.keys(fields).length) throw fieldsError(fields);
+      const t = now();
+      const n = Number(s.userId.split('-')[2]);
+      const id = `est-${n}`;
+      const est = {
+        id, ownerId: s.userId, name: values.name.trim(), barangay: values.barangay.trim(), businessType: values.businessType, purok: Number(values.purok),
+        hours: values.hours, tariff: values.tariff, budget: values.budget ?? null, deviceId: null, dataStart: floorTo(t, MIN), setupDone: true, createdAt: t,
+        syncState: 'synced',
+      };
+      store.dispatch({
+        type: 'batch',
+        actions: [
+          { type: 'upsert', table: 'establishments', record: est },
+          { type: 'setIn', key: 'profiles', sub: id, value: profileForNew(values.businessType, id, n) },
+          { type: 'setIn', key: 'settings', sub: id, value: { limits: {}, notif: defaultNotificationSettings() } },
+          { type: 'merge', key: 'ai', value: { processedUntil: { ...state.ai.processedUntil, [id]: floorTo(t, 5 * MIN) } } },
+        ],
+      });
+      return est;
     },
   };
   // ---------- accounts (spec D1) ----------

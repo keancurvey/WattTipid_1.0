@@ -78,7 +78,11 @@
     "email": "Fill email",
     "code": "Fill the received code",
     "newPassword": "Fill new password",
-    "accept": "Accept and continue"
+    "accept": "Accept and continue",
+    "setup": "Fill setup (Panaligan Laundry Shop)",
+    "freeUnit": "Fill the free unit (WT-0009 and its key)",
+    "usedUnit": "Fill a unit already in use (WT-0004)",
+    "wrongKey": "Fill a wrong key"
   },
   "account": {
     "marites": "Owner (Marites)",

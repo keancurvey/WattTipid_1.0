@@ -9,7 +9,14 @@ import SignUp from './features/auth/SignUp.jsx';
 import { useVisitor } from './features/auth/useVisitor.js';
 import TempPage from './features/temp/TempPage.jsx';
 import TempSettings from './features/temp/TempSettings.jsx';
-import TempSetup from './features/temp/TempSetup.jsx';
+import Home from './features/home/Home.jsx';
+import Pairing from './features/setup/Pairing.jsx';
+import Setup from './features/setup/Setup.jsx';
+
+function screenFor(role, path, labelKey, art) {
+  if (role === 'owner' && path === 'home') return <Home />;
+  return path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />;
+}
 
 // TEMP: each tab shows TempPage until the prompt that builds it (PLAN.md Section 8) replaces its route. Settings shows TempSettings.
 function roleRoutes(role) {
@@ -20,9 +27,11 @@ function roleRoutes(role) {
         <Route
           key={path}
           path={path}
-          element={path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />}
+          element={screenFor(role, path, labelKey, art)}
         />
       ))}
+      {/* TEMP: the alert detail page is built in Prompt 5. */}
+      {role === 'owner' && <Route path="alerts/:id" element={<TempPage labelKey="nav.owner.alerts" art="bell" />} />}
     </Route>
   );
 }
@@ -41,7 +50,8 @@ export default function AppRoutes() {
       <Route path="/signup" element={<SignUp />} />
       <Route path="/forgot" element={<ForgotPassword />} />
       <Route path="/consent" element={<Consent />} />
-      <Route path="/setup" element={<TempSetup />} />
+      <Route path="/setup" element={<Setup />} />
+      <Route path="/pairing" element={<Pairing />} />
       {roleRoutes('owner')}
       {roleRoutes('admin')}
       <Route path="*" element={<Navigate to={landingPath(visitor)} replace />} />

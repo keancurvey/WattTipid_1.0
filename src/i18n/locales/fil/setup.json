@@ -1,6 +1,76 @@
 {
-  "temp": {
-    "title": "I-set up ang negosyo mo",
-    "text": "Ilagay ang mga detalye ng negosyo mo para masimulang subaybayan ang gamit mo ng kuryente."
+  "title": "I-set up ang iyong negosyo",
+  "intro": "Ilagay ang mga detalye ng iyong negosyo para masubaybayan ang iyong gamit ng kuryente.",
+  "fields": {
+    "name": "Pangalan ng negosyo",
+    "barangay": "Barangay",
+    "purok": "Purok",
+    "purokOption": "Purok {{n}}",
+    "choose": "Pumili",
+    "type": "Uri ng negosyo",
+    "tariff": "Rate ng kuryente (₱ kada kWh)",
+    "tariffHint": "Kopyahin ang rate mula sa pinakabago mong bill ng kuryente: ang kabuuang halaga na hinati sa kWh na nagamit. Makakatulong ito sa pagtantiya ng iyong bill.",
+    "budget": "Buwanang budget (opsyonal)",
+    "budgetHint": "Babalaan ka ng WattTipid kung lalampas dito ang tinatayang bill mo."
+  },
+  "types": {
+    "eatery": "Kainan",
+    "bakery": "Panaderya",
+    "sariSari": "Sari-sari store",
+    "waterRefilling": "Water refilling station",
+    "coldStorage": "Cold storage",
+    "computerShop": "Computer shop",
+    "barbershop": "Barbershop",
+    "hardware": "Hardware",
+    "laundry": "Laundry shop",
+    "other": "Iba pa"
+  },
+  "hours": {
+    "title": "Oras ng bukas",
+    "intro": "Piliin ang mga araw na bukas kayo at ang oras ng pagbubukas at pagsasara.",
+    "open": "Bukas",
+    "closed": "Sarado",
+    "opens": "Bubukas",
+    "closes": "Magsasara"
+  },
+  "errors": {
+    "required": "Pakilagay ito.",
+    "tariffRange": "Maglagay ng rate na higit sa 0 at hanggang ₱{{max}} kada kWh.",
+    "budgetRange": "Maglagay ng halagang higit sa 0, o iwanang walang laman.",
+    "noDays": "Pumili ng kahit isang araw na bukas kayo.",
+    "order": "Dapat mas huli ang oras ng pagsasara kaysa sa pagbubukas.",
+    "generic": "Hindi namin nai-save ang iyong mga detalye. Pakisubukan ulit."
+  },
+  "submit": "I-save at magpatuloy",
+  "submitting": "Sine-save...",
+  "pairing": {
+    "title": "I-pair ang iyong unit",
+    "intro": "Ilagay ang device ID at key na nakasulat sa iyong Smart Power Monitoring Unit.",
+    "deviceId": "Device ID",
+    "deviceIdHint": "Halimbawa: WT-0001",
+    "key": "Device key",
+    "keyHint": "Nasa label ng unit ang key. Ligtas itong itinatago at hindi na ito ipapakita ulit.",
+    "check": "Tingnan ang unit",
+    "checking": "Sinusuri...",
+    "skip": "Laktawan muna",
+    "found": "Nahanap ang unit",
+    "foundText": "Tingnan ang mga detalye, saka i-pair ang unit na ito sa {{name}}.",
+    "firmware": "Firmware",
+    "wifi": "Wi-Fi",
+    "sd": "Memory card",
+    "confirm": "I-pair ang unit na ito",
+    "pairing": "Pinapair...",
+    "back": "Bumalik",
+    "doneTitle": "Naka-pair na ang {{id}}",
+    "doneText": "Nakakonekta na ang iyong unit at nangongolekta na ng mga reading ang WattTipid. Kailangan nito ng {{min}} araw para malaman kung ano ang normal sa iyong negosyo. Hanggang doon, sinusuri nito ang boltahe, current, power factor at ang load limit mo.",
+    "toHome": "Pumunta sa Home",
+    "alreadyTitle": "Naka-pair na ang iyong unit",
+    "alreadyText": "Nakakonekta ang {{id}} sa {{name}}.",
+    "errors": {
+      "required": "Pakilagay ito.",
+      "notRecognised": "Hindi nakilala ang unit o ang key. Tingnan ang ID at key sa label at subukan ulit.",
+      "offline": "Kailangan ng koneksyon sa pag-pair. Tingnan ang koneksyon mo at subukan ulit.",
+      "generic": "Hindi namin na-pair ang unit. Pakisubukan ulit."
+    }
   }
 }

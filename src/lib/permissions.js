@@ -52,7 +52,7 @@ export function gearSections({ screen, role }) {
 //   admin                            -> admin
 //   owner, consent not accepted      -> consent
 //   owner, no finished establishment -> setup
-//   owner, finished establishment    -> owner
+//   owner, finished establishment    -> owner  (the pairing wizard is part of it: it can be reopened any time)
 export function areaFor({ session, hasConsent, hasEstablishment }) {
   if (!session) return 'public';
   if (session.role === 'admin') return 'admin';
@@ -69,11 +69,16 @@ export function areaOfPath(pathname) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return 'admin';
   if (pathname === '/consent') return 'consent';
   if (pathname === '/setup') return 'setup';
+  if (pathname === '/pairing') return 'owner';
   return 'public';
 }
 // Where to send the visitor from this URL, or null when they may stay.
+// An owner who has just saved the setup is still on /setup: the next step is pairing the unit, not Home.
 export function guardRedirect(pathname, visitor) {
-  return areaOfPath(pathname) === areaFor(visitor) ? null : landingPath(visitor);
+  const area = areaFor(visitor);
+  if (areaOfPath(pathname) === area) return null;
+  if (pathname === '/setup' && area === 'owner' && !visitor.hasUnit) return '/pairing';
+  return landingPath(visitor);
 }
 
 // Which gear screen a URL is (the gear's actions per screen are listed in SCREEN_SECTIONS below).
