@@ -1,0 +1,4 @@
+/* Date range (two date fields). Tokens only (src/styles/tokens.css). */
+.date-range { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); margin: 0; padding: 0; min-width: 0; border: 0; }
+.date-range__legend { padding: 0; margin-bottom: var(--space-2); font-family: var(--font-ui); font-weight: 500; }
+.date-range .field { min-width: 0; }

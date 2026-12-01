@@ -13,3 +13,15 @@
 .chart__tip { padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--surface); box-shadow: var(--shadow-lift); font-family: var(--font-ui); font-size: var(--text-sm); }
 .chart__tip p { margin: 0; }
 .chart__tip-time { color: var(--ink-600); }
+
+/* Usage charts: swatches for bars, hatched buckets and the previous period. */
+.chart__swatch--bar, .chart__swatch--bar-prev, .chart__swatch--partial, .chart__swatch--gap, .chart__swatch--closed {
+  height: 0.75rem;
+  border-top: 0;
+  border-radius: 0.25rem;
+}
+.chart__swatch--bar { background: var(--primary-600); }
+.chart__swatch--bar-prev { background: var(--ink-400); }
+.chart__swatch--closed { background: var(--primary-100); border: 1.5px solid var(--primary-600); }
+.chart__swatch--partial { background: repeating-linear-gradient(135deg, var(--primary-600) 0 3px, var(--surface) 3px 6px); border: 1px solid var(--primary-600); }
+.chart__swatch--gap { background: repeating-linear-gradient(135deg, var(--ink-400) 0 3px, var(--ink-300) 3px 6px); border: 1px solid var(--ink-400); }

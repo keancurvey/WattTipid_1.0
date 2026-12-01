@@ -75,6 +75,16 @@ export const THRESHOLDS = {
   },
   // Home (D4): the live chart ranges in minutes, how long the "data caught up" notice stays, and the persistence of the status.
   home: { chartMinutes: [15, 30, 60], chartMinutesDefault: 30, caughtUpNoticeMin: 10, aboveBandWindows: 2 },
+  // Usage (D5, D6, D11): the longest period a chart or an export may cover, how much of a bucket must be received before it
+  // counts as complete, how often a period that includes today is refreshed, and how many alert rows the printed summary lists.
+  usage: {
+    trendsMaxDays: 92,
+    partialCoverage: 0.98,
+    refreshSec: 60,
+    defaultPreset: 'week',
+    export: { readings1min: 31, readingsHour: 92, alerts: 92, defaultDays: 7 },
+    report: { maxAlertRows: 8 },
+  },
 };
 
 // Timing of scenario runs (PLAN.md Section 6). Quick places an event in the past and plays it as a time-lapse.
