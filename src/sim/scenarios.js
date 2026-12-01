@@ -236,9 +236,13 @@ export function runInstant(store, id, estId) {
     const before = sel.summary(state, estId, now, true);
     const need = before.month.projectedPhp == null ? 0 : Math.ceil((est.budget * (1 + S.heavyDay.overshootPct / 100) - before.month.projectedPhp) / est.tariff);
     const extraKwh = Math.max(S.heavyDay.extraKwh, need);
-    const y0 = dayStart(now) - DAY;
+    // Yesterday; on the 1st of a month yesterday belongs to the last month, so the heavy day is today and its extra power is
+    // spread over the open hours already gone (never fewer than one hour).
+    const lastMonth = dayStart(now) - DAY < monthStart(now);
+    const y0 = lastMonth ? dayStart(now) : dayStart(now) - DAY;
     const span = est.hours[weekday(y0 + 12 * HOUR)];
-    const openHours = span ? (span.close - span.open) / 60 : 10;
+    const elapsedMin = Math.floor((now - y0) / MIN);
+    const openHours = span ? Math.max(1, ((lastMonth ? Math.min(span.close, elapsedMin) : span.close) - span.open) / 60) : 10;
     store.dispatch({
       type: 'upsert', table: 'injections',
       record: { id: `inj-heavy-${y0}`, establishmentId: estId, kind: 'heavyDay', start: y0, end: y0 + DAY, origin: 'scenario', params: { extraW: (extraKwh * 1000) / openHours } },

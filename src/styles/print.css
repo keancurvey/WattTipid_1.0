@@ -1,1 +1,16 @@
-/* Print styles for the monthly summary are added in Prompt 6. */
+/* Print: only the monthly summary (Usage, Reports) is printed, on one page, with the estimate line. Tokens only. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: var(--surface); }
+  .topbar, .tabbar, .sidenav, .gear, .gear-panel, .banner-layer, .toasts, .offline-banner, .page__title, .no-print { display: none !important; }
+  .shell__main { margin: 0 !important; display: block !important; min-height: 0 !important; }
+  .shell__content { padding: 0 !important; }
+  .shell__inner { max-width: none !important; }
+  .page { gap: 0; }
+  .usage, .usage__stack { gap: 0; }
+  .usage__sheet { max-width: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
+  .report { gap: var(--space-3); font-size: 0.8125rem; line-height: 1.4; color: var(--ink-900); }
+  .report__title { font-size: var(--text-xl); }
+  .report__head, .report__row, .report__table tr, .report__losses { break-inside: avoid; }
+  .report__table { display: table; overflow: visible; }
+}

@@ -209,7 +209,7 @@ export function createStore({
     async devices_list() { await lat(); return sel.devicesList(state, store.dataNow()); },
     async settings_get(estId) { await lat(); return sel.settingsGet(state, estId); },
     async admin_overview() { await lat(); return sel.adminOverview(state, now()); },
-    async export(args) { await lat(); return sel.exportRows(state, args, now()); },
+    async export(args) { await lat(); return sel.exportRows(state, args, store.dataNow()); },
     async notifications() { await lat(); return sel.notificationsOf(state); },
 
     // Owners change their own alerts only; the admin reads (assumption 5).

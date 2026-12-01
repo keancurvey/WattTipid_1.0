@@ -1,1 +1,163 @@
-{}
+{
+  "views": {
+    "label": "Mga view ng gamit",
+    "trends": "Trends",
+    "bill": "Bill",
+    "reports": "Mga report"
+  },
+  "retry": "Subukan ulit",
+  "error": "Hindi namin ma-load ang gamit mo. Pakisubukan ulit.",
+  "noUnit": {
+    "title": "I-pair ang unit mo",
+    "text": "Lalabas ang gamit, bill at mga report mo kapag naka-pair na ang Smart Power Monitoring Unit mo at nagpapadala na ng mga reading.",
+    "action": "I-pair ang unit"
+  },
+  "units": {
+    "kwh": "kWh",
+    "w": "W",
+    "kwhPerDay": "kWh kada araw",
+    "hour": "oras",
+    "day": "araw"
+  },
+  "range": {
+    "label": "Panahon",
+    "legend": "O pumili ng mga petsa",
+    "fromLabel": "Mula",
+    "toLabel": "Hanggang",
+    "presets": {
+      "day": "Araw",
+      "week": "Linggo",
+      "month": "Buwan"
+    },
+    "errors": {
+      "required": "Pumili ng petsa.",
+      "invalid": "Maglagay ng tamang petsa.",
+      "future": "Pumili ng petsang hanggang ngayon lang.",
+      "beforeData": "Nagsisimula ang mga reading mo sa {{date}}.",
+      "order": "Dapat kapareho o mas huli ang petsa ng katapusan kaysa sa simula.",
+      "tooLong": "Pumili ng hindi hihigit sa {{days}} araw."
+    }
+  },
+  "trends": {
+    "empty": {
+      "title": "Walang reading sa panahong ito",
+      "text": "Pumili ng ibang petsa, o bumalik kapag nakapagpadala na ang unit mo ng mga reading para sa panahong ito."
+    },
+    "gapNotice": "May mga nawawalang reading sa panahong ito. Minarkahan ang mga ito sa mga chart, at ang mga natanggap na reading lang ang bilang sa kabuuan.",
+    "gapShort": "May mga nawawalang reading.",
+    "summaryTitle": "Kabuuan sa panahong ito",
+    "total": "Nagamit na enerhiya",
+    "average": "Karaniwan kada araw",
+    "compare": {
+      "title": "Kumpara sa nakaraang panahon",
+      "none": "Wala pang maikukumpara: walang reading ang nakaraang panahon.",
+      "same": "Halos pareho sa nakaraang panahon",
+      "less": "{{pct}} na mas kaunti kaysa sa nakaraang panahon ({{kwh}} kWh)",
+      "more": "{{pct}} na mas marami kaysa sa nakaraang panahon ({{kwh}} kWh)",
+      "leftOut": "Hindi isinama sa paghahambing ang hindi pa tapos na {{unit}}."
+    },
+    "energy": {
+      "title": "Nagamit na enerhiya",
+      "summaryHour": "Nagamit na enerhiya noong {{date}}: {{kwh}} kWh, pinakamarami sa oras na nagsimula ng {{when}} ({{max}} kWh).",
+      "summaryDay": "Nagamit na enerhiya mula {{from}} hanggang {{to}}: {{kwh}} kWh, pinakamarami noong {{when}} ({{max}} kWh)."
+    },
+    "peak": {
+      "title": "Pinakamataas na power",
+      "label": "Pinakamataas na power",
+      "at": "Naabot sa oras na nagsimula ng {{when}}.",
+      "summary": "Pinakamataas na power sa panahong ito: {{w}} W, sa oras na nagsimula ng {{when}}. Ipinapakita ng chart ang pinakamataas na power kada {{unit}}.",
+      "none": "Walang reading ng power sa panahong ito."
+    },
+    "profile": {
+      "title": "Karaniwang karga kada oras",
+      "summary": "Karaniwang power kada oras ng araw: pinakamataas mga {{hour}} ({{w}} W).",
+      "summaryOpen": "Karaniwang power kada oras ng araw: pinakamataas mga {{hour}} ({{w}} W). Ang mga solidong bar ay ang oras na bukas ka: {{from}} hanggang {{to}}.",
+      "none": "Walang reading ng power sa panahong ito."
+    }
+  },
+  "chart": {
+    "current": "Panahong ito",
+    "previous": "Nakaraang panahon",
+    "gap": "Walang natanggap na reading",
+    "none": "Wala pang data",
+    "partial": "{{pct}} lang ng mga reading ang natanggap",
+    "partialLegend": "May kulang na reading",
+    "average": "Karaniwang power",
+    "openHour": "Bukas",
+    "closedHour": "Sarado",
+    "openHours": "Oras na bukas",
+    "closedHours": "Ibang oras"
+  },
+  "bill": {
+    "monthTitle": "{{month}} hanggang ngayon",
+    "cost": "Tantiyang gastos hanggang ngayon",
+    "energy": "Nagamit na enerhiya hanggang ngayon",
+    "rateLine": "Rate na ginamit: {{rate}} kada kWh.",
+    "rateLink": "Baguhin ang rate",
+    "projectionTitle": "Tantiya para sa buong buwan",
+    "learning": "Lalabas ang tantiya para sa katapusan ng buwan pagkatapos ng {{min}} araw ng mga reading.",
+    "projectedCost": "Tantiyang gastos sa katapusan ng buwan",
+    "projectedEnergy": "Enerhiya sa katapusan ng buwan",
+    "projectionNote": "Idinadagdag nito ang karaniwan mong gamit sa natitirang araw ng buwan sa nagamit mo na, at inaayos ayon sa takbo ng buwang ito.",
+    "budgetTitle": "Buwanang budget",
+    "budgetUsed": "{{pct}} ng iyong {{budget}} na budget",
+    "overTitle": "Tinatayang lalampas sa budget mo",
+    "overText": "Sa takbo ngayon, maaaring umabot ang buwan sa mga {{projected}}, mas mataas sa budget mong {{budget}}.",
+    "overAction": "Tingnan ang mga araw na pinakamarami ang gamit"
+  },
+  "reports": {
+    "monthTitle": "Buwanang buod",
+    "month": "Buwan",
+    "soFar": "hanggang ngayon",
+    "print": "I-print ang buod",
+    "sheet": {
+      "title": "Buwanang buod",
+      "prepared": "Inihanda noong {{date}}",
+      "inProgress": "Hindi pa tapos ang buwang ito. Sakop ng mga numero ang {{from}} hanggang {{to}}.",
+      "energy": "Nagamit na enerhiya",
+      "cost": "Tantiyang gastos",
+      "costRate": "sa {{rate}} kada kWh",
+      "average": "Karaniwan kada araw",
+      "averageDays": "sa {{count}} araw na may reading",
+      "highestDay": "Araw na pinakamarami ang gamit",
+      "highestDayValue": "{{kwh}} kWh noong {{date}}",
+      "peak": "Pinakamataas na power",
+      "peakValue": "{{w}} W noong {{date}}",
+      "compare": "Kumpara sa nakaraang buwan",
+      "less": "{{pct}} na mas kaunti ({{kwh}} kWh)",
+      "more": "at {{count}} pa",
+      "budget": "Buwanang budget",
+      "budgetValue": "{{php}} ng {{budget}} ({{pct}})",
+      "budgetSoFar": "{{php}} hanggang ngayon ng {{budget}} ({{pct}})",
+      "received": "Natanggap ang mga reading para sa {{pct}}% ng buwang ito, kaya ang ibang araw ay maaaring mas mataas kaysa sa nakikita.",
+      "losses": "Dagdag na gamit ng kuryente",
+      "lossesNone": "Walang namarkahang dagdag na gamit ng kuryente ngayong buwan.",
+      "lossesTotal": "{{count}} pangyayari, mga {{kwh}} kWh at mga {{php}} sa kabuuan.",
+      "cols": {
+        "date": "Petsa",
+        "type": "Uri",
+        "severity": "Bigat",
+        "kwh": "kWh",
+        "php": "Piso"
+      }
+    }
+  },
+  "export": {
+    "title": "I-export ang data",
+    "kind": "Ano ang i-eexport",
+    "kinds": {
+      "readings1min": "Mga reading, kada minuto",
+      "readingsHour": "Mga reading, kada oras",
+      "alerts": "Mga alerto"
+    },
+    "maxDays": "Hanggang {{days}} araw sa isang beses.",
+    "legend": "Mga petsang i-eexport",
+    "download": "I-download ang CSV",
+    "preparing": "Inihahanda ang file",
+    "done": "Na-download ang {{file}}",
+    "error": "Hindi namin naihanda ang file. Pakisubukan ulit.",
+    "noReadings": "Walang reading sa mga petsang ito.",
+    "noAlerts": "Walang alerto sa mga petsang ito.",
+    "timesNote": "Ang mga oras ay sa oras ng Pilipinas (Asia/Manila). Tantiya lang ang mga piso sa file ng mga alerto."
+  }
+}

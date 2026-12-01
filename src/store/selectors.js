@@ -289,14 +289,14 @@ export function adminOverview(state, now) {
 }
 
 // ---------- export (spec /export) ----------
-export function exportRows(state, { kind, estIds, from, to }, now) {
+export function exportRows(state, { kind, estIds, from, to, resolution = '1min' }, now) {
   const s = requireSession(state);
   const allowed = new Set(visibleEstablishments(state).map((e) => e.id));
   const ids = (estIds?.length ? estIds : [...allowed]);
   for (const id of ids) if (!allowed.has(id)) throw new StoreError('forbidden');
   const inRange = (t) => (from == null || t >= from) && (to == null || t <= to);
   if (kind === 'readings') {
-    return ids.flatMap((id) => readings(state, id, { from, to, resolution: '1min' }, now).map((r) => ({ establishmentId: id, ...r })));
+    return ids.flatMap((id) => readings(state, id, { from, to, resolution }, now).map((r) => ({ establishmentId: id, ...r })));
   }
   if (kind === 'alerts') return state.alerts.filter((a) => ids.includes(a.establishmentId) && inRange(a.startTs));
   if (s.role !== 'admin') throw new StoreError('forbidden');

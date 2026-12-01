@@ -1,1 +1,163 @@
-{}
+{
+  "views": {
+    "label": "Usage views",
+    "trends": "Trends",
+    "bill": "Bill",
+    "reports": "Reports"
+  },
+  "retry": "Try again",
+  "error": "We could not load your usage. Please try again.",
+  "noUnit": {
+    "title": "Pair your unit",
+    "text": "Your usage, bill and reports appear once your Smart Power Monitoring Unit is paired and sending readings.",
+    "action": "Pair unit"
+  },
+  "units": {
+    "kwh": "kWh",
+    "w": "W",
+    "kwhPerDay": "kWh a day",
+    "hour": "hour",
+    "day": "day"
+  },
+  "range": {
+    "label": "Period",
+    "legend": "Or choose dates",
+    "fromLabel": "From",
+    "toLabel": "To",
+    "presets": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
+    "errors": {
+      "required": "Choose a date.",
+      "invalid": "Enter a valid date.",
+      "future": "Choose a date up to today.",
+      "beforeData": "Your readings start on {{date}}.",
+      "order": "The end date must be on or after the start date.",
+      "tooLong": "Choose at most {{days}} days."
+    }
+  },
+  "trends": {
+    "empty": {
+      "title": "No readings in this period",
+      "text": "Choose other dates, or come back once your unit has sent readings for this period."
+    },
+    "gapNotice": "Some readings are missing in this period. They are marked on the charts, and the totals use the readings received.",
+    "gapShort": "Some readings are missing.",
+    "summaryTitle": "Totals for this period",
+    "total": "Energy used",
+    "average": "Average per day",
+    "compare": {
+      "title": "Compared with the previous period",
+      "none": "Nothing to compare yet: the previous period has no readings.",
+      "same": "About the same as the previous period",
+      "less": "{{pct}} less than the previous period ({{kwh}} kWh)",
+      "more": "{{pct}} more than the previous period ({{kwh}} kWh)",
+      "leftOut": "The unfinished {{unit}} is left out of this comparison."
+    },
+    "energy": {
+      "title": "Energy used",
+      "summaryHour": "Energy used on {{date}}: {{kwh}} kWh, the most in the hour from {{when}} ({{max}} kWh).",
+      "summaryDay": "Energy used from {{from}} to {{to}}: {{kwh}} kWh, the most on {{when}} ({{max}} kWh)."
+    },
+    "peak": {
+      "title": "Peak power",
+      "label": "Highest power",
+      "at": "Reached in the hour starting {{when}}.",
+      "summary": "Highest power in this period: {{w}} W, in the hour starting {{when}}. The chart shows the highest power in each {{unit}}.",
+      "none": "No power readings in this period."
+    },
+    "profile": {
+      "title": "Hourly load profile",
+      "summary": "Average power by hour of the day: highest around {{hour}} ({{w}} W).",
+      "summaryOpen": "Average power by hour of the day: highest around {{hour}} ({{w}} W). Open hours are solid bars: {{from}} to {{to}}.",
+      "none": "No power readings in this period."
+    }
+  },
+  "chart": {
+    "current": "This period",
+    "previous": "Previous period",
+    "gap": "No readings received",
+    "none": "No data yet",
+    "partial": "Only {{pct}} of the readings were received",
+    "partialLegend": "Some readings missing",
+    "average": "Average power",
+    "openHour": "Open",
+    "closedHour": "Closed",
+    "openHours": "Open hours",
+    "closedHours": "Other hours"
+  },
+  "bill": {
+    "monthTitle": "{{month}} so far",
+    "cost": "Estimated cost so far",
+    "energy": "Energy used so far",
+    "rateLine": "Rate used: {{rate}} per kWh.",
+    "rateLink": "Update rate",
+    "projectionTitle": "Projected for the whole month",
+    "learning": "The month-end projection appears after {{min}} days of readings.",
+    "projectedCost": "Estimated cost by month end",
+    "projectedEnergy": "Energy by month end",
+    "projectionNote": "This adds your usual use for the rest of the month to what you have used so far, adjusted for how this month compares.",
+    "budgetTitle": "Monthly budget",
+    "budgetUsed": "{{pct}} of your {{budget}} budget",
+    "overTitle": "Projected to pass your budget",
+    "overText": "At this pace the month could end around {{projected}}, above your {{budget}} budget.",
+    "overAction": "See the days with the most use"
+  },
+  "reports": {
+    "monthTitle": "Monthly summary",
+    "month": "Month",
+    "soFar": "so far",
+    "print": "Print summary",
+    "sheet": {
+      "title": "Monthly summary",
+      "prepared": "Prepared on {{date}}",
+      "inProgress": "This month is not over yet. The figures cover {{from}} to {{to}}.",
+      "energy": "Energy used",
+      "cost": "Estimated cost",
+      "costRate": "at {{rate}} per kWh",
+      "average": "Average per day",
+      "averageDays": "over {{count}} days with readings",
+      "highestDay": "Highest-use day",
+      "highestDayValue": "{{kwh}} kWh on {{date}}",
+      "peak": "Highest power",
+      "peakValue": "{{w}} W on {{date}}",
+      "compare": "Compared with last month",
+      "less": "{{pct}} less ({{kwh}} kWh)",
+      "more": "and {{count}} more",
+      "budget": "Monthly budget",
+      "budgetValue": "{{php}} of {{budget}} ({{pct}})",
+      "budgetSoFar": "{{php}} so far of {{budget}} ({{pct}})",
+      "received": "Readings were received for {{pct}}% of this month, so some days may be higher than shown.",
+      "losses": "Extra power use",
+      "lossesNone": "No extra power use was flagged this month.",
+      "lossesTotal": "{{count}} events, about {{kwh}} kWh and about {{php}} in all.",
+      "cols": {
+        "date": "Date",
+        "type": "Type",
+        "severity": "Severity",
+        "kwh": "kWh",
+        "php": "Pesos"
+      }
+    }
+  },
+  "export": {
+    "title": "Export data",
+    "kind": "What to export",
+    "kinds": {
+      "readings1min": "Readings, every minute",
+      "readingsHour": "Readings, every hour",
+      "alerts": "Alerts"
+    },
+    "maxDays": "Up to {{days}} days at a time.",
+    "legend": "Dates to export",
+    "download": "Download CSV",
+    "preparing": "Preparing the file",
+    "done": "Downloaded {{file}}",
+    "error": "We could not prepare the file. Please try again.",
+    "noReadings": "There are no readings in these dates.",
+    "noAlerts": "There are no alerts in these dates.",
+    "timesNote": "Times are in Philippine time (Asia/Manila). Pesos in the alerts file are estimates."
+  }
+}

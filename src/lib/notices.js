@@ -1,8 +1,12 @@
+import { HOUR } from './time.js';
+import { monthKey } from './usage.js';
+
 // What a notification (the bell list) opens and what its email badge says (D9). Pure, so the rules can be tested.
-// Usage opens as a whole until Prompt 6 adds its Bill and Reports views.
+// A budget warning opens Usage, Bill; the monthly summary opens Usage, Reports on the month it covers.
 export function noticeTarget(n) {
   if (n.kind === 'alert') return `/owner/alerts/${n.params.alertId}`;
-  if (n.kind === 'budget' || n.kind === 'summary') return '/owner/usage';
+  if (n.kind === 'budget') return '/owner/usage/bill';
+  if (n.kind === 'summary') return n.params.monthStart == null ? '/owner/usage/reports' : `/owner/usage/reports?month=${monthKey(n.params.monthStart + 12 * HOUR)}`;
   return '/owner/home';
 }
 

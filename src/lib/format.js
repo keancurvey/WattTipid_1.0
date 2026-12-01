@@ -23,3 +23,13 @@ export function relative(ts, now, lng = 'en') {
   if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
   return rtf.format(Math.round(diff / 86400), 'day');
 }
+
+// Labels for chart axes and report lines (Usage).
+const loc = (lng) => (lng === 'fil' ? 'fil-PH' : 'en-PH');
+export const hourLabel = (ts, lng = 'en') => new Intl.DateTimeFormat(loc(lng), { timeZone: TZ, hour: 'numeric', hour12: true }).format(ts);
+// An hour of the day (0 to 23) as a label, for the hourly profile.
+export const hourOfDayLabel = (h, lng = 'en') => new Intl.DateTimeFormat(loc(lng), { timeZone: 'UTC', hour: 'numeric', hour12: true }).format(Date.UTC(2000, 0, 1, h));
+export const dayLabel = (ts, lng = 'en') => new Intl.DateTimeFormat(loc(lng), { timeZone: TZ, month: 'short', day: 'numeric' }).format(ts);
+export const weekdayDay = (ts, lng = 'en') => new Intl.DateTimeFormat(loc(lng), { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' }).format(ts);
+export const monthYear = (ts, lng = 'en') => new Intl.DateTimeFormat(loc(lng), { timeZone: TZ, month: 'long', year: 'numeric' }).format(ts);
+export const percent = (ratio, lng = 'en') => new Intl.NumberFormat(loc(lng), { style: 'percent', maximumFractionDigits: 0 }).format(ratio);

@@ -15,6 +15,10 @@ import Home from './features/home/Home.jsx';
 import Notifications from './features/notifications/Notifications.jsx';
 import Pairing from './features/setup/Pairing.jsx';
 import Setup from './features/setup/Setup.jsx';
+import Bill from './features/usage/Bill.jsx';
+import Reports from './features/usage/Reports.jsx';
+import Trends from './features/usage/Trends.jsx';
+import Usage from './features/usage/Usage.jsx';
 
 function screenFor(role, path, labelKey, art) {
   if (role === 'owner' && path === 'home') return <Home />;
@@ -22,18 +26,27 @@ function screenFor(role, path, labelKey, art) {
   return path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />;
 }
 
+// Usage has one route for each view (Trends, Bill, Reports) so that a notification can open the right one.
+const usageRoute = (
+  <Route key="usage" path="usage" element={<Usage />}>
+    <Route path="trends" element={<Trends />} />
+    <Route path="bill" element={<Bill />} />
+    <Route path="reports" element={<Reports />} />
+  </Route>
+);
+
 // TEMP: each tab shows TempPage until the prompt that builds it (PLAN.md Section 8) replaces its route. Settings shows TempSettings.
 function roleRoutes(role) {
   return (
     <Route path={`/${role}`} element={<AppShell role={role} />}>
       <Route index element={<Navigate to={NAV[role][0].path} replace />} />
-      {NAV[role].map(({ path, labelKey, art }) => (
+      {NAV[role].map(({ path, labelKey, art }) => (role === 'owner' && path === 'usage' ? usageRoute : (
         <Route
           key={path}
           path={path}
           element={screenFor(role, path, labelKey, art)}
         />
-      ))}
+      )))}
       {role === 'owner' && <Route path="alerts/:id" element={<AlertDetail />} />}
       {role === 'owner' && <Route path="notifications" element={<Notifications />} />}
     </Route>
