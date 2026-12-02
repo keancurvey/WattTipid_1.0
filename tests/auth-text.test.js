@@ -15,16 +15,15 @@ function flatten(obj, prefix = '') {
   return Object.entries(obj).flatMap(([k, v]) => (v !== null && typeof v === 'object' ? flatten(v, `${prefix}${k}.`) : [[`${prefix}${k}`, v]]));
 }
 
-// Every literal t('...') and tp('...') in the sign-in screens and the temporary pages points at a string in both languages.
+// Every literal t('...') and tp('...') in the sign-in screens points at a string in both languages.
 test('every translation key used by the sign-in, sign-up, forgot password and consent screens exists in both languages', () => {
   const files = [
     ...readdirSync(new URL('features/auth/', root)).filter((f) => f.endsWith('.jsx')).map((f) => `features/auth/${f}`),
-    'features/temp/TempSettings.jsx',
   ];
   let checked = 0;
   for (const file of files) {
     const text = readFileSync(new URL(file, root), 'utf8');
-    const base = file.includes('temp/') ? 'common' : file.endsWith('Consent.jsx') ? 'consent' : 'auth';
+    const base = file.endsWith('Consent.jsx') ? 'consent' : 'auth';
     for (const m of text.matchAll(/\bt\('([\w:.]+)'(?:,\s*\{[^}]*?ns:\s*'(\w+)')?/g)) {
       const [ns, key] = m[1].includes(':') ? m[1].split(':') : [m[2] ?? base, m[1]];
       for (const lng of LANGS) assert.ok(has(lng, ns, key), `${file}: ${lng} ${ns}:${key}`);
