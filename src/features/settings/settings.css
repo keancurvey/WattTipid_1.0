@@ -1,0 +1,23 @@
+/* Settings (owner and admin). Tokens only (src/styles/tokens.css). */
+.settings { display: grid; gap: var(--space-5); align-items: start; }
+.settings__col { display: grid; gap: var(--space-5); min-width: 0; align-content: start; }
+.settings__card { display: grid; gap: var(--space-4); min-width: 0; }
+.settings__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xl); }
+.settings__title svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--primary-600); }
+.settings__muted { color: var(--ink-600); font-size: var(--text-sm); }
+.settings__form { display: grid; gap: var(--space-4); min-width: 0; }
+.settings__row { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.settings__account { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.settings__account-text { display: grid; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
+.settings__signout { display: flex; justify-content: flex-start; }
+.settings__list { display: grid; gap: var(--space-2); }
+.settings__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius-control); background: var(--surface-strong); }
+.settings__facts { display: grid; gap: var(--space-3); margin: 0; }
+.settings__facts > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.settings__facts dt { color: var(--ink-600); }
+.settings__facts dd { margin: 0; font-family: var(--font-ui); font-weight: 500; }
+.settings__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.settings__types { display: grid; gap: var(--space-2); }
+@media (min-width: 40rem) { .settings__row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.settings__subtitle { font-size: var(--text-lg); font-weight: 600; }

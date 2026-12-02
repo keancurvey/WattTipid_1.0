@@ -7,6 +7,7 @@ import { isOpenAt } from '../lib/baseline.js';
 import { emailDecision, makeNotification } from '../lib/notify.js';
 import { applyAiResult, ensureOpenGap, refreshBaselines, unitTick } from './runtime.js';
 import { detect } from './ai.js';
+import { labelCounts, nextModelRun } from '../lib/models.js';
 import * as sel from '../store/selectors.js';
 
 export const SCENARIOS = [
@@ -198,14 +199,7 @@ export function execute(store, run, step) {
 
 function retrain(store, now) {
   const state = store.getState();
-  const last = state.modelRuns[state.modelRuns.length - 1];
-  const minor = Number(last.version.split('.')[1]) + 1;
-  const bump = (m, d) => (m ? { ...m, precision: Math.min(0.97, +(m.precision + d).toFixed(2)), recall: Math.min(0.97, +(m.recall + d / 2).toFixed(2)), f1: Math.min(0.97, +(m.f1 + (d * 3) / 4).toFixed(2)), falseAlarmsPerDay: Math.max(0.02, +(m.falseAlarmsPerDay - 0.03).toFixed(2)) } : null);
-  const run = {
-    version: `v1.${minor}`, trainedAt: now, params: { ...last.params },
-    precision: Math.min(0.97, +(last.precision + 0.02).toFixed(2)), recall: Math.min(0.97, +(last.recall + 0.01).toFixed(2)), f1: Math.min(0.97, +(last.f1 + 0.015).toFixed(2)),
-    sites: Object.fromEntries(Object.entries(last.sites).map(([k, m]) => [k, bump(m, 0.02)])), labelsUsed: state.labels.length + state.feedback.length,
-  };
+  const run = nextModelRun(state.modelRuns, now, labelCounts(state).total);
   store.dispatch({ type: 'batch', actions: [{ type: 'set', key: 'modelRuns', value: [...state.modelRuns, run] }, { type: 'merge', key: 'ai', value: { currentModelVersion: run.version } }] });
   refreshBaselines(store, now, true);
 }

@@ -18,6 +18,7 @@ import { alertText } from '../../lib/alertText.js';
 import { buildLoadChart } from '../../lib/chartModel.js';
 import { dateTime, kwh as fmtKwh, peso, timeOfDay, watts } from '../../lib/format.js';
 import { caughtUpNotice, unitOnline } from '../../lib/status.js';
+import { useView } from '../../lib/viewPaths.jsx';
 import { useSelector } from '../../store/StoreProvider.jsx';
 import { useClock } from './useClock.js';
 import { useHome } from './useHome.js';
@@ -44,9 +45,10 @@ export default function Home() {
   );
 }
 
-function HomeLive({ est }) {
+export function HomeLive({ est }) {
   const { t, i18n } = useTranslation('home');
   const lng = i18n.language;
+  const view = useView();
   const [minutes, setMinutes] = useState(T.home.chartMinutesDefault);
   const { data, error, retry } = useHome(est.id, minutes);
   const { now, dataNow } = useClock(1000);
@@ -138,13 +140,13 @@ function HomeLive({ est }) {
       <div className="home__col">
       <UnitCard unit={unit} online={online} dataNow={dataNow} />
       <BillCard summary={summary} />
-      <AlertCard alert={alerts[0] ?? null} />
+      <AlertCard alert={alerts[0] ?? null} base={view.alerts} />
       <Card className="home__savings">
         <PiggyBank aria-hidden="true" className="home__icon" />
         <div className="home__stack">
           <h2 className="home__title">{t('savings.title')}</h2>
           <p>{savingsText(t, savings, lng)}</p>
-          {savings.available && <Link className="home__link" to="/owner/savings">{t('savings.link')}</Link>}
+          {savings.available && <Link className="home__link" to={view.savings}>{t('savings.link')}</Link>}
         </div>
       </Card>
       </div>
@@ -230,7 +232,7 @@ function BillCard({ summary }) {
   );
 }
 
-function AlertCard({ alert }) {
+function AlertCard({ alert, base }) {
   const { t, i18n } = useTranslation('home');
   const lng = i18n.language;
   if (!alert) {
@@ -243,7 +245,7 @@ function AlertCard({ alert }) {
   }
   const text = alertText(t, alert, lng);
   return (
-    <Card as={Link} to={`/owner/alerts/${alert.id}`} interactive className="home__alert home__alert--link">
+    <Card as={Link} to={`${base}/${alert.id}`} interactive className="home__alert home__alert--link">
       <h2 className="home__title">{t('alert.title')}</h2>
       <div className="home__chips">
         <Badge variant={alert.severity} />

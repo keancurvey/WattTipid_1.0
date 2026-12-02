@@ -15,11 +15,13 @@ import Skeleton from '../../components/ui/Skeleton.jsx';
 import { alertText } from '../../lib/alertText.js';
 import { buildLoadChart, chartWindow } from '../../lib/chartModel.js';
 import { dateTime, kwh as fmtKwh, peso, watts } from '../../lib/format.js';
+import { useView } from '../../lib/viewPaths.jsx';
 import { useSelector, useStore } from '../../store/StoreProvider.jsx';
 import '../../components/alerts/alerts.css';
 
 export default function AlertDetail() {
   const { id } = useParams();
+  const view = useView();
   const { t } = useTranslation('alerts');
   const store = useStore();
   const trigger = useSelector((s) => {
@@ -50,7 +52,7 @@ export default function AlertDetail() {
     return (
       <Page title={t('detail.title')}>
         {missing ? (
-          <Card><EmptyState art="bell" title={t('detail.notFoundTitle')} text={t('detail.notFoundText')} action={<Button as={Link} to="/owner/alerts" icon={ArrowLeft}>{t('detail.back')}</Button>} /></Card>
+          <Card><EmptyState art="bell" title={t('detail.notFoundTitle')} text={t('detail.notFoundText')} action={<Button as={Link} to={view.alerts} icon={ArrowLeft}>{t('detail.back')}</Button>} /></Card>
         ) : (
           <Banner variant="alert" action={<Button variant="ghost" onClick={load}>{t('retry')}</Button>}>{t('detail.error')}</Banner>
         )}
@@ -65,6 +67,7 @@ export default function AlertDetail() {
 
 function Detail({ data }) {
   const { alert, rows, win, now } = data;
+  const view = useView();
   const { t, i18n } = useTranslation('alerts');
   const lng = i18n.language;
   const text = alertText(t, alert, lng);
@@ -78,8 +81,8 @@ function Detail({ data }) {
     ].join(' ');
 
   return (
-    <Page title={text.typeName}>
-      <Link to="/owner/alerts" className="alert-detail__back"><ArrowLeft aria-hidden="true" />{t('detail.back')}</Link>
+    <Page title={text.typeName} level={view.embedded ? 2 : 1}>
+      <Link to={view.alerts} className="alert-detail__back"><ArrowLeft aria-hidden="true" />{t('detail.back')}</Link>
       <div className="alert-detail">
         <div className="alert-detail__col">
           <Card className="alert-detail__main">
@@ -110,7 +113,7 @@ function Detail({ data }) {
           </Card>
         </div>
         <div className="alert-detail__col">
-          <AlertActions alert={alert} now={now} />
+          {!view.readOnly && <AlertActions alert={alert} now={now} />}
           <Timeline alert={alert} />
         </div>
       </div>

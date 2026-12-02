@@ -20,8 +20,14 @@ const STATUSES = ['new', 'acknowledged', 'resolved'];
 // The Alerts tab (D7): the owner's alerts, newest first, filtered by type, severity and status.
 export default function AlertsList() {
   const { t } = useTranslation('alerts');
-  const store = useStore();
   const estId = useSelector((s) => s.establishments.find((e) => e.ownerId === s.session?.userId)?.id ?? null);
+  return <Page title={t('common:nav.owner.alerts')}><AlertsListView estId={estId} /></Page>;
+}
+
+// The list and its filters, also used read-only by the admin's establishment page.
+export function AlertsListView({ estId }) {
+  const { t } = useTranslation('alerts');
+  const store = useStore();
   const trigger = useSelector((s) => s.alerts.map((a) => `${a.id}:${a.status}:${a.severity}:${a.updatedAt}:${a.syncState}`).join('|') + s.meta.seededAt);
   const [filters, setFilters] = useState({ type: '', severity: '', status: '' });
   const [data, setData] = useState(null);
@@ -50,7 +56,7 @@ export default function AlertsList() {
   const all = { value: '', label: t('filters.all') };
 
   return (
-    <Page title={t('common:nav.owner.alerts')}>
+    <>
       <Card className="alerts-filters" aria-label={t('filters.title')}>
         <Select label={t('filters.type')} value={filters.type} onChange={set('type')} options={[all, ...LOSS_TYPES.map((k) => ({ value: k, label: t(`type.${k}`) }))]} />
         <Select label={t('filters.severity')} value={filters.severity} onChange={set('severity')} options={[all, ...SEVERITIES.map((k) => ({ value: k, label: t(`common:status.${k}`) }))]} />
@@ -75,6 +81,6 @@ export default function AlertsList() {
           </ul>
         </>
       )}
-    </Page>
+    </>
   );
 }

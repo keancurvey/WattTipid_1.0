@@ -7,6 +7,7 @@ import Card from '../../components/ui/Card.jsx';
 import Reading from '../../components/ui/Reading.jsx';
 import Skeleton from '../../components/ui/Skeleton.jsx';
 import { kwh as fmtKwh, monthYear, peso, percent } from '../../lib/format.js';
+import { useView } from '../../lib/viewPaths.jsx';
 import { useStore } from '../../store/StoreProvider.jsx';
 import { useLoad, useUsageTrigger } from './useLoad.js';
 
@@ -17,6 +18,7 @@ export default function Bill() {
   const { t, i18n } = useTranslation('usage');
   const lng = i18n.language;
   const store = useStore();
+  const view = useView();
   const trigger = useUsageTrigger(est.id, { live: true });
   const { data: summary, error, retry } = useLoad(() => store.actions.summary(est.id), { scope: est.id, trigger });
 
@@ -33,7 +35,7 @@ export default function Bill() {
       {m.budget?.over && (
         <Banner
           variant="attention" title={t('bill.overTitle')}
-          action={<Button as={Link} to="/owner/usage/trends" variant="ghost">{t('bill.overAction')}</Button>}
+          action={<Button as={Link} to={view.usageTrends} variant="ghost">{t('bill.overAction')}</Button>}
         >
           {t('bill.overText', { projected: peso(m.projectedPhp, lng), budget: peso(m.budgetPhp, lng) })}
         </Banner>
@@ -45,7 +47,7 @@ export default function Bill() {
             <Reading size="lg" label={t('bill.cost')} value={peso(m.php, lng)} />
             <Reading label={t('bill.energy')} value={fmtKwh(m.kwh, 1, lng)} unit={t('units.kwh')} />
           </div>
-          <p className="usage__note">{t('bill.rateLine', { rate: peso(summary.tariff, lng) })} <Link to="/owner/settings">{t('bill.rateLink')}</Link></p>
+          <p className="usage__note">{t('bill.rateLine', { rate: peso(summary.tariff, lng) })} {view.settings && <Link to={view.settings}>{t('bill.rateLink')}</Link>}</p>
           <p className="usage__note">{t('common:bill.estimate')}</p>
         </Card>
 

@@ -1,0 +1,16 @@
+/* Savings (owner, and the admin's read-only view). Tokens only (src/styles/tokens.css). */
+.savings__cols { display: grid; gap: var(--space-5); align-items: start; min-width: 0; }
+.savings__ranges { display: grid; gap: var(--space-1); color: var(--ink-600); font-size: var(--text-sm); }
+.savings__events { display: grid; gap: var(--space-2); }
+.savings__event {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: center;
+  min-height: var(--tap); padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius-control);
+  background: var(--surface-strong); color: var(--ink-900); text-decoration: none;
+}
+.savings__event:hover { background: var(--primary-100); }
+.savings__event-type { font-family: var(--font-ui); font-weight: 500; }
+.savings__event-meta { grid-column: 1; color: var(--ink-600); font-size: var(--text-sm); }
+.savings__event-loss { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-ui); text-align: right; }
+@media (min-width: 64rem) {
+  .savings__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
