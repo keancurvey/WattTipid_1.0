@@ -9,6 +9,7 @@ import { budgetState, costOf, projectMonthEnd } from '../lib/billing.js';
 import { resolvedLossSummary, savingsFrom, savingsPeriods } from '../lib/savings.js';
 import { ctxFromState, windowsFor } from '../sim/ai.js';
 import { getModel } from '../sim/modelRegistry.js';
+import { labelCounts, previousRun, stagedComparison } from '../lib/models.js';
 import { StoreError } from './errors.js';
 
 export function requireSession(state) {
@@ -118,7 +119,7 @@ export function readings(state, estId, { from, to, resolution = '1min', expected
   const est = resolveEst(state, estId, system);
   if (!BUCKET[resolution]) throw new StoreError('invalid');
   const lo = Math.max(from, est.dataStart);
-  const hi = Math.min(to, now);
+  const hi = Math.min(to, now, est.unitRemovedAt ?? Infinity);
   const rows = memoised(state, `r|${estId}|${resolution}|${lo}|${hi}`, () => {
     const model = getModel(state, estId);
     const device = deviceOf(state, estId);
@@ -162,7 +163,7 @@ export function summary(state, estId, now, system = false) {
   const est = resolveEst(state, estId, system);
   const device = deviceOf(state, estId);
   const model = getModel(state, estId);
-  const tEnd = device ? Math.min(now, device.lastAcceptedTs ?? now) : now;
+  const tEnd = device ? Math.min(now, device.lastAcceptedTs ?? now) : Math.min(now, est.unitRemovedAt ?? now);
   const kwhFrom = (t0) => Math.max(0, model.kwhAt(tEnd) - model.kwhAt(Math.max(t0, est.dataStart)));
   const todayKwh = kwhFrom(dayStart(now));
   const mStart = Math.max(monthStart(now), est.dataStart);
@@ -233,7 +234,8 @@ export function settingsGet(state, estId) {
   const est = readableEstablishment(state, estId);
   const { hours, tariff, budget, name, barangay, businessType, purok } = est;
   return {
-    establishmentId: estId, name, barangay, businessType, purok, hours, tariff, budget,
+    establishmentId: estId, name, barangay, businessType, purok, hours, tariff, budget, syncState: est.syncState ?? 'synced',
+    deletionRequest: state.deletionRequests.find((r) => r.establishmentId === estId) ?? null,
     limits: state.settings[estId].limits, notif: state.settings[estId].notif,
     specialDays: state.specialDays.filter((s) => s.establishmentId === estId),
   };
@@ -242,6 +244,7 @@ export function settingsGet(state, estId) {
 // ---------- savings (D10) ----------
 export function savings(state, estId, now, system = false) {
   const est = resolveEst(state, estId, system);
+  now = Math.min(now, est.unitRemovedAt ?? now);
   const periods = savingsPeriods(est.dataStart, now);
   if (!periods) return { available: false, daysCollected: learningStatus(est.dataStart, now).daysCollected };
   return memoised(state, `s|${estId}|${floorTo(now, HOUR)}`, () => {
@@ -253,7 +256,10 @@ export function savings(state, estId, now, system = false) {
       currentKwh: model.energyKwh(c0, c1), currentDays: (c1 - c0) / DAY, tariff: est.tariff,
     });
     const own = state.alerts.filter((a) => a.establishmentId === estId);
-    return { available: true, periods, ...result, resolved: resolvedLossSummary(own, c0, c1) };
+    // Weekly use for the trend: each complete 7 days since the data began, in kWh per day.
+    const weekly = [];
+    for (let from = est.dataStart; from + 7 * DAY <= now; from += 7 * DAY) weekly.push({ from, to: from + 7 * DAY, kwhPerDay: model.energyKwh(from, from + 7 * DAY) / 7 });
+    return { available: true, periods, ...result, weekly, resolved: { ...resolvedLossSummary(own, c0, c1), list: own.filter((a) => a.status === 'resolved' && a.resolvedAt >= c0 && a.resolvedAt <= c1).sort((a, b) => b.resolvedAt - a.resolvedAt) } };
   });
 }
 
@@ -300,8 +306,60 @@ export function exportRows(state, { kind, estIds, from, to, resolution = '1min' 
   }
   if (kind === 'alerts') return state.alerts.filter((a) => ids.includes(a.establishmentId) && inRange(a.startTs));
   if (s.role !== 'admin') throw new StoreError('forbidden');
-  if (kind === 'feedback') return state.feedback.filter((f) => ids.includes(state.alerts.find((a) => a.id === f.alertId)?.establishmentId));
-  if (kind === 'labels') return state.labels.filter((l) => ids.includes(state.alerts.find((a) => a.id === l.alertId)?.establishmentId));
+  const estOfAlert = (alertId) => state.alerts.find((a) => a.id === alertId)?.establishmentId;
+  if (kind === 'feedback') return state.feedback.filter((f) => ids.includes(estOfAlert(f.alertId))).map((f) => ({ ...f, establishmentId: estOfAlert(f.alertId) }));
+  if (kind === 'labels') return state.labels.filter((l) => ids.includes(estOfAlert(l.alertId))).map((l) => ({ ...l, establishmentId: estOfAlert(l.alertId) }));
   if (kind === 'model_runs') return state.modelRuns;
   throw new StoreError('invalid');
+}
+
+// ---------- admin: establishments, event labels, models (spec D12) ----------
+function requireAdmin(state) {
+  const s = requireSession(state);
+  if (s.role !== 'admin') throw new StoreError('forbidden');
+  return s;
+}
+// One row for each pilot establishment: its owner, unit state, learning, status, data quality and the deletion-requested flag.
+export function establishmentsList(state, now) {
+  requireAdmin(state);
+  return state.establishments.map((e) => {
+    const device = deviceOf(state, e.id);
+    const learning = learningStatus(e.dataStart, now);
+    const owner = state.users.find((u) => u.id === e.ownerId);
+    return {
+      id: e.id, name: e.name, businessType: e.businessType, purok: e.purok, ownerName: owner?.name ?? '', deviceId: device?.id ?? null,
+      unit: device ? unitStatus(state, device.id, now) : null, quality: device ? dataQuality(state, device.id, now) : null,
+      learning, status: device || e.setupDone ? statusOf(state, e, now, learning) : 'normal',
+      openAlerts: state.alerts.filter((a) => a.establishmentId === e.id && a.status !== 'resolved').length,
+      deletionRequested: state.deletionRequests.some((r) => r.establishmentId === e.id && r.status === 'pending'),
+    };
+  });
+}
+
+// Alerts across every establishment for labelling: unlabelled first (then newest first), with the owner's feedback and the admin's
+// label beside each. filters: { estId, type, severity, label } where label is 'unlabelled' or one of the label kinds.
+export function eventLabels(state, { estId, type, severity, label } = {}, now) {
+  requireAdmin(state);
+  const rows = state.alerts
+    .filter((a) => (!estId || a.establishmentId === estId) && (!type || a.type === type) && (!severity || a.severity === severity))
+    .map((alert) => {
+      const adminLabel = state.labels.find((l) => l.alertId === alert.id) ?? null;
+      return {
+        alert, establishmentName: establishmentOf(state, alert.establishmentId)?.name ?? '', label: adminLabel,
+        feedback: state.feedback.find((f) => f.alertId === alert.id) ?? null, comparison: stagedComparison(alert, adminLabel, now),
+      };
+    })
+    .filter((r) => (!label ? true : label === 'unlabelled' ? !r.label : r.label?.label === label));
+  return rows.sort((a, b) => (a.label ? 1 : 0) - (b.label ? 1 : 0) || b.alert.startTs - a.alert.startTs);
+}
+
+// Model versions with their metrics (A9, A11), the current one, the one a roll back returns to, and the labels the next retrain uses.
+export function modelsView(state, now) {
+  requireAdmin(state);
+  const current = state.ai.currentModelVersion;
+  return {
+    runs: state.modelRuns, currentVersion: current, previousVersion: previousRun(state.modelRuns, current)?.version ?? null,
+    labels: labelCounts(state),
+    sites: state.establishments.map((e) => ({ id: e.id, name: e.name, learning: learningStatus(e.dataStart, now).learning })),
+  };
 }

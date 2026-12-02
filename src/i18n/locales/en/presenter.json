@@ -82,7 +82,14 @@
     "freeUnit": "Fill the free unit (WT-0009 and its key)",
     "usedUnit": "Fill a unit already in use (WT-0004)",
     "wrongKey": "Fill a wrong key",
-    "feedbackNote": "Fill feedback note"
+    "feedbackNote": "Fill feedback note",
+    "billRate": "Fill the rate from the latest bill",
+    "specialDay": "Fill a special day",
+    "label": {
+      "true_loss": "Fill label: True loss",
+      "false_alarm": "Fill label: False alarm",
+      "staged_event": "Fill label: Staged event with a known load"
+    }
   },
   "account": {
     "marites": "Owner (Marites)",

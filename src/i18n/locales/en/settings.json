@@ -1,9 +1,130 @@
 {
-  "temp": {
-    "signedInAs": "Signed in as",
+  "retry": "Try again",
+  "error": "We could not load your settings. Please try again.",
+  "save": "Save changes",
+  "saving": "Saving…",
+  "saved": "Changes saved.",
+  "savedOffline": "Saved. It will sync when you are back online.",
+  "cancel": "Cancel",
+  "account": {
     "role": {
       "owner": "Owner",
       "admin": "Admin"
     }
+  },
+  "establishment": {
+    "title": "Establishment",
+    "name": "Business name",
+    "barangay": "Barangay",
+    "purok": "Purok",
+    "type": "Business type",
+    "tariff": "Rate per kWh (₱)",
+    "tariffHint": "Copy the effective rate from your latest electricity bill.",
+    "budget": "Monthly budget (₱, optional)",
+    "budgetHint": "Leave empty if you do not want a budget bar."
+  },
+  "specialDays": {
+    "title": "Special days",
+    "intro": "Mark a day when the shop is closed or its use is unusual, such as a fiesta or a holiday. These days are left out of your usual pattern.",
+    "date": "Date",
+    "kind": "Kind of day",
+    "kinds": {
+      "closed": "Closed day",
+      "special": "Special day (unusual use)"
+    },
+    "add": "Add day",
+    "added": "Day added.",
+    "removed": "Day removed.",
+    "list": "Marked days",
+    "none": "No days marked.",
+    "remove": "Remove",
+    "removeLabel": "Remove {{date}}"
+  },
+  "limits": {
+    "title": "Limits",
+    "intro": "WattTipid checks your power against these limits. Change them only if your electrician advises it.",
+    "loadLimitW": "Load limit (W)",
+    "ratedAmps": "Rated current (A)",
+    "pfLimit": "Power factor limit",
+    "voltageLow": "Lowest voltage (V)",
+    "voltageHigh": "Highest voltage (V)",
+    "range": "Between {{min}} and {{max}}."
+  },
+  "unit": {
+    "title": "Unit",
+    "none": "No unit is paired.",
+    "pair": "Pair a unit",
+    "pairAgain": "Pair another unit",
+    "id": "Unit ID",
+    "state": "Status",
+    "lastSeen": "Last seen",
+    "wifi": "Wi-Fi",
+    "sd": "SD card",
+    "firmware": "Firmware",
+    "keyNote": "The unit’s key is kept safe and is never shown again.",
+    "remove": "Remove unit",
+    "removeTitle": "Remove this unit?",
+    "removeText": "Your history stays. Readings stop until you pair a unit again.",
+    "removeConfirm": "Remove unit",
+    "removed": "Unit removed.",
+    "needsConnection": "This needs a connection. Try again when you are online."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": "High-severity alerts and the monthly summary can also reach you by email. The banner in the app always shows.",
+    "email": "Email notifications",
+    "quiet": "Quiet hours",
+    "quietHint": "Emails wait until quiet hours end. Banners in the app still show.",
+    "from": "From",
+    "to": "Until",
+    "types": "Email me about",
+    "monthlySummary": "Monthly summary"
+  },
+  "language": {
+    "title": "Language",
+    "hint": "Applies to the whole app and is kept on your account."
+  },
+  "password": {
+    "title": "Password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "hint": "At least 8 characters with a capital letter, a small letter and a number.",
+    "change": "Change password",
+    "changed": "Password changed."
+  },
+  "privacy": {
+    "title": "Privacy and data",
+    "consentLine": "You accepted the Terms and consent, version {{version}}, on {{date}}.",
+    "review": "Read the consent",
+    "retention": "Raw readings are kept for about {{days}} days. One-minute summaries are kept for the whole study period.",
+    "deleteTitle": "Delete my data",
+    "deleteText": "You can ask the study team to delete your data.",
+    "request": "Request deletion",
+    "requestTitle": "Request deletion of your data?",
+    "requestText": "The study team will see your request and follow up with you. You can keep using the app meanwhile.",
+    "confirm": "Send request",
+    "sent": "Your request was sent.",
+    "pending": "Deletion requested",
+    "pendingText": "Requested on {{date}}. The study team is reviewing it."
+  },
+  "errors": {
+    "required": "This field is required.",
+    "generic": "We could not save your changes. Please try again.",
+    "offline": "This needs a connection. Try again when you are online.",
+    "tariffRange": "Enter a rate above 0 and up to ₱{{max}}.",
+    "budgetRange": "Enter an amount above 0, or leave it empty.",
+    "limitRange": "Enter a number between {{min}} and {{max}}.",
+    "quietOrder": "Choose two different times.",
+    "order": "The closing time must be after the opening time.",
+    "noDays": "Choose at least one open day.",
+    "format": "Enter a valid value.",
+    "past": "Choose a date up to {{days}} days back.",
+    "future": "Choose a date within the next year.",
+    "taken": "This day is already marked.",
+    "wrong": "That password is not correct.",
+    "same": "Choose a password you have not used just now.",
+    "mismatch": "The two passwords do not match.",
+    "passwordRules": "Use at least 8 characters with a capital letter, a small letter and a number."
   }
 }

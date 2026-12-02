@@ -82,7 +82,14 @@
     "freeUnit": "Punan ang libreng unit (WT-0009 at ang key nito)",
     "usedUnit": "Punan ang unit na gamit na (WT-0004)",
     "wrongKey": "Punan ng maling key",
-    "feedbackNote": "Punan ang tala ng feedback"
+    "feedbackNote": "Punan ang tala ng feedback",
+    "billRate": "Ilagay ang rate mula sa pinakahuling bill",
+    "specialDay": "Maglagay ng espesyal na araw",
+    "label": {
+      "true_loss": "Ilagay ang label: Tunay na loss",
+      "false_alarm": "Ilagay ang label: False alarm",
+      "staged_event": "Ilagay ang label: Staged event na may kilalang load"
+    }
   },
   "account": {
     "marites": "May-ari (Marites)",

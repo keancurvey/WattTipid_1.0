@@ -42,7 +42,7 @@ export const READINGS_COLUMNS = [
 export const readingsCsv = (rows) => toCsv(READINGS_COLUMNS, rows);
 
 // describe(alert) gives the loss type name and the explanation sentence; the pesos are estimates at the rate then.
-export const alertsCsv = (alerts, describe) => toCsv([
+const alertColumns = (describe) => [
   { header: 'alert_id', value: (a) => a.id },
   { header: 'loss_type', value: (a) => describe(a).type },
   { header: 'severity', value: (a) => a.severity },
@@ -55,6 +55,39 @@ export const alertsCsv = (alerts, describe) => toCsv([
   { header: 'loss_php_estimate', value: (a) => fixed(a.lossPhp, 2) },
   { header: 'feedback', value: (a) => a.feedback ?? '' },
   { header: 'explanation', value: (a) => describe(a).explanation },
-], alerts);
+];
+export const alertsCsv = (alerts, describe) => toCsv(alertColumns(describe), alerts);
 
 export const exportFileName = (kind, fromKey, toKey) => `watttipid-${kind}-${fromKey}_${toKey}.csv`;
+
+// ---------- the admin's dataset export (spec D12): readings (1-minute) with the establishment, alerts, feedback, labels, model runs ----------
+export const datasetReadingsCsv = (rows) => toCsv([{ header: 'establishment_id', value: (r) => r.establishmentId }, ...READINGS_COLUMNS], rows);
+export const feedbackCsv = (rows) => toCsv([
+  { header: 'alert_id', value: (f) => f.alertId },
+  { header: 'establishment_id', value: (f) => f.establishmentId },
+  { header: 'label', value: (f) => f.label },
+  { header: 'note', value: (f) => f.note ?? '' },
+  { header: 'time_manila', value: (f) => stamp(f.ts) },
+], rows);
+export const labelsCsv = (rows) => toCsv([
+  { header: 'alert_id', value: (l) => l.alertId },
+  { header: 'establishment_id', value: (l) => l.establishmentId },
+  { header: 'label', value: (l) => l.label },
+  { header: 'loss_type', value: (l) => l.lossType },
+  { header: 'known_load_w', value: (l) => fixed(l.knownLoadW, 0) },
+  { header: 'note', value: (l) => l.note ?? '' },
+  { header: 'time_manila', value: (l) => stamp(l.ts) },
+], rows);
+export const modelRunsCsv = (rows, currentVersion) => toCsv([
+  { header: 'version', value: (r) => r.version },
+  { header: 'trained_manila', value: (r) => stamp(r.trainedAt) },
+  { header: 'precision', value: (r) => fixed(r.precision, 2) },
+  { header: 'recall', value: (r) => fixed(r.recall, 2) },
+  { header: 'f1', value: (r) => fixed(r.f1, 2) },
+  { header: 'windows_required', value: (r) => r.params?.windows ?? '' },
+  { header: 'deviation_limit', value: (r) => r.params?.deviationLimit ?? '' },
+  { header: 'contamination', value: (r) => r.params?.contamination ?? '' },
+  { header: 'labels_used', value: (r) => r.labelsUsed ?? '' },
+  { header: 'current', value: (r) => (r.version === currentVersion ? 'yes' : 'no') },
+], rows);
+export const datasetAlertsCsv = (alerts, describe) => toCsv([{ header: 'establishment_id', value: (a) => a.establishmentId }, ...alertColumns(describe)], alerts);

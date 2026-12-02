@@ -1,1 +1,45 @@
-{}
+{
+  "retry": "Try again",
+  "error": "We could not load your savings. Please try again.",
+  "units": {
+    "kwh": "kWh",
+    "kwhPerDay": "kWh a day"
+  },
+  "empty": {
+    "title": "Savings appear after {{days}} days of readings",
+    "text": "{{days}} of {{min}} days collected so far. Keep the unit online and your savings will show here."
+  },
+  "hero": {
+    "title": "Last {{days}} days against your first {{base}} days",
+    "energySaved": "Energy saved",
+    "energyMore": "Extra energy used",
+    "phpSaved": "Estimated pesos saved",
+    "phpMore": "Estimated extra cost",
+    "less": "You used about {{kwh}} kWh less than at your baseline pace.",
+    "more": "You used about {{kwh}} kWh more than at your baseline pace."
+  },
+  "note": "All pesos are estimates at your rate. Business volume and weather also change how much power you use, so this is a comparison with your baseline period, not a promise.",
+  "compare": {
+    "title": "Use per day",
+    "baseline": "Baseline period",
+    "current": "Current period",
+    "range": "{{from}} to {{to}}",
+    "note": "Both periods are compared per day, so their different lengths are fair: {{base}} before, {{now}} now."
+  },
+  "trend": {
+    "title": "Weekly use",
+    "weekly": "Weekly use (kWh a day)",
+    "baseline": "Baseline average",
+    "week": "Week of {{date}}",
+    "summary": "Average use per day over {{weeks}} weeks: from {{min}} to {{max}} kWh a day. Your baseline average is {{base}} kWh a day.",
+    "none": "There are not enough full weeks yet to draw a trend."
+  },
+  "events": {
+    "title": "Loss events you resolved",
+    "none": "No loss events were resolved in this period.",
+    "total": "{{count}} resolved in this period. Together they used about {{kwh}} kWh ({{php}}) more than normal.",
+    "resolvedOn": "Resolved {{date}}",
+    "row": "{{kwh}} kWh · {{php}}",
+    "more": "And {{count}} more."
+  }
+}

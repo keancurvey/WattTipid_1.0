@@ -1,1 +1,189 @@
-{}
+{
+  "retry": "Subukan ulit",
+  "overview": {
+    "error": "Hindi namin ma-load ang overview. Pakisubukan ulit.",
+    "paired": "Mga establisimyentong naka-pair",
+    "online": "Mga unit na online",
+    "alerts7d": "Mga alert sa nakaraang 7 araw",
+    "falseShare": "Bahagi ng false alarm",
+    "byType": "Mga alert ayon sa uri",
+    "byTypeSummary": "{{total}} na alert sa kabuuan, binilang ayon sa uri ng loss.",
+    "health": "Kalagayan ng mga unit",
+    "quality": "Kalidad ng data",
+    "qualityNote": "Bahagi ng inaasahang readings na natanggap sa nakaraang 30 araw. Good ang {{good}}% pataas, Fair ang {{fair}}% hanggang {{good}}%, Poor ang mas mababa sa {{fair}}%."
+  },
+  "quality": {
+    "label": "Kalidad ng data {{pct}}",
+    "good": "Maganda",
+    "fair": "Katamtaman",
+    "poor": "Mahina"
+  },
+  "health": {
+    "unit": "Unit",
+    "establishment": "Establisimyento",
+    "state": "Katayuan",
+    "lastSeen": "Huling nakita",
+    "wifi": "Wi-Fi",
+    "sd": "SD card",
+    "gaps": "Mga bukas na gap"
+  },
+  "export": {
+    "open": "I-export ang dataset",
+    "title": "I-export ang dataset",
+    "establishments": "Mga establisimyento",
+    "files": "Mga file",
+    "kinds": {
+      "readings": "Mga reading (kada minuto)",
+      "alerts": "Mga alert",
+      "feedback": "Feedback ng may-ari",
+      "labels": "Mga label ng event",
+      "model_runs": "Mga bersyon ng model"
+    },
+    "range": "Saklaw ng petsa",
+    "from": "Mula",
+    "to": "Hanggang",
+    "maxDays": "Pumili ng hindi hihigit sa {{days}} araw.",
+    "preparing": "Inihahanda…",
+    "download": "I-download ang mga CSV file",
+    "close": "Isara",
+    "done": "{{count}} file ang na-download.",
+    "error": "Hindi namin nahanda ang mga file. Pakisubukan ulit.",
+    "empty": "Walang data sa saklaw na ito para sa mga napili mo.",
+    "someEmpty": "May mga file na hindi isinama dahil walang laman sa saklaw na ito.",
+    "noneChosen": "Pumili ng kahit isang establisimyento.",
+    "noKind": "Pumili ng kahit isang file.",
+    "timesNote": "Oras ng Pilipinas (Asia/Manila) ang gamit. Tuldok ang gamit sa decimal.",
+    "errors": {
+      "required": "Pumili ng petsa.",
+      "invalid": "Maglagay ng tamang petsa.",
+      "future": "Pumili ng petsang hanggang ngayong araw.",
+      "beforeData": "Magsisimula ang readings sa {{date}}.",
+      "order": "Dapat nasa o pagkatapos ng simula ang petsa ng pagtatapos.",
+      "tooLong": "Pumili ng hindi hihigit sa {{days}} araw."
+    }
+  },
+  "establishments": {
+    "search": "Maghanap ng establisimyento",
+    "searchHint": "Ayon sa pangalan ng negosyo, may-ari, uri ng negosyo o ID ng unit.",
+    "error": "Hindi namin ma-load ang mga establisimyento. Pakisubukan ulit.",
+    "noneTitle": "Walang tumutugmang establisimyento",
+    "noneText": "Subukan ang ibang pangalan o burahin ang hinahanap.",
+    "count": "{{count}} establisimyento ang ipinapakita.",
+    "deletion": "Hiniling ang pagbura",
+    "noUnit": "Walang unit",
+    "name": "Establisimyento",
+    "type": "Uri",
+    "owner": "May-ari",
+    "unit": "Unit",
+    "status": "Katayuan",
+    "quality": "Kalidad ng data",
+    "flags": "Mga flag"
+  },
+  "detail": {
+    "notFoundTitle": "Hindi nakita ang establisimyento",
+    "notFoundText": "Maaaring natanggal na ito, o mali ang link.",
+    "back": "Bumalik sa mga establisimyento",
+    "viewing": "Tinitingnan: {{name}}",
+    "readOnly": "Tinitingnan mo ang mga screen ng may-ari. Makikita mo lang ang mga ito at wala kang mababago rito.",
+    "sections": "Mga bahagi ng establisimyentong ito",
+    "tabs": {
+      "live": "Live",
+      "usage": "Paggamit",
+      "alerts": "Mga alert",
+      "savings": "Savings"
+    },
+    "noUnitTitle": "Wala pang naka-pair na unit",
+    "noUnitText": "Lalabas ang mga reading, paggamit at savings kapag nag-pair ng unit ang may-ari.",
+    "noUnitNote": "Ang may-ari ang nag-pa-pair ng unit sa sarili niyang app."
+  },
+  "labels": {
+    "error": "Hindi namin ma-load ang mga event. Pakisubukan ulit.",
+    "filters": {
+      "title": "I-filter ang mga event",
+      "all": "Lahat",
+      "establishment": "Establisimyento",
+      "type": "Uri ng loss",
+      "severity": "Tindi",
+      "label": "Label",
+      "clear": "Alisin ang mga filter"
+    },
+    "kinds": {
+      "unlabelled": "Wala pang label",
+      "true_loss": "Tunay na loss",
+      "false_alarm": "False alarm",
+      "staged_event": "Staged event"
+    },
+    "emptyTitle": "Wala pang event",
+    "emptyText": "Lalabas dito ang mga alert para ma-label kapag may na-raise.",
+    "filteredTitle": "Walang event na tugma sa mga filter",
+    "filteredText": "Subukan ang ibang filter o alisin ang mga ito.",
+    "count": "{{count}} event, {{open}} ang wala pang label.",
+    "notLabelled": "Walang label",
+    "loss": "{{kwh}} kWh",
+    "ownerFeedback": "Feedback ng may-ari: {{label}}{{note}}",
+    "noFeedback": "Wala pang feedback mula sa may-ari.",
+    "feedback": {
+      "useful": "Nakatulong",
+      "false_alarm": "False alarm"
+    },
+    "lossTypeAs": "Nilagyan ng label bilang: {{type}}",
+    "noteLine": "Tala: {{note}}",
+    "compare": {
+      "title": "Tantya laban sa kilalang load",
+      "estimated": "Tantya ng WattTipid",
+      "measured": "Sukat (kilalang load)",
+      "difference": "Pagkakaiba"
+    },
+    "change": "Baguhin ang label",
+    "add": "Maglagay ng label",
+    "view": "Tingnan ang alert",
+    "sheet": {
+      "title": "I-label ang event na ito",
+      "saved": "Na-save ang label.",
+      "error": "Hindi namin na-save ang label. Pakisubukan ulit.",
+      "label": "Label",
+      "choose": "Pumili ng label",
+      "lossType": "Uri ng loss",
+      "knownLoad": "Kilalang load (W)",
+      "knownLoadHint": "Ang lakas ng load na binuksan para sa event na ito. Iwanang blangko kung hindi mo alam.",
+      "note": "Tala (opsyonal)",
+      "save": "I-save ang label",
+      "saving": "Sine-save…",
+      "cancel": "Kanselahin"
+    },
+    "errors": {
+      "required": "Pumili ng opsyon.",
+      "range": "Maglagay ng load na higit sa 0 at hanggang {{max}} W.",
+      "onlyStaged": "Para lang sa staged event ang kilalang load.",
+      "long": "Masyadong mahaba ang tala."
+    }
+  },
+  "models": {
+    "error": "Hindi namin ma-load ang mga model. Pakisubukan ulit.",
+    "failed": "Hindi ito natuloy. Pakisubukan ulit.",
+    "currentTitle": "Kasalukuyang bersyon: {{version}}",
+    "labelsNext": "Gagamit ang susunod na bersyon ng {{total}} label: {{admin}} mula sa admin ({{staged}} staged event) at {{owner}} mula sa mga may-ari.",
+    "retrain": "I-retrain ngayon",
+    "retraining": "Nagre-retrain…",
+    "rollback": "Bumalik sa {{version}}",
+    "noPrevious": "Walang naunang bersyon na mababalikan",
+    "seededNote": "Kinukuwenta ang mga metric mula sa mga na-label na event. Kapag kaunti ang label, malaki ang maaaring pagbabago, kaya basahin nang maingat.",
+    "current": "Kasalukuyan",
+    "previous": "Nauna",
+    "trained": "Na-train noong {{date}}",
+    "params": "Kailangan ng {{windows}} window, deviation limit {{limit}}, contamination {{contamination}}",
+    "labelsUsed": "{{count}} label ang ginamit",
+    "precision": "Precision",
+    "recall": "Recall",
+    "f1": "F1 score",
+    "perSite": "Bawat establisimyento",
+    "site": "Establisimyento",
+    "falseAlarms": "False alarm bawat araw",
+    "retrained": "Na-train na ang bersyon {{version}} at ito na ang kasalukuyan.",
+    "rolledBack": "Nakabalik na. Kasalukuyan ulit ang {{version}}.",
+    "rollbackTitle": "Ibabalik ba ang model?",
+    "rollbackText": "Magiging kasalukuyan ulit ang {{to}} at mananatili sa listahan ang {{from}}. Susunod sa {{to}} ang mga alert mula ngayon.",
+    "rollbackConfirm": "Ibalik",
+    "cancel": "Kanselahin"
+  }
+}

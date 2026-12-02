@@ -1,1 +1,189 @@
-{}
+{
+  "retry": "Try again",
+  "overview": {
+    "error": "We could not load the overview. Please try again.",
+    "paired": "Establishments paired",
+    "online": "Units online",
+    "alerts7d": "Alerts in the last 7 days",
+    "falseShare": "False-alarm share",
+    "byType": "Alerts by type",
+    "byTypeSummary": "{{total}} alerts in all, counted by loss type.",
+    "health": "Device health",
+    "quality": "Data quality",
+    "qualityNote": "Share of expected readings received in the last 30 days. Good is {{good}}% or more, Fair is {{fair}}% to {{good}}%, Poor is under {{fair}}%."
+  },
+  "quality": {
+    "label": "Data quality {{pct}}",
+    "good": "Good",
+    "fair": "Fair",
+    "poor": "Poor"
+  },
+  "health": {
+    "unit": "Unit",
+    "establishment": "Establishment",
+    "state": "Status",
+    "lastSeen": "Last seen",
+    "wifi": "Wi-Fi",
+    "sd": "SD card",
+    "gaps": "Open gaps"
+  },
+  "export": {
+    "open": "Export dataset",
+    "title": "Export dataset",
+    "establishments": "Establishments",
+    "files": "Files",
+    "kinds": {
+      "readings": "Readings (1-minute)",
+      "alerts": "Alerts",
+      "feedback": "Owner feedback",
+      "labels": "Event labels",
+      "model_runs": "Model runs"
+    },
+    "range": "Date range",
+    "from": "From",
+    "to": "To",
+    "maxDays": "Choose at most {{days}} days.",
+    "preparing": "Preparing…",
+    "download": "Download CSV files",
+    "close": "Close",
+    "done": "{{count}} files downloaded.",
+    "error": "We could not prepare the files. Please try again.",
+    "empty": "There is no data in this range for the choices you made.",
+    "someEmpty": "Some files were left out because they have no rows in this range.",
+    "noneChosen": "Choose at least one establishment.",
+    "noKind": "Choose at least one file.",
+    "timesNote": "Times are in Philippine time (Asia/Manila). Numbers use a dot for decimals.",
+    "errors": {
+      "required": "Choose a date.",
+      "invalid": "Enter a valid date.",
+      "future": "Choose a date up to today.",
+      "beforeData": "Readings start on {{date}}.",
+      "order": "The end date must be on or after the start date.",
+      "tooLong": "Choose at most {{days}} days."
+    }
+  },
+  "establishments": {
+    "search": "Search establishments",
+    "searchHint": "By business name, owner, business type or unit ID.",
+    "error": "We could not load the establishments. Please try again.",
+    "noneTitle": "No establishment matches",
+    "noneText": "Try another name or clear the search.",
+    "count": "{{count}} establishments shown.",
+    "deletion": "Deletion requested",
+    "noUnit": "No unit",
+    "name": "Establishment",
+    "type": "Type",
+    "owner": "Owner",
+    "unit": "Unit",
+    "status": "Status",
+    "quality": "Data quality",
+    "flags": "Flags"
+  },
+  "detail": {
+    "notFoundTitle": "Establishment not found",
+    "notFoundText": "It may have been removed, or the link is wrong.",
+    "back": "Back to establishments",
+    "viewing": "Viewing {{name}}",
+    "readOnly": "You are viewing the owner’s screens. You can look but not change anything here.",
+    "sections": "Sections of this establishment",
+    "tabs": {
+      "live": "Live",
+      "usage": "Usage",
+      "alerts": "Alerts",
+      "savings": "Savings"
+    },
+    "noUnitTitle": "No unit is paired yet",
+    "noUnitText": "Readings, usage and savings appear once the owner pairs a unit.",
+    "noUnitNote": "The owner pairs the unit from their own app."
+  },
+  "labels": {
+    "error": "We could not load the events. Please try again.",
+    "filters": {
+      "title": "Filter events",
+      "all": "All",
+      "establishment": "Establishment",
+      "type": "Loss type",
+      "severity": "Severity",
+      "label": "Label",
+      "clear": "Clear filters"
+    },
+    "kinds": {
+      "unlabelled": "Not labelled yet",
+      "true_loss": "True loss",
+      "false_alarm": "False alarm",
+      "staged_event": "Staged event"
+    },
+    "emptyTitle": "No events yet",
+    "emptyText": "Alerts appear here for labelling as they are raised.",
+    "filteredTitle": "No events match these filters",
+    "filteredText": "Try other filters or clear them.",
+    "count": "{{count}} events, {{open}} not labelled yet.",
+    "notLabelled": "Not labelled",
+    "loss": "{{kwh}} kWh",
+    "ownerFeedback": "Owner feedback: {{label}}{{note}}",
+    "noFeedback": "No feedback from the owner yet.",
+    "feedback": {
+      "useful": "Useful",
+      "false_alarm": "False alarm"
+    },
+    "lossTypeAs": "Labelled as: {{type}}",
+    "noteLine": "Note: {{note}}",
+    "compare": {
+      "title": "Estimate against the known load",
+      "estimated": "Estimated by WattTipid",
+      "measured": "Measured (known load)",
+      "difference": "Difference"
+    },
+    "change": "Change label",
+    "add": "Add label",
+    "view": "View alert",
+    "sheet": {
+      "title": "Label this event",
+      "saved": "Label saved.",
+      "error": "We could not save the label. Please try again.",
+      "label": "Label",
+      "choose": "Choose a label",
+      "lossType": "Loss type",
+      "knownLoad": "Known load (W)",
+      "knownLoadHint": "The power of the load that was switched on for this event. Leave empty if you do not know it.",
+      "note": "Note (optional)",
+      "save": "Save label",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "required": "Choose an option.",
+      "range": "Enter a load above 0 and up to {{max}} W.",
+      "onlyStaged": "A known load is only for a staged event.",
+      "long": "The note is too long."
+    }
+  },
+  "models": {
+    "error": "We could not load the models. Please try again.",
+    "failed": "That did not work. Please try again.",
+    "currentTitle": "Current version: {{version}}",
+    "labelsNext": "The next version will use {{total}} labels: {{admin}} from the admin ({{staged}} staged events) and {{owner}} from owners.",
+    "retrain": "Retrain now",
+    "retraining": "Retraining…",
+    "rollback": "Roll back to {{version}}",
+    "noPrevious": "No earlier version to roll back to",
+    "seededNote": "Metrics are worked out from labelled events. With few labels they can change a lot, so read them with care.",
+    "current": "Current",
+    "previous": "Previous",
+    "trained": "Trained {{date}}",
+    "params": "{{windows}} windows required, deviation limit {{limit}}, contamination {{contamination}}",
+    "labelsUsed": "{{count}} labels used",
+    "precision": "Precision",
+    "recall": "Recall",
+    "f1": "F1 score",
+    "perSite": "Per establishment",
+    "site": "Establishment",
+    "falseAlarms": "False alarms a day",
+    "retrained": "Version {{version}} is trained and current.",
+    "rolledBack": "Rolled back. {{version}} is current again.",
+    "rollbackTitle": "Roll back the model?",
+    "rollbackText": "{{to}} becomes the current version again and {{from}} stays in the list. Alerts from now on follow {{to}}.",
+    "rollbackConfirm": "Roll back",
+    "cancel": "Cancel"
+  }
+}

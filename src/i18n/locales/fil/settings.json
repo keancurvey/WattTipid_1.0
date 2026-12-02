@@ -1,9 +1,130 @@
 {
-  "temp": {
-    "signedInAs": "Naka-sign in bilang",
+  "retry": "Subukan ulit",
+  "error": "Hindi namin ma-load ang settings mo. Pakisubukan ulit.",
+  "save": "I-save ang mga pagbabago",
+  "saving": "Sine-save…",
+  "saved": "Na-save ang mga pagbabago.",
+  "savedOffline": "Na-save. Magsi-sync ito kapag online ka na ulit.",
+  "cancel": "Kanselahin",
+  "account": {
     "role": {
       "owner": "May-ari",
       "admin": "Admin"
     }
+  },
+  "establishment": {
+    "title": "Establisimyento",
+    "name": "Pangalan ng negosyo",
+    "barangay": "Barangay",
+    "purok": "Purok",
+    "type": "Uri ng negosyo",
+    "tariff": "Rate bawat kWh (₱)",
+    "tariffHint": "Kopyahin ang effective rate sa pinakahuling bill mo ng kuryente.",
+    "budget": "Buwanang budget (₱, opsyonal)",
+    "budgetHint": "Iwanang blangko kung ayaw mo ng budget bar."
+  },
+  "specialDays": {
+    "title": "Mga espesyal na araw",
+    "intro": "Markahan ang araw na sarado ang tindahan o hindi karaniwan ang gamit, tulad ng pista o holiday. Hindi isinasama ang mga araw na ito sa karaniwang pattern mo.",
+    "date": "Petsa",
+    "kind": "Uri ng araw",
+    "kinds": {
+      "closed": "Araw na sarado",
+      "special": "Espesyal na araw (hindi karaniwang gamit)"
+    },
+    "add": "Idagdag ang araw",
+    "added": "Naidagdag ang araw.",
+    "removed": "Natanggal ang araw.",
+    "list": "Mga markadong araw",
+    "none": "Walang markadong araw.",
+    "remove": "Alisin",
+    "removeLabel": "Alisin ang {{date}}"
+  },
+  "limits": {
+    "title": "Mga limit",
+    "intro": "Sinusuri ng WattTipid ang kuryente mo batay sa mga limit na ito. Baguhin lang ito kung ipinayo ng electrician mo.",
+    "loadLimitW": "Limit ng load (W)",
+    "ratedAmps": "Rated na kuryente (A)",
+    "pfLimit": "Limit ng power factor",
+    "voltageLow": "Pinakamababang boltahe (V)",
+    "voltageHigh": "Pinakamataas na boltahe (V)",
+    "range": "Sa pagitan ng {{min}} at {{max}}."
+  },
+  "unit": {
+    "title": "Unit",
+    "none": "Walang naka-pair na unit.",
+    "pair": "Mag-pair ng unit",
+    "pairAgain": "Mag-pair ng ibang unit",
+    "id": "ID ng unit",
+    "state": "Katayuan",
+    "lastSeen": "Huling nakita",
+    "wifi": "Wi-Fi",
+    "sd": "SD card",
+    "firmware": "Firmware",
+    "keyNote": "Ligtas na nakatago ang key ng unit at hindi na ito ipapakita ulit.",
+    "remove": "Alisin ang unit",
+    "removeTitle": "Aalisin ba ang unit na ito?",
+    "removeText": "Mananatili ang history mo. Titigil ang readings hanggang mag-pair ka ulit ng unit.",
+    "removeConfirm": "Alisin ang unit",
+    "removed": "Naalis ang unit.",
+    "needsConnection": "Kailangan nito ng koneksyon. Subukan ulit kapag online ka na."
+  },
+  "notifications": {
+    "title": "Mga notification",
+    "intro": "Maaari ring ipadala sa email ang mga high-severity na alert at ang buwanang buod. Palaging lalabas ang banner sa app.",
+    "email": "Mga notification sa email",
+    "quiet": "Tahimik na oras",
+    "quietHint": "Maghihintay ang mga email hanggang matapos ang tahimik na oras. Lalabas pa rin ang mga banner sa app.",
+    "from": "Mula",
+    "to": "Hanggang",
+    "types": "I-email sa akin ang tungkol sa",
+    "monthlySummary": "Buwanang buod"
+  },
+  "language": {
+    "title": "Wika",
+    "hint": "Para sa buong app at nakatabi sa account mo."
+  },
+  "password": {
+    "title": "Password",
+    "current": "Kasalukuyang password",
+    "new": "Bagong password",
+    "confirm": "Kumpirmahin ang bagong password",
+    "hint": "Hindi bababa sa 8 character na may malaking titik, maliit na titik at numero.",
+    "change": "Palitan ang password",
+    "changed": "Napalitan ang password."
+  },
+  "privacy": {
+    "title": "Privacy at data",
+    "consentLine": "Tinanggap mo ang Terms at consent, bersyon {{version}}, noong {{date}}.",
+    "review": "Basahin ang consent",
+    "retention": "Itinatabi ang mga raw reading nang humigit-kumulang {{days}} araw. Itinatabi ang mga buod kada minuto sa buong panahon ng pag-aaral.",
+    "deleteTitle": "Burahin ang data ko",
+    "deleteText": "Maaari mong hilingin sa study team na burahin ang data mo.",
+    "request": "Humiling ng pagbura",
+    "requestTitle": "Hihilingin ba ang pagbura ng data mo?",
+    "requestText": "Makikita ng study team ang hiling mo at makikipag-ugnayan sila sa iyo. Magagamit mo pa rin ang app sa ngayon.",
+    "confirm": "Ipadala ang hiling",
+    "sent": "Naipadala ang hiling mo.",
+    "pending": "Hiniling ang pagbura",
+    "pendingText": "Hiniling noong {{date}}. Sinusuri ito ng study team."
+  },
+  "errors": {
+    "required": "Kailangang punan ito.",
+    "generic": "Hindi namin na-save ang mga pagbabago mo. Pakisubukan ulit.",
+    "offline": "Kailangan nito ng koneksyon. Subukan ulit kapag online ka na.",
+    "tariffRange": "Maglagay ng rate na higit sa 0 at hanggang ₱{{max}}.",
+    "budgetRange": "Maglagay ng halagang higit sa 0, o iwanang blangko.",
+    "limitRange": "Maglagay ng numerong nasa pagitan ng {{min}} at {{max}}.",
+    "quietOrder": "Pumili ng dalawang magkaibang oras.",
+    "order": "Dapat mas huli ang oras ng pagsara kaysa sa pagbukas.",
+    "noDays": "Pumili ng kahit isang araw na bukas.",
+    "format": "Maglagay ng tamang halaga.",
+    "past": "Pumili ng petsang hanggang {{days}} araw ang nakalipas.",
+    "future": "Pumili ng petsang sa loob ng susunod na taon.",
+    "taken": "Markado na ang araw na ito.",
+    "wrong": "Mali ang password na iyon.",
+    "same": "Pumili ng password na iba sa kasalukuyan.",
+    "mismatch": "Hindi magkapareho ang dalawang password.",
+    "passwordRules": "Gumamit ng hindi bababa sa 8 character na may malaking titik, maliit na titik at numero."
   }
 }

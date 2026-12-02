@@ -1,1 +1,45 @@
-{}
+{
+  "retry": "Subukan ulit",
+  "error": "Hindi namin ma-load ang savings mo. Pakisubukan ulit.",
+  "units": {
+    "kwh": "kWh",
+    "kwhPerDay": "kWh bawat araw"
+  },
+  "empty": {
+    "title": "Lalabas ang savings pagkatapos ng {{days}} araw ng readings",
+    "text": "{{days}} sa {{min}} araw pa lang ang nakolekta. Panatilihing online ang unit at lalabas dito ang savings mo."
+  },
+  "hero": {
+    "title": "Nakaraang {{days}} araw kumpara sa unang {{base}} araw mo",
+    "energySaved": "Natipid na enerhiya",
+    "energyMore": "Dagdag na enerhiyang nagamit",
+    "phpSaved": "Tinatayang natipid na piso",
+    "phpMore": "Tinatayang dagdag na gastos",
+    "less": "Nakagamit ka ng humigit-kumulang {{kwh}} kWh na mas kaunti kaysa sa baseline mo.",
+    "more": "Nakagamit ka ng humigit-kumulang {{kwh}} kWh na mas marami kaysa sa baseline mo."
+  },
+  "note": "Tantya lang ang lahat ng piso, ayon sa rate mo. Nagbabago rin ang gamit ng kuryente dahil sa dami ng negosyo at sa panahon, kaya paghahambing ito sa baseline mo at hindi pangako.",
+  "compare": {
+    "title": "Gamit bawat araw",
+    "baseline": "Panahon ng baseline",
+    "current": "Kasalukuyang panahon",
+    "range": "{{from}} hanggang {{to}}",
+    "note": "Per araw ang paghahambing ng dalawang panahon, kaya patas kahit magkaiba ang haba: {{base}} noon, {{now}} ngayon."
+  },
+  "trend": {
+    "title": "Gamit kada linggo",
+    "weekly": "Gamit kada linggo (kWh bawat araw)",
+    "baseline": "Average ng baseline",
+    "week": "Linggo ng {{date}}",
+    "summary": "Average na gamit bawat araw sa loob ng {{weeks}} linggo: mula {{min}} hanggang {{max}} kWh bawat araw. Ang average ng baseline mo ay {{base}} kWh bawat araw.",
+    "none": "Wala pang sapat na buong linggo para makabuo ng trend."
+  },
+  "events": {
+    "title": "Mga loss event na naresolba mo",
+    "none": "Walang loss event na naresolba sa panahong ito.",
+    "total": "{{count}} ang naresolba sa panahong ito. Sama-sama, humigit-kumulang {{kwh}} kWh ({{php}}) ang sobrang nagamit nila kaysa sa karaniwan.",
+    "resolvedOn": "Naresolba noong {{date}}",
+    "row": "{{kwh}} kWh · {{php}}",
+    "more": "At {{count}} pa."
+  }
+}

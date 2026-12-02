@@ -69,12 +69,23 @@ export function buildBaseline(samples, { hours, specialDays = [], now, modelVers
 }
 const round1 = (x) => Math.round(x * 10) / 10;
 
+function closedSlot(baseline, how) {
+  for (let d = 0; d < 7; d++) {
+    const hit = baseline.slots[`${d * 24 + (how % 24)}:c`];
+    if (hit) return hit;
+  }
+  return null;
+}
+
 // Expected power, spread and usual peak for the hour of week and day type of t. Falls back to the other day type.
 export function expectedAt(baseline, t, hours, specialDays = []) {
   if (!baseline) return null;
+  // A day the owner marked as special has no usual pattern to compare with: no expected band and no baseline flags that day.
+  if (specialKind(t, specialDays) === 'special') return null;
   const how = hourOfWeek(t);
   const type = isOperatingDay(t, hours, specialDays) ? 'o' : 'c';
-  const hit = baseline.slots[`${how}:${type}`] ?? baseline.slots[`${how}:${type === 'o' ? 'c' : 'o'}`];
+  // A day the owner marked as closed has no closed samples for that weekday yet: use the closed pattern of the same hour on any weekday.
+  const hit = baseline.slots[`${how}:${type}`] ?? (type === 'c' ? closedSlot(baseline, how) : null) ?? baseline.slots[`${how}:${type === 'o' ? 'c' : 'o'}`];
   if (!hit) return null;
   const open = isOpenAt(t, hours, specialDays);
   return { e: hit[0], s: hit[1], pk: open ? Math.max(hit[2], baseline.openPeak ?? 0) : hit[2] };

@@ -7,7 +7,10 @@ import { hashKey, hashPassword } from '../lib/hash.js';
 import { isCode, normalizeEmail, normalizePhone, normalizeUnitText, validateNewPassword, validateSetup, validateSignIn, validateSignUp, isEmail } from '../lib/validate.js';
 import { defaultNotificationSettings } from '../lib/notify.js';
 import { getUnitLink } from '../lib/unitLink.js';
+import { validateLabel, validateLimits, validateMoney, validateNotif, validateSpecialDay } from '../lib/validateSettings.js';
+import { labelCounts, nextModelRun, previousRun } from '../lib/models.js';
 import { buildSeed } from '../sim/seed.js';
+import { refreshBaselines } from '../sim/runtime.js';
 import { clearModelCache } from '../sim/modelRegistry.js';
 import { profileForNew } from '../sim/profiles.js';
 import { reducer } from './reducer.js';
@@ -123,7 +126,8 @@ export function createStore({
     for (const item of queue) {
       const table = item.table;
       const rec = state[table].find((r) => r.id === item.recordId);
-      if (rec) actions.push({ type: 'upsert', table, record: { ...rec, syncState: 'synced' } });
+      if (!rec) continue;
+      actions.push(item.op === 'remove' ? { type: 'remove', table, id: rec.id } : { type: 'upsert', table, record: { ...rec, syncState: 'synced' } });
     }
     actions.push({ type: 'set', key: 'queue', value: [] });
     store.dispatch({ type: 'batch', actions });
@@ -211,6 +215,9 @@ export function createStore({
     async admin_overview() { await lat(); return sel.adminOverview(state, now()); },
     async export(args) { await lat(); return sel.exportRows(state, args, store.dataNow()); },
     async notifications() { await lat(); return sel.notificationsOf(state); },
+    async establishments_list() { await lat(); return sel.establishmentsList(state, store.dataNow()); },
+    async event_labels(filters) { await lat(); return sel.eventLabels(state, filters, store.dataNow()); },
+    async models() { await lat(); return sel.modelsView(state, store.dataNow()); },
 
     // Owners change their own alerts only; the admin reads (assumption 5).
     async alert_patch(id, patch) {
@@ -247,29 +254,153 @@ export function createStore({
       return next;
     },
 
+    // Settings (spec D13). Owners change their own establishment's settings; offline the change applies at once and waits to sync.
     async settings_put(estId, patch) {
       await lat();
       const est = ownerOf({ id: estId });
       const next = { ...est };
-      if ('name' in patch) {
-        if (!String(patch.name).trim()) throw new StoreError('invalid');
-        next.name = String(patch.name).trim();
+      const fields = { ...validateMoney({ ...('tariff' in patch ? { tariff: patch.tariff } : {}), ...('budget' in patch ? { budget: patch.budget } : {}) }) };
+      if ('name' in patch && String(patch.name ?? '').trim().length < 2) fields.name = 'required';
+      if ('barangay' in patch && !String(patch.barangay ?? '').trim()) fields.barangay = 'required';
+      if ('purok' in patch && !T.setup.puroks.includes(Number(patch.purok))) fields.purok = 'required';
+      if ('businessType' in patch && !T.setup.businessTypes.includes(patch.businessType)) fields.businessType = 'required';
+      if ('hours' in patch) {
+        const days = [0, 1, 2, 3, 4, 5, 6].filter((d) => patch.hours?.[d]);
+        if (!days.length) fields.hours = 'noDays';
+        for (const d of days) if (!(patch.hours[d].close > patch.hours[d].open)) fields[`hours${d}`] = 'order';
       }
-      if ('tariff' in patch) {
-        if (!(patch.tariff > 0 && patch.tariff <= 100)) throw new StoreError('invalid');
-        next.tariff = patch.tariff;
-      }
-      if ('budget' in patch) {
-        if (patch.budget !== null && !(patch.budget > 0)) throw new StoreError('invalid');
-        next.budget = patch.budget;
-      }
-      if ('hours' in patch) next.hours = patch.hours;
+      if (patch.limits) Object.assign(fields, validateLimits(patch.limits));
+      if (patch.notif) Object.assign(fields, validateNotif(patch.notif));
+      if (Object.keys(fields).length) throw fieldsError(fields);
+      for (const key of ['barangay', 'businessType', 'hours', 'tariff', 'budget']) if (key in patch) next[key] = patch[key];
+      if ('name' in patch) next.name = String(patch.name).trim();
+      if ('purok' in patch) next.purok = Number(patch.purok);
+      if ('barangay' in patch) next.barangay = String(patch.barangay).trim();
       const settings = { ...state.settings[estId] };
       if (patch.limits) settings.limits = { ...settings.limits, ...patch.limits };
-      if (patch.notif) settings.notif = { ...settings.notif, ...patch.notif, types: { ...settings.notif.types, ...(patch.notif.types ?? {}) } };
+      if (patch.notif) settings.notif = { ...settings.notif, ...patch.notif, quiet: { ...settings.notif.quiet, ...(patch.notif.quiet ?? {}) }, types: { ...settings.notif.types, ...(patch.notif.types ?? {}) } };
       const queued = queueIf(next, 'establishments', 'settings_put');
       store.dispatch({ type: 'batch', actions: [{ type: 'upsert', table: 'establishments', record: queued }, { type: 'setIn', key: 'settings', sub: estId, value: settings }] });
       return sel.settingsGet(state, estId);
+    },
+
+    // Special days (spec Section 11): the owner marks a date as closed or special; it is left out of the baseline and the expected
+    // band for that date follows (closed: the closed pattern; special: no expected band).
+    async special_day_put(estId, { date, kind }) {
+      await lat();
+      const est = ownerOf({ id: estId });
+      const existing = state.specialDays.filter((s) => s.establishmentId === estId);
+      const fields = validateSpecialDay({ date, kind }, existing, now());
+      if (Object.keys(fields).length) throw fieldsError(fields);
+      const record = queueIf({ id: `sd-${est.id}-${date}`, establishmentId: est.id, date, kind }, 'specialDays', 'special_day_put');
+      store.dispatch({ type: 'upsert', table: 'specialDays', record });
+      return record;
+    },
+    async special_day_remove(estId, date) {
+      await lat();
+      const est = ownerOf({ id: estId });
+      const rec = state.specialDays.find((s) => s.establishmentId === est.id && s.date === date);
+      if (!rec) throw new StoreError('not_found');
+      if (online()) store.dispatch({ type: 'remove', table: 'specialDays', id: rec.id });
+      else {
+        store.dispatch({ type: 'batch', actions: [
+          { type: 'upsert', table: 'specialDays', record: { ...rec, syncState: 'queued' } },
+          { type: 'set', key: 'queue', value: [...state.queue, { id: `q-${now()}-${state.queue.length}`, op: 'remove', table: 'specialDays', recordId: rec.id, createdAt: now() }] },
+        ] });
+      }
+      return { removed: true, queued: !online() };
+    },
+
+    // Removing the unit keeps the history (assumption 1.4) and needs a connection (assumption 17). The key is never shown.
+    async unit_remove() {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'owner') throw new StoreError('forbidden');
+      if (!online()) throw new StoreError('offline');
+      const est = sel.ownEstablishment(state);
+      const device = est && sel.deviceOf(state, est.id);
+      if (!device) throw new StoreError('not_found');
+      const t = now();
+      const { [device.id]: _gone, ...units } = state.units;
+      const open = state.gaps.filter((g) => g.deviceId === device.id && g.filledAt == null).map((g) => ({ type: 'upsert', table: 'gaps', record: { ...g, to: g.to ?? t, lost: true } }));
+      getUnitLink().stop(device.id);
+      store.dispatch({
+        type: 'batch',
+        actions: [
+          { type: 'remove', table: 'devices', id: device.id },
+          { type: 'set', key: 'units', value: units },
+          { type: 'upsert', table: 'establishments', record: { ...est, deviceId: null, unitRemovedAt: t } },
+          ...open,
+        ],
+      });
+      return { removed: true, deviceId: device.id };
+    },
+
+    // Request deletion (privacy, spec Section 9): records a request that the admin sees as a flag. Needs a connection.
+    async deletion_request() {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'owner') throw new StoreError('forbidden');
+      if (!online()) throw new StoreError('offline');
+      const est = sel.ownEstablishment(state);
+      if (!est) throw new StoreError('not_found');
+      if (state.deletionRequests.some((r) => r.establishmentId === est.id && r.status === 'pending')) throw new StoreError('invalid', 'already_pending');
+      const record = { id: `del-${est.id}`, establishmentId: est.id, userId: s.userId, requestedAt: now(), status: 'pending' };
+      store.dispatch({ type: 'upsert', table: 'deletionRequests', record });
+      return record;
+    },
+
+    // Password change for the signed-in account (owner or admin). Needs a connection (assumption 17).
+    async password_change({ current, password }) {
+      await lat();
+      const s = sel.requireSession(state);
+      if (!online()) throw new StoreError('offline');
+      const user = sel.currentUser(state);
+      const fields = { ...(String(current ?? '') ? {} : { current: 'required' }), ...validateNewPassword(password) };
+      if (Object.keys(fields).length) throw fieldsError(fields);
+      if (user.passwordHash !== hashPassword(user.email, current)) throw fieldsError({ current: 'wrong' });
+      if (current === password) throw fieldsError({ password: 'same' });
+      store.dispatch({ type: 'upsert', table: 'users', record: { ...user, passwordHash: hashPassword(user.email, password) } });
+      return { changed: true, userId: s.userId };
+    },
+
+    // Event labels (spec D12): the admin labels an alert True loss, False alarm or Staged event (with an optional known load).
+    // One label per alert; it feeds the next retrain.
+    async label_put(alertId, { label, lossType, knownLoadW = null, note = null }) {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'admin') throw new StoreError('forbidden');
+      const alert = state.alerts.find((a) => a.id === alertId);
+      if (!alert) throw new StoreError('not_found');
+      const fields = validateLabel({ label, lossType, knownLoadW, note });
+      if (Object.keys(fields).length) throw fieldsError(fields);
+      const record = queueIf({ id: `lb-${alertId}`, alertId, adminId: s.userId, label, lossType, knownLoadW, note: String(note ?? '').trim() || null, ts: now() }, 'labels', 'label_put');
+      store.dispatch({ type: 'upsert', table: 'labels', record });
+      return record;
+    },
+
+    // Models (spec A9, A11): Retrain now is a short run that appends the next version and makes it current; the previous version is kept.
+    async model_retrain() {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'admin') throw new StoreError('forbidden');
+      await sleep(T.admin.retrainMs);
+      const run = nextModelRun(state.modelRuns, now(), labelCounts(state).total);
+      store.dispatch({ type: 'batch', actions: [{ type: 'set', key: 'modelRuns', value: [...state.modelRuns, run] }, { type: 'merge', key: 'ai', value: { currentModelVersion: run.version } }] });
+      refreshBaselines(store, now(), true);
+      return run;
+    },
+
+    // Models (spec A9, A11): Roll back makes the previous version current in one step; the baselines are rebuilt with it.
+    async model_rollback() {
+      await lat();
+      const s = sel.requireSession(state);
+      if (s.role !== 'admin') throw new StoreError('forbidden');
+      const prev = previousRun(state.modelRuns, state.ai.currentModelVersion);
+      if (!prev) throw new StoreError('invalid', 'no_previous');
+      store.dispatch({ type: 'merge', key: 'ai', value: { currentModelVersion: prev.version } });
+      refreshBaselines(store, now(), true);
+      return prev;
     },
 
     // Pairing needs a connection. A wrong key, an unknown unit and a unit paired elsewhere are refused with the same error.
@@ -284,11 +415,14 @@ export function createStore({
       const { est, id, k, hit } = checkUnit(deviceId, key);
       const t = now();
       const device = { id, establishmentId: est.id, keyHash: hashKey(id, k), firmware: hit.firmware, wifi: 'good', sd: 'ok', lastSeen: t, lastAcceptedTs: Math.floor(t / 5000) * 5000, pairedAt: t, ring: [] };
+      // A unit paired after the first was removed keeps the history (assumption 1.4): the time in between is a gap that was never recorded.
+      const returning = est.unitRemovedAt != null;
       store.dispatch({
         type: 'batch',
         actions: [
           { type: 'upsert', table: 'devices', record: device },
-          { type: 'upsert', table: 'establishments', record: { ...est, deviceId: id, dataStart: t } },
+          { type: 'upsert', table: 'establishments', record: returning ? { ...est, deviceId: id, unitRemovedAt: null } : { ...est, deviceId: id, dataStart: t } },
+          ...(returning ? [{ type: 'upsert', table: 'gaps', record: { id: `gap-${id}-removed-${t}`, deviceId: id, from: est.unitRemovedAt, to: t, filledAt: null, lost: true } }] : []),
           { type: 'setIn', key: 'units', sub: id, value: { lastAckedTs: device.lastAcceptedTs } },
           { type: 'merge', key: 'ai', value: { processedUntil: { ...state.ai.processedUntil, [est.id]: Math.floor(t / 300000) * 300000 } } },
         ],
