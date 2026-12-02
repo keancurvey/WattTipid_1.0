@@ -1,8 +1,0 @@
-/* TEMP account block on the Settings placeholder (Prompts 7 and 9 replace it). */
-.account { display: flex; align-items: center; gap: var(--space-4); }
-.account__text { display: grid; gap: var(--space-1); min-width: 0; }
-.account__text p { margin: 0; overflow-wrap: anywhere; }
-.account__label { color: var(--ink-600); font-size: var(--text-sm); }
-.account__name { font-size: var(--text-xl); font-weight: 700; }
-.account__line { color: var(--ink-600); }
-.account__actions { display: flex; }
