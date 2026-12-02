@@ -32,3 +32,11 @@ export const UNIT_FILLS = {
 
 // The note the gear types into the feedback field of an alert (PLAN.md Section 7).
 export const FEEDBACK_NOTE = 'I checked the shop and switched off what was left on.';
+
+// What the gear types into the Settings forms (PLAN.md Section 7): the effective rate copied from the latest bill, and a special day
+// (today, closed, so the expected band for the day changes at once).
+export const BILL_RATE = '13.40';
+export const SPECIAL_DAY_FILL = { kind: 'closed' };
+
+// What the gear types into the admin's label sheet (PLAN.md Section 7): a staged event carries a known load in watts.
+export const LABEL_FILL = { staged_event: { knownLoadW: '480', note: 'A known load was switched on for this check.' }, true_loss: {}, false_alarm: {} };

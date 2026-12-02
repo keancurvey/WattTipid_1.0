@@ -7,8 +7,6 @@ import ForgotPassword from './features/auth/ForgotPassword.jsx';
 import SignIn from './features/auth/SignIn.jsx';
 import SignUp from './features/auth/SignUp.jsx';
 import { useVisitor } from './features/auth/useVisitor.js';
-import TempPage from './features/temp/TempPage.jsx';
-import TempSettings from './features/temp/TempSettings.jsx';
 import AlertDetail from './features/alerts/AlertDetail.jsx';
 import AlertsList from './features/alerts/AlertsList.jsx';
 import Home from './features/home/Home.jsx';
@@ -19,12 +17,17 @@ import Bill from './features/usage/Bill.jsx';
 import Reports from './features/usage/Reports.jsx';
 import Trends from './features/usage/Trends.jsx';
 import Usage from './features/usage/Usage.jsx';
+import Savings from './features/savings/Savings.jsx';
+import AdminSettings from './features/admin/AdminSettings.jsx';
+import EstablishmentDetail, { DetailAlerts, DetailLive, DetailSavings, DetailUsage } from './features/admin/EstablishmentDetail.jsx';
+import Establishments from './features/admin/Establishments.jsx';
+import EventLabels from './features/admin/EventLabels.jsx';
+import Models from './features/admin/Models.jsx';
+import Overview from './features/admin/Overview.jsx';
+import Settings from './features/settings/Settings.jsx';
 
-function screenFor(role, path, labelKey, art) {
-  if (role === 'owner' && path === 'home') return <Home />;
-  if (role === 'owner' && path === 'alerts') return <AlertsList />;
-  return path === 'settings' ? <TempSettings labelKey={labelKey} /> : <TempPage labelKey={labelKey} art={art} />;
-}
+const OWNER_SCREENS = { home: <Home />, alerts: <AlertsList />, savings: <Savings />, settings: <Settings /> };
+const ADMIN_SCREENS = { overview: <Overview />, 'event-labels': <EventLabels />, models: <Models />, settings: <AdminSettings /> };
 
 // Usage has one route for each view (Trends, Bill, Reports) so that a notification can open the right one.
 const usageRoute = (
@@ -35,20 +38,34 @@ const usageRoute = (
   </Route>
 );
 
-// TEMP: each tab shows TempPage until the prompt that builds it (PLAN.md Section 8) replaces its route. Settings shows TempSettings.
+// The tabs of each role (components/layout/navConfig.js). Usage has its own nested routes; the admin's Establishments tab has the list
+// and one establishment's page (Live, Usage, Alerts, Savings) with a deep link.
 function roleRoutes(role) {
   return (
     <Route path={`/${role}`} element={<AppShell role={role} />}>
       <Route index element={<Navigate to={NAV[role][0].path} replace />} />
-      {NAV[role].map(({ path, labelKey, art }) => (role === 'owner' && path === 'usage' ? usageRoute : (
-        <Route
-          key={path}
-          path={path}
-          element={screenFor(role, path, labelKey, art)}
-        />
-      )))}
+      {NAV[role].map(({ path }) => {
+        if (role === 'owner' && path === 'usage') return usageRoute;
+        if (role === 'admin' && path === 'establishments') return null;
+        return <Route key={path} path={path} element={role === 'owner' ? OWNER_SCREENS[path] : ADMIN_SCREENS[path]} />;
+      })}
       {role === 'owner' && <Route path="alerts/:id" element={<AlertDetail />} />}
       {role === 'owner' && <Route path="notifications" element={<Notifications />} />}
+      {role === 'admin' && (
+        <>
+          <Route path="establishments" element={<Establishments />} />
+          <Route path="establishments/:estId" element={<EstablishmentDetail />}>
+            <Route index element={<DetailLive />} />
+            <Route path="usage" element={<DetailUsage />}>
+              <Route path="trends" element={<Trends />} />
+              <Route path="bill" element={<Bill />} />
+            </Route>
+            <Route path="alerts" element={<DetailAlerts />} />
+            <Route path="alerts/:id" element={<AlertDetail />} />
+            <Route path="savings" element={<DetailSavings />} />
+          </Route>
+        </>
+      )}
     </Route>
   );
 }

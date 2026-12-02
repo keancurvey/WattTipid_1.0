@@ -85,6 +85,24 @@ export const THRESHOLDS = {
     export: { readings1min: 31, readingsHour: 92, alerts: 92, defaultDays: 7 },
     report: { maxAlertRows: 8 },
   },
+  // Settings (D13): the range each limit field accepts, the kinds of special day (spec Section 11: the owner marks special days)
+  // and how far from today a special day may be.
+  settings: {
+    limits: { loadLimitW: [500, 20000], ratedAmps: [10, 100], pfLimit: [0.5, 0.95], voltageLow: [180, 229], voltageHigh: [231, 270] },
+    specialKinds: ['closed', 'special'],
+    specialPastDays: 60,
+    specialFutureDays: 365,
+    noteMaxChars: 280,
+  },
+  // Admin (D12): the longest range of a dataset export (the 1-minute readings of the chosen establishments are limited more,
+  // because there are 1,440 rows a day for each), the kinds of event label and the largest known load of a staged event.
+  admin: {
+    exportMaxDays: 92,
+    readingsMaxDays: 7,
+    labelKinds: ['true_loss', 'false_alarm', 'staged_event'],
+    knownLoadMaxW: 25000,
+    retrainMs: 3000,
+  },
 };
 
 // Timing of scenario runs (PLAN.md Section 6). Quick places an event in the past and plays it as a time-lapse.

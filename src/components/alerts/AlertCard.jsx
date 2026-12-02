@@ -5,16 +5,18 @@ import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
 import { alertText } from '../../lib/alertText.js';
 import { dateTime, kwh as fmtKwh, peso } from '../../lib/format.js';
+import { useView } from '../../lib/viewPaths.jsx';
 import './alerts.css';
 
 // One alert in a list: type, severity and status badges, start and end, estimated kWh and pesos (spec D7).
 export default function AlertCard({ alert, now }) {
   const { t, i18n } = useTranslation('alerts');
   const lng = i18n.language;
+  const view = useView();
   const text = alertText(t, alert, lng);
   const snoozed = alert.snoozedUntil != null && alert.snoozedUntil > now && alert.status !== 'resolved';
   return (
-    <Card as={Link} to={`/owner/alerts/${alert.id}`} interactive className="alert-card">
+    <Card as={Link} to={`${view.alerts}/${alert.id}`} interactive className="alert-card">
       <div className="alert-card__chips">
         <Badge variant={alert.severity} />
         <Badge variant={alert.status} />
